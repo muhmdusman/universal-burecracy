@@ -20,6 +20,7 @@ const SHOTS = [
   { name: "workflow", path: "/workflows/de-student-visa-pk/", delay: 1500 },
   { name: "contradictions", path: "/contradictions/", delay: 1500 },
   { name: "workflows", path: "/workflows/", delay: 800 },
+  { name: "letter", path: "/letters/gb-deposit-return-request/", delay: 1200 },
   { name: "xray", path: "/xray/?pack=freelance", delay: 800, select: ['select[aria-label="Load a sample"]', "freelance"] },
 ];
 const browser = await chromium.launch();

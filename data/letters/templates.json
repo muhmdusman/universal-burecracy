@@ -1,0 +1,492 @@
+[
+  {
+    "id": "gb-deposit-return-request",
+    "title": "Deposit return request (England & Wales)",
+    "category": "housing",
+    "jurisdictions": [
+      "GB-ENG"
+    ],
+    "description": "A firm, polite letter asking your landlord or agent to return your tenancy deposit, citing the protection rules.",
+    "when_to_use": "After you move out and the landlord has not returned the deposit, or proposes deductions you dispute. Send before raising a scheme dispute or a court claim.",
+    "workflow_ids": [
+      "gb-eng-deposit-dispute"
+    ],
+    "fields": [
+      {
+        "id": "tenant_name",
+        "label": "Your full name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "tenant_address",
+        "label": "Your current address",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "landlord_name",
+        "label": "Landlord or agent name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "landlord_address",
+        "label": "Landlord or agent address",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "property_address",
+        "label": "Rented property address",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "tenancy_end",
+        "label": "Date the tenancy ended",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "deposit_amount",
+        "label": "Deposit amount (£)",
+        "type": "money",
+        "required": true
+      },
+      {
+        "id": "protection",
+        "label": "Is the deposit protected in a scheme?",
+        "type": "select",
+        "required": true,
+        "options": [
+          "protected",
+          "not protected",
+          "unknown"
+        ]
+      },
+      {
+        "id": "scheme_name",
+        "label": "Scheme name (if protected)",
+        "type": "text",
+        "required": false,
+        "placeholder": "e.g. Deposit Protection Service"
+      },
+      {
+        "id": "disputed",
+        "label": "Deductions you dispute and why",
+        "type": "textarea",
+        "required": false,
+        "max_length": 1500
+      },
+      {
+        "id": "deadline_days",
+        "label": "Days to respond",
+        "type": "number",
+        "required": true,
+        "placeholder": "14"
+      }
+    ],
+    "body": "{{tenant_name}}\n{{tenant_address}}\n\n{{today}}\n\n{{landlord_name}}\n{{landlord_address}}\n\nDear {{landlord_name}},\n\nReturn of tenancy deposit: {{property_address}}\n\nMy tenancy at the above property ended on {{tenancy_end}}. I paid a deposit of £{{deposit_amount}}. I am writing to ask you to return it in full within {{deadline_days}} days of this letter.\n{{#disputed}}\nI do not agree to the following proposed deductions: {{disputed}}\n{{/disputed}}{{#protection=protected}}\nI understand my deposit is protected with {{scheme_name}}. If we cannot agree the amount, I will use the scheme's free dispute resolution service. Once we agree the amount, please return it within 10 days.\n{{/protection}}{{#protection=unknown}}\nPlease confirm which government-approved tenancy deposit scheme protects my deposit, and send me the information you were required to provide within 30 days of receiving it.\n{{/protection}}{{#protection=not protected}}\nMy records indicate that my deposit was not placed in a government-approved tenancy deposit scheme within 30 days as required. If this is not resolved, I may apply to the county court, which can order the deposit to be repaid and may order you to pay up to three times the deposit.\n{{/protection}}\nI would prefer to resolve this without further steps. Please confirm by return how and when the deposit will be repaid.\n\nYours sincerely,\n\n{{tenant_name}}",
+    "citations": [
+      {
+        "source_id": "gb-govuk-tenancy-deposit-protection",
+        "label": "GOV.UK: Tenancy deposit protection"
+      }
+    ],
+    "disclaimer": "Information, not legal advice. Covers England and Wales; Scotland and Northern Ireland have separate schemes."
+  },
+  {
+    "id": "gb-late-payment-notice",
+    "title": "Late payment notice with statutory interest (UK, business to business)",
+    "category": "finance",
+    "jurisdictions": [
+      "GB"
+    ],
+    "description": "Chase an overdue invoice and claim statutory interest plus the fixed recovery sum under UK late payment legislation.",
+    "when_to_use": "When a business client is late paying your invoice and your contract does not set a different interest rate.",
+    "workflow_ids": [],
+    "fields": [
+      {
+        "id": "your_business",
+        "label": "Your name or business",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "client_name",
+        "label": "Client business name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "client_address",
+        "label": "Client address",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "invoice_number",
+        "label": "Invoice number",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "invoice_date",
+        "label": "Invoice date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "due_date",
+        "label": "Payment due date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "amount",
+        "label": "Invoice amount (£)",
+        "type": "money",
+        "required": true
+      },
+      {
+        "id": "fixed_sum",
+        "label": "Fixed recovery sum",
+        "type": "select",
+        "required": true,
+        "options": [
+          "£40 (debt up to £999.99)",
+          "£70 (£1,000 to £9,999.99)",
+          "£100 (£10,000 or more)"
+        ]
+      },
+      {
+        "id": "base_rate",
+        "label": "Bank of England base rate (%) on the due date",
+        "type": "number",
+        "required": true,
+        "placeholder": "e.g. 4.25",
+        "help": "Check the current and previous base rates on the Bank of England website."
+      },
+      {
+        "id": "pay_details",
+        "label": "Payment details",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "body": "{{your_business}}\n\n{{today}}\n\n{{client_name}}\n{{client_address}}\n\nOverdue invoice {{invoice_number}}\n\nInvoice {{invoice_number}} dated {{invoice_date}} for £{{amount}} was due for payment on {{due_date}} and remains unpaid.\n\nUnder the Late Payment of Commercial Debts legislation I am entitled to claim statutory interest at 8% plus the Bank of England base rate ({{base_rate}}%) from the due date until payment, and a fixed sum for the cost of recovering the debt of {{fixed_sum}}.\n\nPlease pay the outstanding £{{amount}}, plus interest and the fixed sum, within 7 days. An updated invoice showing the interest is attached.\n\nPayment details:\n{{pay_details}}\n\nIf you believe this invoice has already been paid or is in dispute, please tell me straight away.\n\nKind regards,\n\n{{your_business}}",
+    "citations": [
+      {
+        "source_id": "gb-govuk-late-commercial-payments",
+        "label": "GOV.UK: Late commercial payments: charging interest and debt recovery"
+      }
+    ],
+    "disclaimer": "Statutory interest does not apply if your contract specifies a different rate of interest. Information, not legal advice."
+  },
+  {
+    "id": "us-health-internal-appeal",
+    "title": "Health insurance internal appeal (US)",
+    "category": "health",
+    "jurisdictions": [
+      "US"
+    ],
+    "description": "Request an internal appeal of a denied claim, ask for the claim file and criteria, and (if urgent) an expedited external review in parallel.",
+    "when_to_use": "Within 180 days of the denial notice, for services your plan refused to cover or pay.",
+    "workflow_ids": [],
+    "fields": [
+      {
+        "id": "member_name",
+        "label": "Member name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "member_id",
+        "label": "Member ID",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "plan_name",
+        "label": "Health plan / insurer",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "claim_number",
+        "label": "Claim or reference number",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "denial_date",
+        "label": "Date of the denial notice",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "service",
+        "label": "Service or treatment denied",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "provider",
+        "label": "Treating provider",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "reason",
+        "label": "Reason given for the denial",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "id": "argument",
+        "label": "Why it should be covered",
+        "type": "textarea",
+        "required": true,
+        "help": "Facts, dates, what your clinician says, and the plan language you rely on.",
+        "max_length": 2500
+      },
+      {
+        "id": "urgent",
+        "label": "Is this urgent?",
+        "type": "select",
+        "required": true,
+        "options": [
+          "no",
+          "yes"
+        ]
+      }
+    ],
+    "body": "{{member_name}}\nMember ID: {{member_id}}\n\n{{today}}\n\n{{plan_name}}\nAppeals Department\n\nRequest for internal appeal: claim {{claim_number}}\n\nI am requesting an internal appeal of the denial notice dated {{denial_date}} for the following service: {{service}}, provided or ordered by {{provider}}.\n\nThe stated reason for denial was: {{reason}}\n\nI believe this decision is incorrect because: {{argument}}\n\nPlease send me, free of charge, the complete claim file, the specific plan provision relied on, and any clinical criteria or guidelines used in the decision.\n{{#urgent=yes}}\nThis is an urgent health situation. I request an expedited internal appeal and, at the same time, an expedited external review.\n{{/urgent}}\nI have kept copies of all documents. Please confirm receipt of this appeal in writing.\n\nSincerely,\n\n{{member_name}}",
+    "citations": [
+      {
+        "source_id": "us-healthcare-gov-internal-appeals",
+        "label": "HealthCare.gov: Internal appeals"
+      }
+    ],
+    "disclaimer": "Deadlines and procedures depend on your plan type; check your denial notice. Information, not legal or medical advice."
+  },
+  {
+    "id": "us-medical-bill-dispute",
+    "title": "Medical bill itemisation and dispute (US)",
+    "category": "health",
+    "jurisdictions": [
+      "US"
+    ],
+    "description": "Ask for an itemised bill, dispute duplicates and errors, and invoke No Surprises Act protections where they apply.",
+    "when_to_use": "Before paying a hospital or provider bill that looks wrong, includes duplicate lines, or is for out-of-network emergency care.",
+    "workflow_ids": [],
+    "fields": [
+      {
+        "id": "patient_name",
+        "label": "Patient name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "account_number",
+        "label": "Account number",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "provider_name",
+        "label": "Hospital or provider",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "date_of_service",
+        "label": "Date of service",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "issues",
+        "label": "Charges you dispute",
+        "type": "textarea",
+        "required": true,
+        "max_length": 2000
+      },
+      {
+        "id": "situation",
+        "label": "Which applies?",
+        "type": "select",
+        "required": true,
+        "options": [
+          "general errors",
+          "out-of-network emergency care",
+          "bill exceeds good faith estimate"
+        ]
+      },
+      {
+        "id": "estimate",
+        "label": "Good faith estimate amount ($), if any",
+        "type": "money",
+        "required": false
+      }
+    ],
+    "body": "{{patient_name}}\nAccount: {{account_number}}\n\n{{today}}\n\n{{provider_name}}\nBilling Department\n\nDispute and request for itemised bill: date of service {{date_of_service}}\n\nPlease send me a fully itemised bill for this account, showing each date of service, procedure code, quantity and unit price.\n\nI dispute the following charges: {{issues}}\n{{#situation=out-of-network emergency care}}\nThis bill is for emergency care. Under the No Surprises Act I am protected from unexpected out-of-network bills for emergency room visits, and my responsibility should be limited to in-network cost sharing. Please correct the balance.\n{{/situation}}{{#situation=bill exceeds good faith estimate}}\nMy good faith estimate was ${{estimate}}. The bill is at least $400 more than the estimate, and I intend to use the patient-provider dispute process.\n{{/situation}}\nPlease do not refer this account to collections while this dispute is open. I will pay any amount confirmed as correct.\n\nSincerely,\n\n{{patient_name}}",
+    "citations": [
+      {
+        "source_id": "us-cms-medical-bill-rights",
+        "label": "CMS: Medical bill rights (No Surprises Act)"
+      }
+    ],
+    "disclaimer": "No Surprises Act protections depend on the type of care and coverage. Information, not legal advice."
+  },
+  {
+    "id": "de-late-arrival-request",
+    "title": "Ask your German university for a late-arrival confirmation",
+    "category": "visa",
+    "jurisdictions": [
+      "DE"
+    ],
+    "description": "Email your university's international office for a letter accepting late arrival (or a place next semester), which the German missions in Pakistan say helps your visa application.",
+    "when_to_use": "When your visa decision may arrive after the semester starts.",
+    "workflow_ids": [
+      "de-student-visa-pk"
+    ],
+    "fields": [
+      {
+        "id": "name",
+        "label": "Your full name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "applicant_id",
+        "label": "Applicant or matriculation number",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "university",
+        "label": "University",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "programme",
+        "label": "Programme",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "semester_start",
+        "label": "Semester start date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "visa_status",
+        "label": "Visa application status",
+        "type": "textarea",
+        "required": true,
+        "placeholder": "e.g. documents uploaded on the Consular Services Portal on 3 May; awaiting appointment"
+      },
+      {
+        "id": "email",
+        "label": "Your email",
+        "type": "email",
+        "required": true
+      }
+    ],
+    "body": "Subject: Request for late-arrival confirmation, {{programme}} ({{applicant_id}})\n\nDear International Office,\n\nI have been admitted to {{programme}} at {{university}}, starting {{semester_start}}. My German student visa application is in progress: {{visa_status}}.\n\nThe German missions in Pakistan advise that students can help their application by submitting proof that the university accepts late arrival, or an enrolment letter for the next semester. Could you please issue a letter confirming the latest date I may arrive and still join this semester, or, if that is not possible, confirming my place for the following semester?\n\nThank you for your help.\n\nKind regards,\n{{name}}\n{{email}}",
+    "citations": [
+      {
+        "source_id": "de-pk-mission-student-visa",
+        "label": "German Missions in Pakistan: Visa for students"
+      }
+    ],
+    "disclaimer": "Universities decide late-arrival deadlines themselves."
+  },
+  {
+    "id": "de-visa-cover-letter",
+    "title": "Cover letter for a German student visa application",
+    "category": "visa",
+    "jurisdictions": [
+      "DE"
+    ],
+    "description": "A short, structured cover letter that lists your documents in the order the questionnaire generates them.",
+    "when_to_use": "When uploading to the Consular Services Portal or attending your appointment.",
+    "workflow_ids": [
+      "de-student-visa-pk"
+    ],
+    "fields": [
+      {
+        "id": "name",
+        "label": "Full name (as in passport)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "passport_number",
+        "label": "Passport number",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "university",
+        "label": "University",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "programme",
+        "label": "Programme",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "start",
+        "label": "Programme start",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "funding",
+        "label": "Proof of funds",
+        "type": "select",
+        "required": true,
+        "options": [
+          "blocked account",
+          "HEC scholarship",
+          "German or foreign official scholarship",
+          "Verpflichtungserklärung"
+        ]
+      },
+      {
+        "id": "funding_detail",
+        "label": "Funding details",
+        "type": "text",
+        "required": true,
+        "placeholder": "e.g. provider name, amount blocked"
+      },
+      {
+        "id": "documents",
+        "label": "Documents enclosed (one per line)",
+        "type": "textarea",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "body": "{{name}}\nPassport: {{passport_number}}\n\n{{today}}\n\nVisa Section\nGerman Embassy / Consulate General\n\nApplication for a national visa for study purposes\n\nI apply for a national visa to study {{programme}} at {{university}}, starting {{start}}.\n\nProof of funds: {{funding}} ({{funding_detail}}).\n\nEnclosed documents:\n{{documents}}\n\nAll copies are legible A4 scans in the order requested. I am happy to provide any further documents.\n\nYours faithfully,\n\n{{name}}",
+    "citations": [
+      {
+        "source_id": "de-pk-mission-student-visa",
+        "label": "German Missions in Pakistan: Visa for students"
+      },
+      {
+        "source_id": "de-pk-mission-finance",
+        "label": "German Missions in Pakistan: How to finance your stay"
+      }
+    ],
+    "disclaimer": "The Consular Services Portal questionnaire is the authoritative document list."
+  }
+]

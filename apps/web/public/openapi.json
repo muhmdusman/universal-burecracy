@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ClearPath static civic graph API",
-    "version": "772c69ee6a55",
+    "version": "8c92389571f5",
     "license": {
       "name": "MIT",
       "identifier": "MIT"

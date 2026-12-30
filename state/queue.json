@@ -155,9 +155,10 @@
       "title": "Feature 10: letter studio (react-hook-form + zod, signature pad, print, citation QR)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 88,
-      "retries": 0
+      "retries": 0,
+      "notes": "6 templates (GB deposit, GB late payment, US insurance appeal, US bill dispute, DE late-arrival request, DE cover letter); rhf+zod, signature, print, QR"
     },
     {
       "id": "f5-simulators",

@@ -19,6 +19,10 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 ## Changelog
 
+### Chunk 5 · action packet & letter studio (2026-12-30)
+- Six jurisdiction-aware templates: deposit return request (England & Wales, with protected/unknown/unprotected branches), UK late-payment notice (8% + base rate, £40/£70/£100 fixed sums), US health-plan internal appeal (expedited + parallel external review), US medical bill itemisation/No Surprises dispute, German university late-arrival request, German visa cover letter.
+- Logic-less renderer (`{{#field=value}}` branches, placeholders, jurisdiction date style) and Zod schemas generated from template fields; react-hook-form validation; drafts autosave locally after hydration-safe restore; drawn signature kept in memory only; print/PDF with QR citations; .txt export.
+
 ### Chunk 4 · triple-layer Cmd+K search (2026-12-30)
 - Palette (Watermelon command-search morph, full combobox/listbox semantics) now fuses three local layers: quick actions, Orama typo-tolerant BM25 and pre-computed concept vectors (reciprocal-rank fusion, "≈" badge for concept-only hits), plus Pagefind WASM full text over every page.
 - `uv run clearpath embed`: model2vec static embeddings, relevance-pruned vocabulary, PCA 48-d, int8 quantised (175 KB gzip). `scripts/refresh-data.sh` runs verify → compile → Parquet → embed → check.
