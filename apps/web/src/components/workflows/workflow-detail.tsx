@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Pause, Play, ShieldCheck, Square } from "lucide-react";
+import { ExternalLink, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Corpus, Workflow } from "@clearpath/schemas";
@@ -11,8 +11,8 @@ import { ContradictionList } from "@/components/blueprint/contradictions";
 import { RegisterSwitch, RegisterText, useRegister } from "@/components/blueprint/register-switch";
 import { EvidenceList, HashPill, VerificationBadge } from "@/components/evidence/evidence";
 import { PageBody, PageHeader } from "@/components/shell/page-header";
-import { Button, Card, Pill } from "@/components/ui/primitives";
-import { useSpeech } from "@/hooks/use-speech";
+import { AudioWalkthrough } from "@/components/audio/audio-walkthrough";
+import { Card, Pill } from "@/components/ui/primitives";
 import { useI18n } from "@/i18n/provider";
 import { useCorpus } from "@/lib/corpus-client";
 import { encodePlan } from "@/lib/plan-codec";
@@ -25,7 +25,6 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
   const today = useSyncExternalStore(() => () => {}, () => todayIso(), () => "2026-01-01");
   const [selected, setSelected] = useState<string | null>(null);
   const [reg] = useRegister();
-  const speech = useSpeech();
   const [speakingStep, setSpeakingStep] = useState<number | null>(null);
 
   const graphData = useMemo(() => {
@@ -34,16 +33,13 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
     return { g, layout: layoutGraph(g, { laneOrder: ["documents", "admission", "funding", "visa", "evidence", "dispute"] }), sched: runSchedule(g, { target: addDays(today, Math.max(60, total)), today }) };
   }, [w, today]);
 
-  const playFrom = (i: number) => {
-    const s = w.steps[i];
-    if (!s) {
-      setSpeakingStep(null);
-      return;
-    }
+  const segments = useMemo(
+    () => w.steps.map((st) => ({ id: st.id, title: st.title, text: reg === "official" ? st.evidence.map((e) => e.quote).join(" ") : st.text[reg] })),
+    [w, reg],
+  );
+  const onStep = (i: number | null) => {
     setSpeakingStep(i);
-    document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    const text = `${t("audio.step", { n: i + 1, total: w.steps.length })}. ${s.title}. ${reg === "official" ? s.evidence.map((e) => e.quote).join(" ") : s.text[reg]}`;
-    speech.speak(text, reg === "official" ? "en" : locale, () => playFrom(i + 1));
+    if (i !== null) document.getElementById(w.steps[i]!.id)?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   const sources = useMemo(() => {
@@ -79,26 +75,8 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
         <Card className="space-y-3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <RegisterSwitch />
-            {speech.supported && (
-              <div className="flex items-center gap-1.5">
-                {speakingStep === null ? (
-                  <Button variant="secondary" size="sm" onClick={() => playFrom(0)}>
-                    <Play size={14} /> {t("audio.listen")}
-                  </Button>
-                ) : (
-                  <>
-                    <Button variant="secondary" size="sm" onClick={() => (speech.paused ? speech.resume() : speech.pause())}>
-                      {speech.paused ? <Play size={14} /> : <Pause size={14} />} {speech.paused ? t("audio.resume") : t("audio.pause")}
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => { speech.stop(); setSpeakingStep(null); }}>
-                      <Square size={14} /> {t("audio.stop")}
-                    </Button>
-                    <span className="pill-mono">{t("audio.step", { n: speakingStep + 1, total: w.steps.length })}</span>
-                  </>
-                )}
-              </div>
-            )}
           </div>
+          <AudioWalkthrough segments={segments} lang={reg === "official" ? "en" : locale} onStep={onStep} />
           {corpus && <RegisterText text={w.summary} evidence={w.steps[0]!.evidence.slice(0, 1)} corpus={corpus} />}
           {!corpus && <p className="text-[14.5px] leading-relaxed">{w.summary.standard}</p>}
           {w.disclaimer && <p className="text-muted-foreground text-[12.5px]">{w.disclaimer}</p>}

@@ -3,14 +3,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, CalendarClock, ClipboardList, Coins, GitBranch, Radar, ShieldAlert, Waypoints } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Corpus } from "@clearpath/schemas";
 import { diffDays, formatHuman, type PlanningMode } from "@clearpath/dag-engine";
 import { assembleBlueprint, collectCosts, formatMoney, parseGoal, runPreflight, defaultProfile, type Blueprint } from "@clearpath/synthesizer";
 import { Card, Pill, SegmentedTabs, Stat } from "@/components/ui/primitives";
 import { BeamButton } from "@/components/vault/beam";
 import { useI18n } from "@/i18n/provider";
-import { planKey, useLocalSnapshot, useLocalState } from "@/lib/local-store";
+import { planKey, readLocal, useLocalSnapshot, useLocalState, writeLocal } from "@/lib/local-store";
 import { encodePlan, type PlanState } from "@/lib/plan-codec";
 import { ActionKit } from "./action-kit";
 import { Constellation } from "./constellation";
@@ -46,6 +46,13 @@ export function useBlueprint(goalText: string, corpus: Corpus, today: string) {
     }
   }, [goal, corpus, today, mode, target, completed]);
   const toggleDone = (id: string) => setDoneList((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
+  // register the plan in the on-device index used by the offline vault
+  useEffect(() => {
+    if (!bp?.workflows.length) return;
+    const index = readLocal<{ key: string; goal: string; updated: string }[]>("plans.index", []);
+    const rest = index.filter((p) => p.key !== key);
+    writeLocal("plans.index", [{ key, goal: goalText.trim(), updated: new Date().toISOString() }, ...rest].slice(0, 30));
+  }, [key, goalText, bp?.workflows.length]);
   return { key, bp, goal, target, setTarget, mode, setMode, completed, toggleDone, doneList };
 }
 

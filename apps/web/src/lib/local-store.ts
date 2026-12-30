@@ -38,6 +38,10 @@ function notify(key: string) {
 }
 const anyListenersRef = new Set<() => void>();
 
+export function readLocal<T>(key: string, fallback: T): T {
+  return read(key, fallback);
+}
+
 export function writeLocal<T>(key: string, value: T) {
   try {
     if (value === undefined) localStorage.removeItem(PREFIX + key);

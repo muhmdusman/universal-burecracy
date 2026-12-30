@@ -185,20 +185,20 @@
       "title": "Feature 12: audio walkthrough (Web Speech API + waveform scrubber)",
       "tier": 0,
       "kind": "feature",
-      "status": "in_progress",
+      "status": "verified",
       "priority": 80,
       "retries": 0,
-      "notes": "Per-step and whole-workflow narration shipped; waveform scrubber pending"
+      "notes": "Waveform-scrub adaptation: steps as bar clusters, drag/keyboard scrub, Web Speech narration in the active register"
     },
     {
       "id": "f13-vault",
       "title": "Feature 13: offline vault (service worker, local persistence, QR beam sync)",
       "tier": 0,
       "kind": "feature",
-      "status": "in_progress",
+      "status": "verified",
       "priority": 82,
       "retries": 0,
-      "notes": "QR beam + local store shipped; service worker pending"
+      "notes": "SW (network-first pages, cache-first engines, SWR data), corridor packs via MessageChannel, plan registry, QR beam incl. progress, install prompt, erase-all; offline E2E"
     },
     {
       "id": "f14-open-graph",

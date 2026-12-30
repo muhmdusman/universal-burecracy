@@ -19,6 +19,12 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 ## Changelog
 
+### Chunk 8 · offline vault, PWA and audio walkthrough (2026-12-30)
+- Service worker stamped with the corpus version at build: network-first navigations, cache-first static chunks and engines (DuckDB, pdf.js, jsDelivr fallback), stale-while-revalidate data; corridor packs cached on request with progress over a MessageChannel.
+- `/vault/`: offline readiness, storage estimate + persistence request, install prompt (with iOS instructions), corridor packs, on-device plan registry with QR beam of full progress, erase-all.
+- Web manifest with SVG + PNG + maskable icons rendered by `scripts/icons.mjs`.
+- Audio walkthrough adapted from Watermelon waveform-scrub: one bar cluster per step, drag/keyboard scrubbing (ARIA slider), narration in the selected register.
+
 ### Chunk 7 · cost engine, open data, MCP, freshness (2026-12-30)
 - `/costs/`: DuckDB-Wasm (dev136) in the tab over six Parquet tables, self-hosted with jsDelivr fallback, six preset queries (cash before day one, official fees, unquantified costs, slowest steps, evidence density, source status), Ctrl+Enter.
 - `/opportunities/`: verified coverage lines with verbatim quotes and cycle-marked deadlines.
