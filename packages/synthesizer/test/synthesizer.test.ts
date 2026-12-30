@@ -92,6 +92,20 @@ describe("assembleBlueprint", () => {
   });
 });
 
+describe("UK Student visa corridor", () => {
+  it("plans PK→London and warns that early bank evidence goes stale", () => {
+    const g = parseGoal("Pakistani CS graduate → master's in London, start Sep 2027", TODAY);
+    expect(g.destination?.code).toBe("GB");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toEqual(expect.arrayContaining(["gb-student-visa", "pk-degree-documents-abroad"]));
+    expect(bp.workflows.map((w) => w.id)).not.toContain("erasmus-mundus-joint-masters");
+    const trap = bp.schedule!.collisions.find((c) => c.kind === "asap_trap" && c.docId === "funds-evidence");
+    expect(trap?.maxAgeDays).toBe(31);
+    // the UK did not object to Pakistan's apostille accession, so the MOFA route stays
+    expect(bp.graph!.nodes.has("pk-degree-documents-abroad:mofa-attestation")).toBe(true);
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;

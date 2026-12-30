@@ -180,5 +180,35 @@
     "format": "html",
     "jurisdiction": "US",
     "language": "en"
+  },
+  {
+    "id": "gb-govuk-student-visa",
+    "url": "https://www.gov.uk/student-visa/print",
+    "title": "Student visa (printable guide)",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-tb-test",
+    "url": "https://www.gov.uk/tb-test-visa/print",
+    "title": "Tuberculosis tests for visa applicants (printable guide)",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-ihs",
+    "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+    "title": "Pay for UK healthcare as part of your immigration application: how much you pay",
+    "publisher": "GOV.UK",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
   }
 ]

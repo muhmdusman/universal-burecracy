@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T18:20:00Z",
+  "updated_at": "2026-12-30T20:10:00Z",
   "policy": {
     "reseed_when_pending_below": 25,
     "reseed_batch_size": 40
@@ -398,9 +398,10 @@
       "title": "Workflow: UK Student visa (gov.uk) incl. financial evidence 28-day rule",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 74,
-      "retries": 0
+      "retries": 0,
+      "notes": "GOV.UK student visa, TB test, IHS; 28-day/31-day funds rule and 6-month TB validity drive real expiry collisions; opens_days_before_target"
     },
     {
       "id": "t2-us-f1",
@@ -605,9 +606,10 @@
       "title": "UK Student visa: 28-day funds rule + 31-day statement age (real expiry-collision data)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 79,
-      "retries": 0
+      "retries": 0,
+      "notes": "GOV.UK student visa, TB test, IHS; 28-day/31-day funds rule and 6-month TB validity drive real expiry collisions; opens_days_before_target"
     }
   ]
 }

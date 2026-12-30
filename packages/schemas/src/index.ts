@@ -207,6 +207,8 @@ export const Step = z.object({
   optional: z.boolean().default(false),
   /** Free-form lane label for the constellation (e.g. "documents", "funding", "visa"). */
   lane: z.string().min(2).max(24),
+  /** Cannot start earlier than this many days before the plan's target (e.g. "apply at most 6 months before the course"). */
+  opens_days_before_target: z.number().int().positive().optional(),
   /** Conditional DAG: keep this step only for these destinations (pruned otherwise, edges bridged). */
   only_for_destinations: z.array(Jurisdiction).optional(),
   /** Conditional DAG: drop this step for these destinations. */

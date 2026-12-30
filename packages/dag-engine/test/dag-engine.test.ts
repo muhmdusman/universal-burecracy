@@ -202,6 +202,24 @@ describe("document expiry collisions", () => {
   });
 });
 
+describe("opening windows", () => {
+  it("delays the earliest start until the step opens and exposes the stale-evidence trap", () => {
+    const w = wf(
+      "uk",
+      [
+        { id: "funds", d: [28, 28, 28], produces: ["statement"] },
+        { id: "apply", deps: ["funds"], d: [1, 1, 1], consumes: [{ doc_id: "statement", max_age_days: 31 }] },
+      ],
+      [{ id: "statement", name: "Bank statement" }],
+    );
+    w.steps[1]!.opens_days_before_target = 183;
+    const g = buildGraph([w]);
+    const r = schedule(g, { target: "2027-09-01", today: "2026-12-30" });
+    expect(r.nodes.get("uk:apply")!.earliestStart).toBe(addDays("2027-09-01", -183));
+    expect(r.collisions.some((c) => c.kind === "asap_trap" && c.docName === "Bank statement")).toBe(true);
+  });
+});
+
 describe("layout", () => {
   it("places every prerequisite strictly left of its dependents", () => {
     const g = buildGraph([wf("a", [{ id: "x", lane: "docs" }, { id: "y", deps: ["x"], lane: "visa" }, { id: "z", deps: ["x", "y"] }])]);

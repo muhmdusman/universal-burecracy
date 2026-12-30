@@ -6,18 +6,22 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 4 (29 steps) |
+| Verified workflows | 5 (36 steps) |
 | Verified opportunities | 1 |
-| Sources in ledger (verified / total) | 18 / 18 |
-| Verbatim quotes verified | 179 / 179 |
+| Sources in ledger (verified / total) | 21 / 21 |
+| Verbatim quotes verified | 219 / 219 |
 | Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 30 |
+| Pre-flight rules | 37 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
 | Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 10 · UK Student visa corridor + opening windows (2026-12-30)
+- New workflow from GOV.UK (student visa, TB test, Immigration Health Surcharge): CAS, TB certificate (6 months from x-ray), 28 consecutive days of funds ending within 31 days of applying (£1,570/month London, £1,203 elsewhere, up to 9 months), £558 fee, £776/year IHS, biometrics (£0–£76.50), ~3-week decision, no travel before the visa start date. 7 pre-flight rules.
+- DAG engine: `opens_days_before_target` (e.g. "apply at most 6 months before the course") delays the forward pass, so the expiry analysis now warns that bank evidence gathered as early as possible is stale (32 days, limit 31) and says when to start holding funds.
 
 ### Chunk 9 · multilingual packs and RTL polish (2026-12-30)
 - UI strings for all 10 locales (en, ur, ar, es, fr, tr, de, zh, pt, hi); Urdu and Arabic cover the new blueprint keys as well; untranslated keys fall back to English.

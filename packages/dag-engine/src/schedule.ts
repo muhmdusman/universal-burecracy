@@ -114,7 +114,8 @@ export function schedule(g: Graph, opts: ScheduleOptions): ScheduleResult {
   const EF = new Map<string, number>();
   for (const id of g.order) {
     const n = g.nodes.get(id)!;
-    const es = completed.has(id) ? today : Math.max(today, ...n.deps.map((d) => EF.get(d)!));
+    const opens = n.opensDaysBeforeTarget !== undefined ? target - n.opensDaysBeforeTarget : today;
+    const es = completed.has(id) ? today : Math.max(today, opens, ...n.deps.map((d) => EF.get(d)!));
     ES.set(id, es);
     EF.set(id, es + dur.get(id)!);
   }

@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-30T18:06:41Z",
-  "version": "a44d5c3c3342",
+  "modified": "2026-12-30T18:12:31Z",
+  "version": "df74eeef5366",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 4,
-    "steps": 29,
+    "workflows": 5,
+    "steps": 36,
     "opportunities": 1,
-    "preflight_rules": 30,
+    "preflight_rules": 37,
     "contradictions": 3,
     "letters": 6,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 18,
-    "sources_verified": 18,
-    "quotes_checked": 179
+    "sources": 21,
+    "sources_verified": 21,
+    "quotes_checked": 217
   },
   "dataset": [
     {
@@ -56,6 +56,16 @@
       "modified": "2026-12-30",
       "spatial": [
         "GB-ENG"
+      ]
+    },
+    {
+      "title": "UK Student visa (applying from outside the UK)",
+      "identifier": "gb-student-visa",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/gb-student-visa.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "GB"
       ]
     },
     {

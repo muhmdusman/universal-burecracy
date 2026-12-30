@@ -13,6 +13,8 @@ export interface PlanNode {
   produces: string[];
   consumes: { docId: string; maxAgeDays?: number }[];
   optional: boolean;
+  /** step cannot start earlier than target minus this many days */
+  opensDaysBeforeTarget?: number;
   /** index of the step inside its workflow, used for stable ordering */
   ordinal: number;
 }
@@ -103,6 +105,7 @@ export function buildGraph(workflows: readonly Workflow[], opts: BuildOptions = 
         produces: [...s.produces],
         consumes: s.consumes.map((c) => ({ docId: c.doc_id, maxAgeDays: c.max_age_days })),
         optional: s.optional,
+        opensDaysBeforeTarget: s.opens_days_before_target,
         ordinal: i,
       });
     });

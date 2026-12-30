@@ -244,6 +244,11 @@
       "minLength": 2,
       "maxLength": 24
     },
+    "opens_days_before_target": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
     "only_for_destinations": {
       "type": "array",
       "items": {

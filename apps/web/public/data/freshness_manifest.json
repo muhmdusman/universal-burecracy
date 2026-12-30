@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T17:52:41Z",
+  "generated_at": "2026-12-30T18:12:06Z",
   "sources": {
     "de-aa-blocked-account": {
       "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
       "text_sha256": "fb2a59d9df685a280ff9854f7648600588ad9295bda56b1869d788aee3d01976",
       "sha256": "045cf25873db214788df15393a0c03c6315c61019e5a0bd2529a73c738fa9add",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "workflows/de-student-visa-pk.json"
@@ -15,7 +15,7 @@
       "url": "https://pakistan.diplo.de/pk-en/service/1995528-1995528",
       "text_sha256": "aeb2612afe488ecf4fadb20e309ed6f82cec21515d21838a0ae6961d679a34ec",
       "sha256": "96c9aa218435262d4851b3a56b833d771ad9e76247d5ab0b14b1fa6e648dd436",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "contradictions/de-pk-official-conflicts.json",
@@ -28,7 +28,7 @@
       "url": "https://pakistan.diplo.de/pk-en/service/legal-uess-1680522",
       "text_sha256": "d4ebf5bc33ef1b8219e3ccc395c6b60a6a1d642ac7ccd5b2deaa316684b0d32c",
       "sha256": "c7cb02316f0ae95846f2e6055a60f08bf438abf90f7342eafe697ee3180515fe",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "contradictions/de-pk-official-conflicts.json",
@@ -41,7 +41,7 @@
       "url": "https://pakistan.diplo.de/resource/blob/2208710/8700e67dd4600fe39730aa32fec307ab/study-visa-leaflet-data.pdf",
       "text_sha256": "40f299056a5af50083e40b22e4a06750a7e7df3262d64556ef47e61ec6cc8446",
       "sha256": "da35327274a2f56a7310ad1cfac2dbdd59598a18773a368a41d40d44d63e6292",
-      "verified_at": "2026-12-30T17:52:40Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "contradictions/de-pk-official-conflicts.json",
@@ -54,7 +54,7 @@
       "url": "https://pakistan.diplo.de/pk-en/service/2-study-visa-seite-1676104",
       "text_sha256": "04dab4309a08b7a3ec4cec22f4ae3f6f3d8e94e2c1162638d476549261008345",
       "sha256": "15299ac7a3b670e80888013f7420dc80bacc8fa34d620357dd117e3127660de6",
-      "verified_at": "2026-12-30T17:52:40Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "preflight/de-student-visa-pk.json",
@@ -66,7 +66,7 @@
       "url": "https://pakistan.diplo.de/pk-en/service/2208622-2208622",
       "text_sha256": "814cc7fda67dbcb93f7636f4ac16e5845f82ca2cb580bbed1a44d4056a540efb",
       "sha256": "fdc0cab0f914a8fb6b58275bf74686a639270e2a6192ca66e1b1af2e130c93a1",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "preflight/de-student-visa-pk.json",
@@ -78,7 +78,7 @@
       "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
       "text_sha256": "340b50f9cf4a9eba0d965aecbd6bf09f94e90ea2cf9f9fb20b3605354ccf547c",
       "sha256": "296c6fe9b8679140e5d25fcf24fcf6c759d5be3fd435e118896985a577737aa2",
-      "verified_at": "2026-12-30T17:52:40Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "opportunities/erasmus-mundus-joint-masters.json",
@@ -90,7 +90,7 @@
       "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "text_sha256": "dd5b48fcd7c7144072b7eaa268f731c3161a4ab62147ce235495edba77a34345",
       "sha256": "d5bb80e8e56893f9682d45eb071864c34c4caf739fab60c72aa3923c089b9a44",
-      "verified_at": "2026-12-30T17:52:40Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "opportunities/erasmus-mundus-joint-masters.json",
@@ -102,7 +102,7 @@
       "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
       "text_sha256": "fef399c1b4ed1963118b0a2243288109575a604b03a7d8e61ce82952e4cc56d9",
       "sha256": "9b2de3311c8dee4e8ce8f39b40b4ecf7d6d3fff6c2af6fa5a24847d605757a00",
-      "verified_at": "2026-12-30T17:52:40Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "opportunities/erasmus-mundus-joint-masters.json",
@@ -110,21 +110,53 @@
         "workflows/erasmus-mundus-joint-masters.json"
       ]
     },
+    "gb-govuk-ihs": {
+      "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+      "text_sha256": "71663def6ea55dea2b854a0a46f1f7764fd717f31caf34cfab5459de2552f4ff",
+      "sha256": "1782124e847f62183a583d6b6734ff600f5cc263836b78618c22e285084c78f3",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/gb-student-visa.json"
+      ]
+    },
     "gb-govuk-late-commercial-payments": {
       "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/print",
       "text_sha256": "e446484a679650fa675a4f7d58ea1f630951e4b9c1014c224e19a77163edaa22",
       "sha256": "c27d778606c656ea75851f74d8c8405ffb2f02bc630913979c6285eb8b4b81db",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "redflags/freelance.json"
+      ]
+    },
+    "gb-govuk-student-visa": {
+      "url": "https://www.gov.uk/student-visa/print",
+      "text_sha256": "f5c7317a4e91fa2ead773f60aceeb2d7b171432dcf7c976a52183d03952bb86c",
+      "sha256": "2d8b685f64a52a73a7c1b4e55e9844e0ac9e1e6c99f36a78ca7c7a21ca2d3a00",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-student-visa.json",
+        "workflows/gb-student-visa.json"
+      ]
+    },
+    "gb-govuk-tb-test": {
+      "url": "https://www.gov.uk/tb-test-visa/print",
+      "text_sha256": "ddb60be3b7f99686d6be5bc21b11b04c25f9764954c6aab79348270e2ae49f8a",
+      "sha256": "843467def0a127eae1a7b3db13167aa7bbf6c4c514ddebef7f7e61c8dec3ce85",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-student-visa.json",
+        "workflows/gb-student-visa.json"
       ]
     },
     "gb-govuk-tenancy-deposit-protection": {
       "url": "https://www.gov.uk/tenancy-deposit-protection/print",
       "text_sha256": "2491c6326921e7a4e5603701d38e3082aad2e59f6d707e4293597e9060e99898",
       "sha256": "866afb40f22d93016c5915fbb006df900d3d85af1119bdc75830e9055cbba740",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "preflight/gb-eng-deposit-dispute.json",
@@ -136,7 +168,7 @@
       "url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1466&disp=type",
       "text_sha256": "45200340508649a3501e94a9afcd99c9c5b2afe7174bd63edecae8c85237e3ff",
       "sha256": "f52662f674a9c9e8a83889dce8e08ff6b49462c8bf7e75d9c7c55926e762a625",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "preflight/de-student-visa-pk.json",
@@ -148,7 +180,7 @@
       "url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
       "text_sha256": "44384804f45bf7df29de10611726baccee7262c3b1192c02077311704fab28ee",
       "sha256": "3a904584294d0ee220eef3be65c16b55014fe9546d30ddbc59293ed473d04bb2",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "preflight/pk-degree-documents-abroad.json",
@@ -159,7 +191,7 @@
       "url": "https://pakemb.de/consular-services/attestations/",
       "text_sha256": "29fd7cf72d2fb4b257267bf42961f817b0158a21c9b91dbbd17a021eecf9bcf5",
       "sha256": "5e6ab5c257124ed6917d7438f391283382725ad7707dfe8cb83efcb7164c8c7f",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "workflows/pk-degree-documents-abroad.json"
@@ -169,7 +201,7 @@
       "url": "https://www.hec.gov.pk/english/services/students/DAS/Pages/Degree-Attestation.aspx",
       "text_sha256": "ce7ad0192ae7891410c577147b23bf0c9b14eb7ac0c9920eccf0b304c2e9a8e6",
       "sha256": "5c1dae64146d0bda12ec2c196ecbfc1fc149beb46cc3ccba05e7132f0ea011cb",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "contradictions/de-pk-official-conflicts.json",
@@ -181,7 +213,7 @@
       "url": "https://eservices.hec.gov.pk/assets/manuals/AttestationDetails-Manual.pdf",
       "text_sha256": "c7b0208a4d4ab5b2d7d2fc83f32f70e28c32d6fa39ca24a569d75abc2d89db5c",
       "sha256": "0c7166ceec433559d2810fc2134ab26c3a8ef7ed01fbbf3993136e0601e6ba0c",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "contradictions/de-pk-official-conflicts.json"
@@ -191,7 +223,7 @@
       "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
       "text_sha256": "f37dd12b244b8366a8d0e611588a5911c105379f267923174e684005efdccad7",
       "sha256": "59b9f88e4fc106a502a51a4193ef4e1403f58f9c402987dc9bc7b4c12e5a55fc",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "redflags/insurance_denial.json",
@@ -202,7 +234,7 @@
       "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
       "text_sha256": "ec07e769d4bb7bb4afa9949f5cb66b0026295c07c2822a5c17a360e38116297d",
       "sha256": "9793ff821647c7aad57689c871dd679cc70e939f6b16532f10be24f5b3f92fae",
-      "verified_at": "2026-12-30T17:52:41Z",
+      "verified_at": "2026-12-30T18:12:06Z",
       "status": "verified",
       "used_by": [
         "redflags/insurance_denial.json"
