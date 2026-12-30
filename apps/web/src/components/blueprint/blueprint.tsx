@@ -1,0 +1,171 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, CalendarClock, ClipboardList, Coins, GitBranch, Radar, ShieldAlert, Waypoints } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Corpus } from "@clearpath/schemas";
+import { diffDays, formatHuman, type PlanningMode } from "@clearpath/dag-engine";
+import { assembleBlueprint, collectCosts, formatMoney, parseGoal, runPreflight, defaultProfile, type Blueprint } from "@clearpath/synthesizer";
+import { Card, Pill, SegmentedTabs, Stat } from "@/components/ui/primitives";
+import { BeamButton } from "@/components/vault/beam";
+import { useI18n } from "@/i18n/provider";
+import { planKey, useLocalSnapshot, useLocalState } from "@/lib/local-store";
+import { encodePlan, type PlanState } from "@/lib/plan-codec";
+import { ActionKit } from "./action-kit";
+import { Constellation } from "./constellation";
+import { ContradictionList } from "./contradictions";
+import { CostPanel } from "./costs";
+import { PreflightPanel } from "./preflight";
+import { StepDrawer } from "./step-drawer";
+import { Timeline } from "./timeline";
+
+type Tab = "constellation" | "timeline" | "preflight" | "costs" | "contradictions" | "kit";
+
+interface Props {
+  goalText: string;
+  corpus: Corpus;
+  today: string;
+  variant?: "hero" | "workspace";
+  initialTab?: Tab;
+}
+
+export function useBlueprint(goalText: string, corpus: Corpus, today: string) {
+  const key = planKey(goalText.trim().toLowerCase());
+  const [target, setTarget] = useLocalState<string | null>(`${key}.target`, null);
+  const [mode, setMode] = useLocalState<PlanningMode>(`${key}.mode`, "safe");
+  const [doneList, setDoneList] = useLocalState<string[]>(`${key}.done`, []);
+  const completed = useMemo(() => new Set(doneList), [doneList]);
+  const goal = useMemo(() => parseGoal(goalText, today), [goalText, today]);
+  const bp = useMemo<Blueprint | null>(() => {
+    try {
+      return assembleBlueprint(goal, corpus, { today, mode, target: target ?? undefined, completed });
+    } catch (e) {
+      console.error(e);
+      return null;
+    }
+  }, [goal, corpus, today, mode, target, completed]);
+  const toggleDone = (id: string) => setDoneList((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
+  return { key, bp, goal, target, setTarget, mode, setMode, completed, toggleDone, doneList };
+}
+
+export function BlueprintView({ goalText, corpus, today, variant = "hero", initialTab = "constellation" }: Props) {
+  const { t, locale } = useI18n();
+  const { key, bp, setTarget, mode, setMode, completed, toggleDone, doneList } = useBlueprint(goalText, corpus, today);
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const packKeys = useMemo(() => (bp?.preflight ?? []).map((p) => `${key}.preflight.${p.id}`), [bp, key]);
+  const snapshot = useLocalSnapshot(packKeys);
+  const flags = useMemo(() => {
+    if (!bp) return 0;
+    const raws = snapshot.split("\u0001");
+    return bp.preflight.reduce((n, p, i) => {
+      let saved: Record<string, string | number | boolean> = {};
+      try {
+        saved = raws[i] ? JSON.parse(raws[i]!) : {};
+      } catch {
+        /* ignore corrupt entries */
+      }
+      return n + runPreflight(p, { ...defaultProfile(p), ...saved }).triggered.length;
+    }, 0);
+  }, [bp, snapshot]);
+
+  if (!bp || !bp.graph || !bp.layout || !bp.schedule) return null;
+  const { graph, layout, schedule, workflows } = bp;
+  const runway = diffDays(schedule.startBy, today);
+  const costs = collectCosts(workflows);
+  const main = costs.totals[0];
+  const planState: PlanState = { v: 1, goal: goalText, target: bp.target, mode, done: doneList };
+
+  const tabs = [
+    { id: "constellation" as const, label: t("blueprint.constellation"), icon: <Waypoints size={14} /> },
+    { id: "timeline" as const, label: t("blueprint.timeline"), icon: <CalendarClock size={14} /> },
+    { id: "preflight" as const, label: t("blueprint.preflight"), icon: <ShieldAlert size={14} />, badge: flags ? <span className="bg-critical rounded-full px-1.5 text-[10px] text-white">{flags}</span> : undefined },
+    { id: "costs" as const, label: t("blueprint.costs"), icon: <Coins size={14} /> },
+    { id: "contradictions" as const, label: t("blueprint.contradictions"), icon: <Radar size={14} />, badge: bp.contradictions.length ? <span className="bg-caution rounded-full px-1.5 text-[10px] text-white">{bp.contradictions.length}</span> : undefined },
+    { id: "kit" as const, label: t("blueprint.kit"), icon: <ClipboardList size={14} /> },
+  ];
+
+  return (
+    <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 30 }} aria-label={t("blueprint.title")} className="space-y-4">
+      <Card className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3 lg:grid-cols-6">
+        <Stat label={t("blueprint.startBy")} value={formatHuman(schedule.startBy, locale)} hint={runway < 0 ? t("blueprint.behind", { n: -runway }) : t("blueprint.days", { n: runway }) + " runway"} tone={runway < 0 ? "critical" : runway < 30 ? "caution" : undefined} />
+        <Stat label={bp.asap ? "Done by (ASAP)" : t("timeline.target")} value={formatHuman(bp.target, locale)} hint={bp.asap ? "no deadline given: fastest safe path" : bp.targetIsDefault ? "default: next intake" : "from your sentence"} />
+        <Stat label="Steps" value={graph.nodes.size} hint={`${schedule.criticalPath.length} on the critical path`} />
+        <Stat label="Official sources" value={bp.sourceIds.length} hint="verbatim-verified" tone="verified" />
+        <Stat label={t("costs.upfront")} value={main ? formatMoney(main.spentMax + main.lockedMax, main.currency, locale) : "—"} hint={main && main.lockedMax ? `${formatMoney(main.lockedMax, main.currency, locale)} parked` : costs.totals.length > 1 ? `+ ${costs.totals.length - 1} other currencies` : undefined} />
+        <Stat label="Risk flags" value={flags} hint={`${bp.contradictions.length} source contradictions`} tone={flags ? "caution" : "verified"} />
+      </Card>
+
+      {!schedule.feasible && (
+        <div className="border-critical/30 bg-critical-soft flex flex-wrap items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[13px]">
+          <span className="text-critical font-semibold">At {mode} processing times this misses {formatHuman(bp.target, locale)} by {-schedule.minSlackDays} days.</span>
+          {bp.alternative ? (
+            <span>
+              It works at <button type="button" className="text-primary font-medium underline underline-offset-2" onClick={() => setMode(bp.alternative!.mode)}>{bp.alternative.mode}</button> processing times ({bp.alternative.slackDays} days spare). Start the critical-path steps this week.
+            </span>
+          ) : (
+            <span>Consider a later intake or deadline; the timeline shows which steps are already late.</span>
+          )}
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-2">
+        <SegmentedTabs ariaLabel={t("blueprint.title")} idPrefix="bp" items={tabs} value={tab} onChange={setTab} />
+        <div className="ms-auto flex items-center gap-2">
+          <BeamButton state={planState} />
+          {variant === "hero" && (
+            <Link href={`/plan/#p=${encodePlan(planState)}`} className="bg-primary text-primary-foreground inline-flex h-8 items-center gap-1.5 rounded-xl px-3 text-[13px] font-medium shadow-[var(--shadow-elevated)] hover:brightness-110">
+              {t("blueprint.openWorkspace")} <ArrowUpRight size={14} />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      <div id="bp-panel" role="tabpanel" aria-labelledby={`bp-tab-${tab}`}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.16 }}>
+            {tab === "constellation" && (
+              <div className="space-y-3">
+                <Constellation graph={graph} layout={layout} schedule={schedule} completed={completed} selected={selected} onSelect={setSelected} height={variant === "hero" ? 440 : 600} />
+                <div className="flex flex-wrap gap-2 text-[12.5px]">
+                  {bp.matches.map((m) => (
+                    <Pill key={m.workflow.id} tone="primary">
+                      <GitBranch size={11} /> {m.workflow.title} <span className="text-muted-foreground">· {m.reasons.slice(0, 2).join(" · ")}</span>
+                    </Pill>
+                  ))}
+                  {bp.prunedSteps.length > 0 && <Pill tone="neutral">{bp.prunedSteps.length} step(s) skipped for {bp.goal.destination?.name}</Pill>}
+                </div>
+              </div>
+            )}
+            {tab === "timeline" && (
+              <Timeline graph={graph} schedule={schedule} workflows={workflows} today={today} target={bp.target} mode={mode} onTarget={setTarget} onMode={setMode} onSelect={setSelected} goalText={goalText} />
+            )}
+            {tab === "preflight" && (
+              <div className="space-y-6">
+                {bp.preflight.map((p) => (
+                  <PreflightPanel key={p.id} pack={p} corpus={corpus} storageKey={key} />
+                ))}
+              </div>
+            )}
+            {tab === "costs" && <CostPanel workflows={workflows} corpus={corpus} storageKey={key} />}
+            {tab === "contradictions" && <ContradictionList items={bp.contradictions} corpus={corpus} />}
+            {tab === "kit" && <ActionKit goal={goalText} graph={graph} schedule={schedule} workflows={workflows} corpus={corpus} target={bp.target} completed={completed} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <StepDrawer
+        open={!!selected}
+        onClose={() => setSelected(null)}
+        nodeId={selected}
+        workflows={workflows}
+        corpus={corpus}
+        scheduled={selected ? schedule.nodes.get(selected) : undefined}
+        done={selected ? completed.has(selected) : false}
+        onToggleDone={() => selected && toggleDone(selected)}
+      />
+    </motion.section>
+  );
+}

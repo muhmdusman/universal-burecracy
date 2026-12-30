@@ -17,6 +17,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
@@ -69,9 +70,15 @@ export function CommandPaletteProvider({ children }: { children: ReactNode }) {
 
 const sharedTransition = { type: "spring" as const, stiffness: 520, damping: 42, mass: 0.7 };
 
+const subscribeNoop = () => () => {};
+function useIsMac() {
+  return useSyncExternalStore(subscribeNoop, () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), () => true);
+}
+
 export function CommandTrigger({ className }: { className?: string }) {
   const { open, setOpen } = useCommandPalette();
   const t = useT();
+  const mac = useIsMac();
   return (
     <div className={cn("relative h-9 w-full max-w-64", className)}>
       {!open && (
@@ -86,7 +93,7 @@ export function CommandTrigger({ className }: { className?: string }) {
         >
           <Search size={15} className="opacity-60" />
           <span className="truncate font-medium">{t("nav.search")}</span>
-          <kbd className="pill-mono ms-auto hidden !px-1.5 sm:inline">⌘K</kbd>
+          <kbd className="pill-mono ms-auto hidden !px-1.5 sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
         </motion.button>
       )}
     </div>

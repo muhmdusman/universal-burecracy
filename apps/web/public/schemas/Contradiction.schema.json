@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 4
+    },
+    "attribute": {
+      "type": "string",
+      "minLength": 2
+    },
+    "workflow_ids": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 96,
+        "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+      }
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ]
+    },
+    "sides": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 8
+          },
+          "normalized_value": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "quote",
+          "normalized_value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "analysis": {
+      "type": "string",
+      "minLength": 10
+    },
+    "stricter_path": {
+      "type": "string",
+      "minLength": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "explained",
+        "resolved"
+      ]
+    },
+    "detected_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "last_checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "clarification_email": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "topic",
+    "attribute",
+    "workflow_ids",
+    "severity",
+    "sides",
+    "analysis",
+    "stricter_path",
+    "status",
+    "detected_at",
+    "last_checked",
+    "clarification_email"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,304 @@
+{
+  "candidates": [
+    {
+      "attribute": "attestation_fee",
+      "currency": "PKR",
+      "values": [
+        700.0,
+        3000.0
+      ],
+      "sources": [
+        "pk-hec-degree-attestation",
+        "pk-hec-eservices-manual"
+      ],
+      "facts": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "attribute": "attestation_fee",
+          "value": 3000.0,
+          "currency": "PKR",
+          "context": "nsibility for the correctness of the provided information and uploaded documents. 7. Payment through 1-Link.(1-Bill) The attestation fee is Rs. 3,000 per document (degree, transcript, provisional certificate, o"
+        },
+        {
+          "source_id": "pk-hec-eservices-manual",
+          "attribute": "attestation_fee",
+          "value": 700.0,
+          "currency": "PKR",
+          "context": "ds to increase the document count. 4. For attestation of original document, fee is 1000 Rs. 5. For attestation of photocopy document, fee is 700 Rs. 6. You will need to pay the Total Amount mentioned below at"
+        }
+      ]
+    },
+    {
+      "attribute": "blocked_account_amount",
+      "currency": "EUR",
+      "values": [
+        36.0,
+        992.0,
+        11208.0,
+        11904.0
+      ],
+      "sources": [
+        "de-pk-mission-finance",
+        "de-pk-mission-legal",
+        "de-pk-mission-student-leaflet"
+      ],
+      "facts": [
+        {
+          "source_id": "de-pk-mission-finance",
+          "attribute": "blocked_account_amount",
+          "value": 992.0,
+          "currency": "EUR",
+          "context": "nts From 1 January 2025 the presumed annual requirement that must be paid into the blocked account when applying for a visa will increase to 992,00 Euros monthly or 11.904,00 Euros yearly. This increased amount"
+        },
+        {
+          "source_id": "de-pk-mission-finance",
+          "attribute": "blocked_account_amount",
+          "value": 11904.0,
+          "currency": "EUR",
+          "context": "the presumed annual requirement that must be paid into the blocked account when applying for a visa will increase to 992,00 Euros monthly or 11.904,00 Euros yearly. This increased amount applies to all visa applica"
+        },
+        {
+          "source_id": "de-pk-mission-legal",
+          "attribute": "blocked_account_amount",
+          "value": 36.0,
+          "currency": "EUR",
+          "context": "ntment: • Valid passport • Confirmation letter for your blocked account • Fee (cash in PKR) for issuing the Blocked Account Release Letter (36€; around 12,000 PKR depending on the current exchange rate o"
+        },
+        {
+          "source_id": "de-pk-mission-student-leaflet",
+          "attribute": "blocked_account_amount",
+          "value": 11208.0,
+          "currency": "EUR",
+          "context": "sufficient language skills in the language of instruction ☐ 11) Proof of sufficient financial means for living expenses ☐ blocked account (11,208 EUR for one year) ☐ official obligation letter issued by an Ali"
+        }
+      ]
+    },
+    {
+      "attribute": "consular_service_fee",
+      "currency": "EUR",
+      "values": [
+        25.0,
+        36.0
+      ],
+      "sources": [
+        "de-pk-mission-finance",
+        "de-pk-mission-legal"
+      ],
+      "facts": [
+        {
+          "source_id": "de-pk-mission-finance",
+          "attribute": "consular_service_fee",
+          "value": 25.0,
+          "currency": "EUR",
+          "context": "our signature. For an appointment with the Consular Section of the Embassy please click: here. The fee to be paid directly at the Embassy is 25,- € (about 5400 PKR), but may change due to exchange rate. Plea"
+        },
+        {
+          "source_id": "de-pk-mission-legal",
+          "attribute": "consular_service_fee",
+          "value": 36.0,
+          "currency": "EUR",
+          "context": "ntment: • Valid passport • Confirmation letter for your blocked account • Fee (cash in PKR) for issuing the Blocked Account Release Letter (36€; around 12,000 PKR depending on the current exchange rate o"
+        }
+      ]
+    },
+    {
+      "attribute": "scholarship_monthly",
+      "currency": "EUR",
+      "values": [
+        13.0,
+        19.0,
+        750.0,
+        992.0,
+        1400.0,
+        11904.0
+      ],
+      "sources": [
+        "de-pk-mission-finance",
+        "eu-erasmus-programme-guide-emjm",
+        "pk-embassy-berlin-attestations"
+      ],
+      "facts": [
+        {
+          "source_id": "de-pk-mission-finance",
+          "attribute": "scholarship_monthly",
+          "value": 992.0,
+          "currency": "EUR",
+          "context": "nts From 1 January 2025 the presumed annual requirement that must be paid into the blocked account when applying for a visa will increase to 992,00 Euros monthly or 11.904,00 Euros yearly. This increased amount"
+        },
+        {
+          "source_id": "de-pk-mission-finance",
+          "attribute": "scholarship_monthly",
+          "value": 11904.0,
+          "currency": "EUR",
+          "context": "the presumed annual requirement that must be paid into the blocked account when applying for a visa will increase to 992,00 Euros monthly or 11.904,00 Euros yearly. This increased amount applies to all visa applica"
+        },
+        {
+          "source_id": "eu-erasmus-programme-guide-emjm",
+          "attribute": "scholarship_monthly",
+          "value": 750.0,
+          "currency": "EUR",
+          "context": "elated to student participation in the course to Erasmus Mundus scholarship holders. The maximum contribution to the institutional costs is: 750 Euros/month x DR x NRES Where: DR = max. duration in months of"
+        },
+        {
+          "source_id": "eu-erasmus-programme-guide-emjm",
+          "attribute": "scholarship_monthly",
+          "value": 1400.0,
+          "currency": "EUR",
+          "context": "hips for targeted regions of the world, if applicable). Calculation of the maximum scholarship per student The scholarship is calculated as: 1 400 Euros/month x DS Where DS = duration of the Master programme. C"
+        },
+        {
+          "source_id": "eu-erasmus-programme-guide-emjm",
+          "attribute": "scholarship_monthly",
+          "value": 1400.0,
+          "currency": "EUR",
+          "context": "Calculation of the maximum EMJM scholarship amount for the duration of the grant agreement The maximum scholarship amount is calculated as: 1 400 Euros/month x DR x NRS Where: DR = max. duration in months of t"
+        },
+        {
+          "source_id": "pk-embassy-berlin-attestations",
+          "attribute": "scholarship_monthly",
+          "value": 13.0,
+          "currency": "EUR",
+          "context": "kistani National Abroad 25€ Attestation of application forms for citizenship certificates 37€ Issuing of Life certificate to pensioners, etc 13€ Attesting signature, and seal to quarterly or monthly decla"
+        },
+        {
+          "source_id": "pk-embassy-berlin-attestations",
+          "attribute": "scholarship_monthly",
+          "value": 13.0,
+          "currency": "EUR",
+          "context": "ife certificate to pensioners, etc 13€ Attesting signature, and seal to quarterly or monthly declaration for govt. pay, half pay or pension. 13€ Attesting signature to any other Declaration of Existence 1"
+        },
+        {
+          "source_id": "pk-embassy-berlin-attestations",
+          "attribute": "scholarship_monthly",
+          "value": 19.0,
+          "currency": "EUR",
+          "context": "d seal to quarterly or monthly declaration for govt. pay, half pay or pension. 13€ Attesting signature to any other Declaration of Existence 19€ Attesting academic certificates e.g. Degrees, Diplomas, but"
+        }
+      ]
+    },
+    {
+      "attribute": "visa_fee_national",
+      "currency": "EUR",
+      "values": [
+        17.0,
+        45.0,
+        75.0,
+        90.0
+      ],
+      "sources": [
+        "de-pk-mission-student-leaflet",
+        "de-pk-mission-visa-general"
+      ],
+      "facts": [
+        {
+          "source_id": "de-pk-mission-student-leaflet",
+          "attribute": "visa_fee_national",
+          "value": 75.0,
+          "currency": "EUR",
+          "context": "ertificates (if applicable) ☐ 14) Travel health insurance - valid from intended date of travel - ☐ 15) Others: ☐ Visa Fee - in the amount of 75 EUR, to be paid in PKR - Completeness of application My applica"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_national",
+          "value": 90.0,
+          "currency": "EUR",
+          "context": "d their thumb impression, not one of the parents. Visa Fees Visa fees are due in PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_national",
+          "value": 45.0,
+          "currency": "EUR",
+          "context": "nts. Visa Fees Visa fees are due in PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\")"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_national",
+          "value": 90.0,
+          "currency": "EUR",
+          "context": "PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for childre"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_national",
+          "value": 75.0,
+          "currency": "EUR",
+          "context": "Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for children age 0-17 € 37,50 Dependents of E"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_national",
+          "value": 17.0,
+          "currency": "EUR",
+          "context": "Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for children age 0-17 € 37,50 Dependents of EU citizens exempt Payment German Embas"
+        }
+      ]
+    },
+    {
+      "attribute": "visa_fee_schengen",
+      "currency": "EUR",
+      "values": [
+        45.0,
+        75.0,
+        90.0
+      ],
+      "sources": [
+        "de-pk-mission-visa-general"
+      ],
+      "facts": [
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_schengen",
+          "value": 90.0,
+          "currency": "EUR",
+          "context": "d their thumb impression, not one of the parents. Visa Fees Visa fees are due in PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_schengen",
+          "value": 45.0,
+          "currency": "EUR",
+          "context": "nts. Visa Fees Visa fees are due in PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\")"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_schengen",
+          "value": 90.0,
+          "currency": "EUR",
+          "context": "PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for childre"
+        },
+        {
+          "source_id": "de-pk-mission-visa-general",
+          "attribute": "visa_fee_schengen",
+          "value": 75.0,
+          "currency": "EUR",
+          "context": "Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for children age 0-17 € 37,50 Dependents of E"
+        }
+      ]
+    }
+  ],
+  "exchange_rate_flags": [
+    {
+      "issue": "inconsistent implied EUR->PKR exchange rates",
+      "min": 216.0,
+      "max": 333.3,
+      "conversions": [
+        {
+          "source_id": "de-pk-mission-finance",
+          "eur": 25.0,
+          "pkr": 5400.0,
+          "rate": 216.0,
+          "context": " appointment with the Consular Section of the Embassy please click: here. The fee to be paid directly at the Embassy is 25,- € (about 5400 PKR), but may change due to exchange rate. "
+        },
+        {
+          "source_id": "de-pk-mission-legal",
+          "eur": 36.0,
+          "pkr": 12000.0,
+          "rate": 333.3,
+          "context": "port • Confirmation letter for your blocked account • Fee (cash in PKR) for issuing the Blocked Account Release Letter (36€; around 12,000 PKR depending on the current exchange rate "
+        }
+      ]
+    }
+  ],
+  "facts_extracted": 31
+}

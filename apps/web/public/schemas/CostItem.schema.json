@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 3
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "official_fee",
+        "proof_of_funds",
+        "translation",
+        "apostille_legalisation",
+        "notarisation",
+        "courier",
+        "biometrics",
+        "insurance",
+        "travel",
+        "deposit",
+        "living",
+        "testing",
+        "service_fee"
+      ]
+    },
+    "amount": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "official",
+        "community_tip",
+        "estimate"
+      ]
+    },
+    "locked_funds": {
+      "default": false,
+      "type": "boolean"
+    },
+    "refundable": {
+      "default": false,
+      "type": "boolean"
+    },
+    "per": {
+      "default": "once",
+      "type": "string",
+      "enum": [
+        "once",
+        "per_document",
+        "per_month",
+        "per_year",
+        "per_application"
+      ]
+    },
+    "conditional": {
+      "default": false,
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string"
+    },
+    "evidence": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 400
+          },
+          "locator": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "source_id",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "category",
+    "basis",
+    "locked_funds",
+    "refundable",
+    "per",
+    "conditional",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

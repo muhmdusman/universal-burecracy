@@ -72,10 +72,17 @@ export const Source = z.object({
 });
 export type Source = z.infer<typeof Source>;
 
+/** Evidence quotes stay short (<= 30 words): enough to verify, never a wholesale copy of the source. */
+export const MAX_QUOTE_WORDS = 30;
+
 export const Evidence = z.object({
   source_id: Slug,
   /** Verbatim text that must be found (after whitespace/quote normalisation) in the fetched source. */
-  quote: z.string().min(12).max(1200),
+  quote: z
+    .string()
+    .min(12)
+    .max(400)
+    .refine((q) => q.trim().split(/\s+/).length <= MAX_QUOTE_WORDS, { message: `quotes must be <= ${MAX_QUOTE_WORDS} words` }),
   locator: z.string().max(200).optional(),
 });
 export type Evidence = z.infer<typeof Evidence>;
@@ -104,6 +111,7 @@ export const LedgerEntry = z.object({
   confidence: z.number().min(0).max(1),
   quotes_checked: z.number().int().nonnegative(),
   quotes_verified: z.number().int().nonnegative(),
+  verified_quotes: z.array(z.string()).default([]),
   failures: z.array(z.object({ quote: z.string(), where: z.string() })).default([]),
 });
 export type LedgerEntry = z.infer<typeof LedgerEntry>;
@@ -199,6 +207,10 @@ export const Step = z.object({
   optional: z.boolean().default(false),
   /** Free-form lane label for the constellation (e.g. "documents", "funding", "visa"). */
   lane: z.string().min(2).max(24),
+  /** Conditional DAG: keep this step only for these destinations (pruned otherwise, edges bridged). */
+  only_for_destinations: z.array(Jurisdiction).optional(),
+  /** Conditional DAG: drop this step for these destinations. */
+  not_for_destinations: z.array(Jurisdiction).optional(),
 });
 export type Step = z.infer<typeof Step>;
 
@@ -236,17 +248,23 @@ export const CostItem = z
     id: Slug,
     label: z.string().min(3),
     category: CostCategory,
-    amount: MoneyRange,
+    /** Omitted when an official source confirms the cost exists but not its amount (shown as "varies"). */
+    amount: MoneyRange.optional(),
     basis: Basis,
     /** Money that is parked (e.g. blocked account) rather than spent. */
     locked_funds: z.boolean().default(false),
     refundable: z.boolean().default(false),
     per: z.enum(["once", "per_document", "per_month", "per_year", "per_application"]).default("once"),
+    /** Only charged in some branches (e.g. a release letter if you abandon the visa). */
+    conditional: z.boolean().default(false),
     note: z.string().optional(),
     evidence: z.array(Evidence).default([]),
   })
   .refine((c) => c.basis !== "official" || c.evidence.length > 0, {
     message: "official cost items need evidence",
+  })
+  .refine((c) => c.amount !== undefined || c.evidence.length > 0, {
+    message: "unquantified costs must cite a source confirming the cost exists",
   });
 export type CostItem = z.infer<typeof CostItem>;
 
@@ -278,6 +296,8 @@ export const Workflow = z.object({
   destinations: z.array(Jurisdiction).min(1),
   /** Keywords the deterministic synthesizer uses to match goals. */
   intents: z.array(z.string().min(2)).min(1),
+  /** A sentence the synthesizer turns into this workflow's plan ("Plan this" buttons). */
+  example_goal: z.string().min(8).optional(),
   tags: z.array(z.string()).default([]),
   cycle: z
     .object({
@@ -610,3 +630,4 @@ export const schemaRegistry = {
 } as const;
 
 export { z };
+export { normalizeQuote } from "./normalize.ts";

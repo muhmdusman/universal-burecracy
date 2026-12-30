@@ -1,0 +1,112 @@
+{
+  "@context": "https://www.w3.org/ns/dcat.jsonld",
+  "@type": "Catalog",
+  "title": "ClearPath civic graph",
+  "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
+  "license": "https://opensource.org/license/mit",
+  "modified": "2026-12-30T17:31:12Z",
+  "version": "713e9b247705",
+  "homepage": "https://clearpath.example",
+  "stats": {
+    "workflows": 4,
+    "steps": 29,
+    "opportunities": 1,
+    "preflight_rules": 30,
+    "contradictions": 3,
+    "letters": 0,
+    "simulators": 0,
+    "redflag_rules": 0,
+    "translations": 0,
+    "sources": 15,
+    "sources_verified": 15,
+    "quotes_checked": 154
+  },
+  "dataset": [
+    {
+      "title": "Corpus (all artifacts)",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/corpus.json",
+      "conformsTo": "https://clearpath.example/schemas/Corpus.schema.json"
+    },
+    {
+      "title": "German student visa from Pakistan",
+      "identifier": "de-student-visa-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/de-student-visa-pk.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "DE"
+      ]
+    },
+    {
+      "title": "Erasmus Mundus Joint Masters scholarship",
+      "identifier": "erasmus-mundus-joint-masters",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/erasmus-mundus-joint-masters.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "EU"
+      ]
+    },
+    {
+      "title": "Get your tenancy deposit back (England & Wales)",
+      "identifier": "gb-eng-deposit-dispute",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/gb-eng-deposit-dispute.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "GB-ENG"
+      ]
+    },
+    {
+      "title": "Get Pakistani degrees ready for use abroad",
+      "identifier": "pk-degree-documents-abroad",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/pk-degree-documents-abroad.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "PK"
+      ]
+    },
+    {
+      "title": "workflows table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/workflows.parquet"
+    },
+    {
+      "title": "steps table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/steps.parquet"
+    },
+    {
+      "title": "costs table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/costs.parquet"
+    },
+    {
+      "title": "facts table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/facts.parquet"
+    },
+    {
+      "title": "sources table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/sources.parquet"
+    },
+    {
+      "title": "opportunities table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/opportunities.parquet"
+    },
+    {
+      "title": "Red-flag clause rules",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/redflags.json"
+    },
+    {
+      "title": "Freshness manifest (source text hashes)",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/freshness_manifest.json"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Noto_Naskh_Arabic, Noto_Sans_Devanagari } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Naskh_Arabic, Noto_Sans_Devanagari, Noto_Sans_Math } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/shell/site-footer";
 import { SiteHeader } from "@/components/shell/site-header";
@@ -9,6 +9,8 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap", preload: false });
+// Arrows and technical symbols (→ ⇒ ↗) are not in Geist's Latin subsets; this keeps them crisp on systems without symbol fonts.
+const symbols = Noto_Sans_Math({ variable: "--font-symbols", weight: "400", display: "swap" });
 const devanagari = Noto_Sans_Devanagari({ variable: "--font-devanagari", subsets: ["devanagari"], weight: ["400", "500", "600"], display: "swap", preload: false });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://clearpath.example";
@@ -48,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${naskh.variable} ${devanagari.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${naskh.variable} ${devanagari.variable} ${symbols.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: localeBootScript }} />
@@ -62,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Providers>
           <SiteHeader />
-          <main id="main" className="flex-1">
+          <main id="main" className="flex-1" data-pagefind-body>
             {children}
           </main>
           <SiteFooter />

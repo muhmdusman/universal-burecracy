@@ -36,16 +36,22 @@ export interface Graph {
 }
 
 export class CycleError extends Error {
-  constructor(public readonly cycle: string[]) {
+  readonly cycle: string[];
+  constructor(cycle: string[]) {
     super(`Dependency cycle detected: ${cycle.join(" -> ")}`);
     this.name = "CycleError";
+    this.cycle = cycle;
   }
 }
 
 export class DanglingDependencyError extends Error {
-  constructor(public readonly from: string, public readonly to: string) {
+  readonly from: string;
+  readonly to: string;
+  constructor(from: string, to: string) {
     super(`Step ${from} depends on unknown step ${to}`);
     this.name = "DanglingDependencyError";
+    this.from = from;
+    this.to = to;
   }
 }
 

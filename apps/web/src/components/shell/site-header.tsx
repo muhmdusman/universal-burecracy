@@ -39,7 +39,7 @@ export function SiteHeader() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(href);
 
   return (
-    <header className="no-print border-border/70 bg-background/80 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-40 border-b backdrop-blur-xl">
+    <header data-pagefind-ignore className="no-print border-border/70 bg-background/80 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-40 border-b backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1320px] items-center gap-3 px-4 sm:px-6">
         <Link href="/" className="shrink-0 rounded-lg" aria-label="ClearPath home">
           <Wordmark />

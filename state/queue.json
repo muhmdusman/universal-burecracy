@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T16:40:00Z",
+  "updated_at": "2026-12-30T17:55:00Z",
   "policy": {
     "reseed_when_pending_below": 25,
     "reseed_batch_size": 40
@@ -35,7 +35,7 @@
       "title": "Python pipeline: discovery seeds, crawl (httpx + Crawl4AI fallback), parse (Docling + fallbacks), verify quotes, ledger",
       "tier": 0,
       "kind": "pipeline",
-      "status": "pending",
+      "status": "verified",
       "priority": 98,
       "retries": 0
     },
@@ -44,7 +44,7 @@
       "title": "Workflow: Erasmus Mundus Joint Masters scholarship (EMJM) with verified quotes",
       "tier": 1,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 97,
       "retries": 0
     },
@@ -53,7 +53,7 @@
       "title": "Workflow: Germany national student visa from Pakistan (German Missions in Pakistan)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 97,
       "retries": 0
     },
@@ -62,7 +62,7 @@
       "title": "Workflow: Pakistan degree attestation chain (HEC -> MOFA apostille)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 97,
       "retries": 0
     },
@@ -71,7 +71,7 @@
       "title": "Data compiler: Zod validation, corpus.json, shards, catalog.json, llms.txt, openapi.json, freshness manifest",
       "tier": 0,
       "kind": "compile",
-      "status": "pending",
+      "status": "verified",
       "priority": 96,
       "retries": 0
     },
@@ -80,7 +80,7 @@
       "title": "Feature 1: deterministic Life-Goal Synthesizer hero (parser + blueprint assembly)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 95,
       "retries": 0
     },
@@ -89,7 +89,7 @@
       "title": "Feature 2: pan/zoom Bureaucracy Constellation DAG explorer",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 95,
       "retries": 0
     },
@@ -98,7 +98,7 @@
       "title": "Feature 3: backward critical-path timeline + expiry warnings + .ics export",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 94,
       "retries": 0
     },
@@ -107,7 +107,7 @@
       "title": "Feature 4: rejection pre-flight simulator with rule packs",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 93,
       "retries": 0
     },
@@ -125,18 +125,20 @@
       "title": "Feature 8: hidden cost engine (JS calculator + DuckDB-Wasm SQL over Parquet)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 90,
-      "retries": 0
+      "retries": 0,
+      "notes": "Blueprint cost panel + Parquet shipped; DuckDB SQL page pending"
     },
     {
       "id": "f7-contradictions",
       "title": "Feature 7: contradiction radar (side-by-side verbatim, hashes, clarification email)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 90,
-      "retries": 0
+      "retries": 0,
+      "notes": "Radar page + side-by-side cards shipped; more mining waves pending"
     },
     {
       "id": "f9-search",
@@ -170,36 +172,40 @@
       "title": "Feature 11: three-register switch (ELI15 / Standard / Verbatim) + translated packs",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 85,
-      "retries": 0
+      "retries": 0,
+      "notes": "3-register switch shipped; translated packs pending"
     },
     {
       "id": "f12-audio",
       "title": "Feature 12: audio walkthrough (Web Speech API + waveform scrubber)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 80,
-      "retries": 0
+      "retries": 0,
+      "notes": "Per-step and whole-workflow narration shipped; waveform scrubber pending"
     },
     {
       "id": "f13-vault",
       "title": "Feature 13: offline vault (service worker, local persistence, QR beam sync)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 82,
-      "retries": 0
+      "retries": 0,
+      "notes": "QR beam + local store shipped; service worker pending"
     },
     {
       "id": "f14-open-graph",
       "title": "Feature 14: llms.txt, openapi.json, catalog.json, Parquet downloads, MCP server, freshness workflow",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 84,
-      "retries": 0
+      "retries": 0,
+      "notes": "llms.txt, openapi.json, catalog.json, schemas shipped; MCP server + freshness workflow pending"
     },
     {
       "id": "i18n-ui",
@@ -224,9 +230,10 @@
       "title": "Playwright E2E + axe audits + screenshots (1440/768/390, light/dark/RTL)",
       "tier": 0,
       "kind": "qa",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 80,
-      "retries": 0
+      "retries": 0,
+      "notes": "Screenshot harness shipped; Playwright assertions + axe pending"
     },
     {
       "id": "qa-links",
@@ -476,7 +483,7 @@
       "title": "Workflow + letter: England tenancy deposit dispute (TDP schemes, gov.uk)",
       "tier": 3,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 76,
       "retries": 0
     },
@@ -575,7 +582,7 @@
       "title": "Adversarial contradiction sweep across HTML vs PDF sources",
       "tier": 0,
       "kind": "audit",
-      "status": "pending",
+      "status": "verified",
       "priority": 74,
       "retries": 0
     },
@@ -586,6 +593,15 @@
       "kind": "audit",
       "status": "pending",
       "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t2-uk-student-visa-collisions",
+      "title": "UK Student visa: 28-day funds rule + 31-day statement age (real expiry-collision data)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 79,
       "retries": 0
     }
   ]

@@ -118,21 +118,31 @@ describe("schedule (backward critical path)", () => {
     ]),
   ]);
 
-  it("computes latest-safe starts backwards from the target (safe = max durations)", () => {
+  it("computes latest-safe starts backwards from the target (safe = typical x1.5, capped at max)", () => {
     const r = schedule(g, { target: "2027-10-01", today: "2027-01-01" });
+    // visa typical 40 -> 60; apply typical 45 -> 67.5 capped at 60; passport typical 10 -> 15
+    expect(r.nodes.get("a:visa")!.durationDays).toBe(60);
+    expect(r.nodes.get("a:apply")!.durationDays).toBe(60);
+    expect(r.nodes.get("a:passport")!.durationDays).toBe(15);
     expect(r.nodes.get("a:visa")!.latestFinish).toBe("2027-10-01");
-    expect(r.nodes.get("a:visa")!.latestStart).toBe(addDays("2027-10-01", -90));
-    expect(r.nodes.get("a:apply")!.latestFinish).toBe(addDays("2027-10-01", -90));
-    expect(r.nodes.get("a:passport")!.latestStart).toBe(addDays("2027-10-01", -90 - 60 - 20));
-    expect(r.startBy).toBe(addDays("2027-10-01", -170));
+    expect(r.nodes.get("a:visa")!.latestStart).toBe(addDays("2027-10-01", -60));
+    expect(r.nodes.get("a:apply")!.latestFinish).toBe(addDays("2027-10-01", -60));
+    expect(r.nodes.get("a:passport")!.latestStart).toBe(addDays("2027-10-01", -60 - 60 - 15));
+    expect(r.startBy).toBe(addDays("2027-10-01", -135));
     expect(r.feasible).toBe(true);
+  });
+
+  it("uses max durations nowhere by default and min durations in optimistic mode", () => {
+    const r = schedule(g, { target: "2027-10-01", today: "2027-01-01", mode: "optimistic" });
+    expect(r.nodes.get("a:visa")!.durationDays).toBe(20);
   });
 
   it("identifies the critical path (longest chain)", () => {
     const r = schedule(g, { target: "2027-10-01", today: "2027-01-01" });
     expect(r.criticalPath).toEqual(["a:passport", "a:apply", "a:visa"]);
     expect(r.nodes.get("a:transcript")!.critical).toBe(false);
-    expect(r.nodes.get("a:transcript")!.slackDays - r.minSlackDays).toBe(6);
+    // transcript safe = ceil(7 x 1.5) = 11 vs passport 15
+    expect(r.nodes.get("a:transcript")!.slackDays - r.minSlackDays).toBe(4);
   });
 
   it("flags late steps and infeasible plans", () => {

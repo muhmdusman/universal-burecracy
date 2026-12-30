@@ -9,7 +9,7 @@ const REPO = "https://github.com/muhmdusman/universal-burecracy";
 export function SiteFooter() {
   const t = useT();
   return (
-    <footer className="no-print border-border/70 mt-24 border-t">
+    <footer data-pagefind-ignore className="no-print border-border/70 mt-24 border-t">
       <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-3">
           <Wordmark />

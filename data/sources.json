@@ -1,0 +1,154 @@
+[
+  {
+    "id": "eu-erasmus-emjm-students",
+    "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+    "title": "Erasmus Mundus Joint Masters (students)",
+    "publisher": "European Commission, Erasmus+",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "eu-eacea-emjm-catalogue",
+    "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+    "title": "Erasmus Mundus Catalogue",
+    "publisher": "European Education and Culture Executive Agency (EACEA)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "eu-erasmus-programme-guide-emjm",
+    "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+    "title": "Erasmus+ Programme Guide: Erasmus Mundus Action",
+    "publisher": "European Commission, Erasmus+ Programme Guide",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-student-visa",
+    "url": "https://pakistan.diplo.de/pk-en/service/2-study-visa-seite-1676104",
+    "title": "Visa: Students (application procedure for student visa)",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-student-leaflet",
+    "url": "https://pakistan.diplo.de/resource/blob/2208710/8700e67dd4600fe39730aa32fec307ab/study-visa-leaflet-data.pdf",
+    "title": "Student checklist (§ 16b Residence Act), PDF, Stand 10/2023",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "en",
+    "notes": "Downloadable checklist; dated October 2023 and older than the HTML finance page."
+  },
+  {
+    "id": "de-pk-mission-finance",
+    "url": "https://pakistan.diplo.de/pk-en/service/1995528-1995528",
+    "title": "How to finance your stay",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-visa-general",
+    "url": "https://pakistan.diplo.de/pk-en/service/2208622-2208622",
+    "title": "Visa: General Information (processing times, fees, remonstration)",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-legal",
+    "url": "https://pakistan.diplo.de/pk-en/service/legal-uess-1680522",
+    "title": "Legal: notarizations, certified copies, translations, blocked account release letters",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-aa-blocked-account",
+    "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
+    "title": "Opening and closing a blocked bank account",
+    "publisher": "Federal Foreign Office (Auswärtiges Amt)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "hcch-apostille-status",
+    "url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+    "title": "Status table: Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents",
+    "publisher": "Hague Conference on Private International Law (HCCH)",
+    "kind": "official",
+    "format": "html",
+    "language": "en"
+  },
+  {
+    "id": "hcch-apostille-pakistan-objections",
+    "url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1466&disp=type",
+    "title": "Apostille Convention: objections to the accession of Pakistan",
+    "publisher": "Hague Conference on Private International Law (HCCH)",
+    "kind": "official",
+    "format": "html",
+    "language": "en"
+  },
+  {
+    "id": "pk-hec-degree-attestation",
+    "url": "https://www.hec.gov.pk/english/services/students/DAS/Pages/Degree-Attestation.aspx",
+    "title": "Degree Attestation: Attestation of Degrees/Diplomas/Certificates",
+    "publisher": "Higher Education Commission (HEC) Pakistan",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "PK",
+    "language": "en",
+    "notes": "hec.gov.pk times out from the build region; verified through the reader-proxy fallback (recorded in the ledger)."
+  },
+  {
+    "id": "pk-hec-eservices-manual",
+    "url": "https://eservices.hec.gov.pk/assets/manuals/AttestationDetails-Manual.pdf",
+    "title": "E-Service (Web Portal) Attestation Details manual (legacy)",
+    "publisher": "Higher Education Commission (HEC) Pakistan",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "PK",
+    "language": "en",
+    "notes": "Manual for the previous courier/normal/urgent attestation modes, still hosted on the e-services portal."
+  },
+  {
+    "id": "pk-embassy-berlin-attestations",
+    "url": "https://pakemb.de/consular-services/attestations/",
+    "title": "Attestations (legalization of documents)",
+    "publisher": "Embassy of Pakistan, Berlin",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "PK",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-tenancy-deposit-protection",
+    "url": "https://www.gov.uk/tenancy-deposit-protection/print",
+    "title": "Tenancy deposit protection (printable guide)",
+    "publisher": "GOV.UK",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB-ENG",
+    "language": "en",
+    "notes": "Covers England and Wales; Scotland and Northern Ireland have separate schemes."
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 3
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "fee",
+        "amount",
+        "duration",
+        "validity",
+        "deadline",
+        "count",
+        "threshold",
+        "rule"
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+    },
+    "varies_by_cycle": {
+      "default": false,
+      "type": "boolean"
+    },
+    "cycle_year": {
+      "type": "string"
+    },
+    "evidence": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 400
+          },
+          "locator": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "source_id",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "label",
+    "kind",
+    "value",
+    "unit",
+    "varies_by_cycle",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,448 @@
+{
+  "id": "pk-degree-documents-abroad",
+  "title": "Get Pakistani degrees ready for use abroad",
+  "category": "documents",
+  "summary": {
+    "eli15": "Before another country trusts your Pakistani degree, someone official has to vouch for it. HEC now does this online. For Germany you can skip a step: the German Embassy certifies copies of your study papers directly.",
+    "standard": "HEC e-attestation (fully online since the new Degree Attestation System) confirms Pakistani degrees with the awarding university. What comes next depends on the destination: Germany does not accept Pakistani apostilles, but German missions certify copies of study documents for university applications without HEC cross-attestation."
+  },
+  "jurisdictions": [
+    "PK"
+  ],
+  "origins": [
+    "PK"
+  ],
+  "destinations": [
+    "*"
+  ],
+  "intents": [
+    "attestation",
+    "degree attestation",
+    "hec",
+    "apostille",
+    "legalization",
+    "legalisation",
+    "mofa",
+    "certified copies",
+    "documents",
+    "transcript",
+    "verification"
+  ],
+  "example_goal": "Pakistani graduate → get my degree attested for Germany",
+  "tags": [
+    "pakistan",
+    "documents",
+    "hec",
+    "apostille"
+  ],
+  "last_verified": "2026-12-30",
+  "official_portal": {
+    "name": "HEC e-Services Portal",
+    "url": "https://eservices.hec.gov.pk/"
+  },
+  "documents": [
+    {
+      "id": "cnic",
+      "name": "CNIC (national identity card)"
+    },
+    {
+      "id": "hec-e-attestation",
+      "name": "HEC e-Attestation Certificate"
+    },
+    {
+      "id": "certified-study-copies",
+      "name": "Certified copies of study documents (German mission)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "match-details",
+      "title": "Make your CNIC and every academic document match exactly",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "Your name, father's name and date of birth must be spelled the same on your ID card and on every degree and transcript. One different letter can stop everything.",
+        "standard": "HEC will not start the attestation unless personal details on the CNIC and all educational documents are identical, and it rejects documents with overwriting, erasures or alterations. Fix mismatches with your university first."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 0,
+        "typical": 3,
+        "max": 30
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Applicants must ensure, prior to submitting the application, that their personal details on the CNIC and all educational documents are identical."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Failing this, the attestation process will not be initiated"
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Documents with overwriting, erasures, or alterations will not be attested."
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "hec-apply",
+      "title": "Apply online for HEC e-attestation",
+      "kind": "application",
+      "lane": "documents",
+      "text": {
+        "eli15": "Make an account on HEC's website, pick 'Degree Attestation', and upload clear scans. You don't need to visit an office or post your original papers anymore.",
+        "standard": "Sign up at eservices.hec.gov.pk, choose Degree Attestation, enter personal and academic details and upload the documents. The system is fully online and paperless; applications are accepted 24/7. Foreign degrees are not attested: HEC attests only its own equivalence letters for them."
+      },
+      "depends_on": [
+        "match-details"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 3
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [
+        {
+          "doc_id": "cnic"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "The Higher Education Commission (HEC) has introduced a fully online, paperless Degree Attestation System, replacing the previous process of attestation."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Applications can be submitted anytime (24/7) through online portal at www.eservices.hec.gov.pk."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Degrees awarded by foreign Universities/DAIs are not attested by HEC."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "portal": {
+        "name": "HEC e-Services Portal",
+        "url": "https://eservices.hec.gov.pk/"
+      }
+    },
+    {
+      "id": "hec-pay",
+      "title": "Pay Rs 3,000 per document, then press “Verify Payment”",
+      "kind": "payment",
+      "lane": "documents",
+      "text": {
+        "eli15": "Each paper you want stamped costs Rs 3,000. Choose carefully: if you pick the wrong ones, you don't get the money back. After paying, click 'Verify Payment' or nothing moves.",
+        "standard": "The fee is Rs 3,000 per document (degree, transcript, provisional certificate or equivalence letter), paid against a generated consumer number. Incorrect selections are not refunded, adjusted or transferred. The application is submitted to HEC only after you click Verify Payment."
+      },
+      "depends_on": [
+        "hec-apply"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 2
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "The attestation fee is Rs. 3,000 per document (degree, transcript, provisional certificate, or HEC equivalence letter)."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "In case of any incorrect selection, the fee will neither be refunded, adjusted, nor transferred."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Once the payment is verified, the application is automatically submitted to HEC."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "hec-attestation-fee"
+      ]
+    },
+    {
+      "id": "hec-verification",
+      "title": "HEC scrutiny, then verification by your university",
+      "kind": "wait",
+      "lane": "documents",
+      "text": {
+        "eli15": "HEC checks your details (including with NADRA), then asks your university to confirm your degree is real. You can track it online and get SMS updates.",
+        "standard": "HEC scrutinises the application, then forwards complete applications to the awarding university, which verifies the credentials against its records and reports back. Status is tracked in real time via SMS, email and the portal."
+      },
+      "depends_on": [
+        "hec-pay"
+      ],
+      "duration_days": {
+        "min": 5,
+        "typical": 14,
+        "max": 45
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "If the application is found complete and accurate, it is forwarded to the concerned university for verification."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "The concerned university verifies the applicant's credentials against its official records and conveys its verification decision to HEC for consideration."
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "hec-certificate",
+      "title": "Download your e-Attestation Certificate",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "When everything checks out, HEC texts and emails you, and you download the certificate from your account.",
+        "standard": "After a final review HEC issues an e-Attestation Certificate for the documents applied for; you are notified by SMS and email and download it from your HEC portal account."
+      },
+      "depends_on": [
+        "hec-verification"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 3,
+        "max": 10
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "hec-e-attestation"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "Applicants are notified via SMS and email for issuance of e-Attestation Certificate."
+        },
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "The applicants can download the certificate from their online account at HEC Portal."
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "apostille-check",
+      "title": "Check whether your destination accepts a Pakistani apostille",
+      "kind": "decision",
+      "lane": "documents",
+      "text": {
+        "eli15": "Pakistan joined the 'apostille' club in 2023, but some countries said no to Pakistan. Germany is one of them, so an apostille alone won't work there.",
+        "standard": "Pakistan acceded to the Hague Apostille Convention (in force 9 March 2023), but Germany, Austria, the Czech Republic, Denmark, Finland, Greece, the Netherlands and Poland objected under Article 12(2), so the Convention does not apply between Pakistan and those states."
+      },
+      "depends_on": [
+        "hec-certificate"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 2
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "hcch-apostille-status",
+          "quote": "Pakistan 8-VII-2022 A** 9-III-2023"
+        },
+        {
+          "source_id": "hcch-apostille-status",
+          "quote": "A**: Objection"
+        },
+        {
+          "source_id": "hcch-apostille-pakistan-objections",
+          "quote": "the Federal Republic of Germany raises an objection to the accession of the Islamic Republic of Pakistan"
+        },
+        {
+          "source_id": "hcch-apostille-pakistan-objections",
+          "quote": "The Republic of Austria raises an objection to the accession of the Islamic Republic of Pakistan"
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "mofa-attestation",
+      "title": "Attest through the Ministry of Foreign Affairs (non-objecting destinations)",
+      "kind": "appointment",
+      "lane": "documents",
+      "text": {
+        "eli15": "For most other countries, after HEC, the Foreign Office in Pakistan adds its own stamp so embassies abroad will trust the paper.",
+        "standard": "Pakistani public documents, including educational degrees, are attested through the Ministry of Foreign Affairs before Pakistani missions or foreign authorities accept them. For Convention partners that did not object, this is where the apostille comes from."
+      },
+      "depends_on": [
+        "apostille-check"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 5,
+        "max": 21
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [
+        {
+          "doc_id": "hec-e-attestation"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "pk-embassy-berlin-attestations",
+          "quote": "For the attestation purpose, all Pakistani documents i.e. educational degrees/nikah namma/marriage certificate, divorce certificate, birth certificate etc should be attested through Ministry of Foriegn Affairs, Pakistan."
+        },
+        {
+          "source_id": "pk-embassy-berlin-attestations",
+          "quote": "Documents from Pakistan must be attested by the relevant authorities/Department and the Ministry of Foreign Affairs."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "not_for_destinations": [
+        "DE"
+      ]
+    },
+    {
+      "id": "de-certified-copies",
+      "title": "Germany: certified copies at the German Embassy or Consulate",
+      "kind": "appointment",
+      "lane": "documents",
+      "text": {
+        "eli15": "Applying to a German university? The German Embassy in Islamabad or Consulate in Karachi can stamp copies of your school and university papers. HEC stamps are not needed for this, and one set is free if you show a German university email.",
+        "standard": "German missions certify copies of school and university documents for German university applications. Bring originals, matching copies and your passport in the same order; HEC cross-attestation is not required; at most 4 sets per person per day; one set is free with proof of intent to study (e.g. a university e-mail). Islamabad requires an online appointment; Karachi accepts walk-ins Mon–Thu 1:30–2:30 pm."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 1,
+        "typical": 7,
+        "max": 30
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "certified-study-copies"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-legal",
+          "quote": "Please submit your original certificates along with corresponding copies (no cross attestation by the HEC Pakistan required) and your passport in the same order."
+        },
+        {
+          "source_id": "de-pk-mission-legal",
+          "quote": "Only a maximum of 4 sets of copies can be attested per person and day"
+        },
+        {
+          "source_id": "de-pk-mission-legal",
+          "quote": "In order to obtain one set of certified documents for free, please establish proof of your intention to study in Germany"
+        },
+        {
+          "source_id": "de-pk-mission-legal",
+          "quote": "At the German Consulate General Karachi, no appointment is required, you can come from Monday to Thursday between 1:30 and 2:30pm."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "only_for_destinations": [
+        "DE"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "hec-fee-per-document",
+      "label": "HEC e-attestation fee per document",
+      "kind": "fee",
+      "value": 3000,
+      "unit": "PKR",
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "The attestation fee is Rs. 3,000 per document (degree, transcript, provisional certificate, or HEC equivalence letter)."
+        }
+      ]
+    },
+    {
+      "id": "pk-apostille-in-force",
+      "label": "Apostille Convention in force for Pakistan",
+      "kind": "rule",
+      "value": "2023-03-09",
+      "unit": "date",
+      "evidence": [
+        {
+          "source_id": "hcch-apostille-status",
+          "quote": "Pakistan 8-VII-2022 A** 9-III-2023"
+        }
+      ]
+    },
+    {
+      "id": "de-objects-to-pk-apostille",
+      "label": "Germany objects to Pakistan's accession (no apostille between PK and DE)",
+      "kind": "rule",
+      "value": "objection",
+      "unit": "status",
+      "evidence": [
+        {
+          "source_id": "hcch-apostille-pakistan-objections",
+          "quote": "the Federal Republic of Germany raises an objection to the accession of the Islamic Republic of Pakistan"
+        }
+      ]
+    },
+    {
+      "id": "de-mission-copies-per-day",
+      "label": "Maximum sets of certified copies per person per day (German missions in Pakistan)",
+      "kind": "count",
+      "value": 4,
+      "unit": "sets/day",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-legal",
+          "quote": "Only a maximum of 4 sets of copies can be attested per person and day"
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "id": "hec-attestation-fee",
+      "label": "HEC e-attestation (per document)",
+      "category": "apostille_legalisation",
+      "amount": {
+        "min": 3000,
+        "max": 3000,
+        "currency": "PKR"
+      },
+      "basis": "official",
+      "per": "per_document",
+      "note": "Non-refundable if you select the wrong documents.",
+      "evidence": [
+        {
+          "source_id": "pk-hec-degree-attestation",
+          "quote": "The attestation fee is Rs. 3,000 per document (degree, transcript, provisional certificate, or HEC equivalence letter)."
+        }
+      ]
+    }
+  ],
+  "requires_workflows": [],
+  "disclaimer": "Attestation routes depend on the destination authority. Confirm the receiving institution's exact requirement before paying for attestations."
+}

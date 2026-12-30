@@ -68,3 +68,28 @@ Each entry: **Context**, **Decision**, **Consequence**. Newest at the bottom.
 - **Context:** Users need latest-safe start dates, not optimistic ones.
 - **Decision:** Scheduler defaults to "safe" mode (max processing time per step); typical/optimistic are opt-in.
 - **Consequence:** Dates skew early; slack is shown so users can see where they have room.
+
+### ADR-014 · "Safe" planning = typical × 1.5, capped at max (2026-12-30)
+- **Context:** Summing every step's worst-case duration along a 14-step chain produced "425 days behind" for a plan that is merely tight; maxima rarely coincide.
+- **Decision:** Safe mode plans each step at `min(max, max(min, typical × 1.5))`; typical and optimistic stay available; the per-step min–max range is still shown.
+- **Consequence:** Safe dates stay conservative without being absurd; ADR-013's default (safe) is kept with this definition.
+
+### ADR-015 · Only evidence-backed edges between workflows (2026-12-30)
+- **Context:** An EMJM→HEC-attestation dependency felt plausible but no official source states it.
+- **Decision:** Cross-workflow `depends_on` edges must reflect a documented requirement; plausible-but-unsourced couplings are left out (the workflows run in parallel instead).
+- **Consequence:** Critical paths are shorter and defensible; the German visa's admission step now models receiving the letter, with the application time upstream.
+
+### ADR-016 · Reader-proxy fallback for geo-fenced official sites (2026-12-30)
+- **Context:** hec.gov.pk and mofa.gov.pk time out from the build region; the Wayback Machine rate-limits automated lookups (HTTP 429).
+- **Decision:** Last fallback in the fetch chain is a public reader proxy (r.jina.ai); the ledger records `fetch_method: reader_proxy`, the hash of what was received, and confidence 0.8; the UI marks these "verified via fallback fetch".
+- **Consequence:** HEC's e-attestation page is verified (21 quotes) instead of silently dropped; MOFA pages render no body text through any route and are not used as evidence.
+
+### ADR-017 · Short quotes only (2026-12-30)
+- **Context:** Evidence must be verifiable without reproducing official pages wholesale.
+- **Decision:** `Evidence.quote` is capped at 30 words (schema-enforced); long rules are split into several short quotes.
+- **Consequence:** Quotes stay precise anchors; the source link carries the full context.
+
+### ADR-018 · Lexicon compiled into single regexes (2026-12-30)
+- **Context:** The goal parser runs on every keystroke; building ~500 RegExp objects per call cost 5.2 ms.
+- **Decision:** Country, intent and field lexicons compile once into longest-first alternation regexes with lookup maps.
+- **Consequence:** 0.027 ms per parse (≈190× faster); end-to-end parse + plan measured at ~16 ms cold in the browser, under 1 ms warm.

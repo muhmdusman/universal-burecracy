@@ -1,0 +1,731 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "scholarship",
+        "admission",
+        "visa",
+        "documents",
+        "housing",
+        "work",
+        "finance",
+        "legal",
+        "health",
+        "travel",
+        "consumer"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "eli15": {
+          "type": "string",
+          "minLength": 8
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 8
+        }
+      },
+      "required": [
+        "eli15",
+        "standard"
+      ],
+      "additionalProperties": false
+    },
+    "jurisdictions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(\\*|EU|SCHENGEN|[A-Z]{2})(-[A-Z0-9]{1,3})?$"
+      }
+    },
+    "origins": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(\\*|EU|SCHENGEN|[A-Z]{2})(-[A-Z0-9]{1,3})?$"
+      }
+    },
+    "destinations": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(\\*|EU|SCHENGEN|[A-Z]{2})(-[A-Z0-9]{1,3})?$"
+      }
+    },
+    "intents": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "example_goal": {
+      "type": "string",
+      "minLength": 8
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cycle": {
+      "type": "object",
+      "properties": {
+        "varies_by_cycle": {
+          "type": "boolean"
+        },
+        "cycle_year": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "varies_by_cycle"
+      ],
+      "additionalProperties": false
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "official_portal": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "name",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "documents": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "max_age_days": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "validity_days": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12,
+                  "maxLength": 400
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "source_id",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "document",
+              "application",
+              "appointment",
+              "payment",
+              "wait",
+              "travel",
+              "registration",
+              "decision",
+              "dispute"
+            ]
+          },
+          "text": {
+            "type": "object",
+            "properties": {
+              "eli15": {
+                "type": "string",
+                "minLength": 8
+              },
+              "standard": {
+                "type": "string",
+                "minLength": 8
+              }
+            },
+            "required": [
+              "eli15",
+              "standard"
+            ],
+            "additionalProperties": false
+          },
+          "depends_on": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "duration_days": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "minimum": 0
+              },
+              "typical": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "min",
+              "typical",
+              "max"
+            ],
+            "additionalProperties": false
+          },
+          "duration_basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "community_tip",
+              "estimate"
+            ]
+          },
+          "duration_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12,
+                  "maxLength": 400
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "source_id",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "produces": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 96,
+              "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+            }
+          },
+          "consumes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "doc_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                },
+                "max_age_days": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "doc_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12,
+                  "maxLength": 400
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "source_id",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tips": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 10
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "community_tip"
+                },
+                "source_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                }
+              },
+              "required": [
+                "text",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "cost_ids": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 96,
+              "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+            }
+          },
+          "portal": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "simulator_id": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 96,
+                "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "name",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "optional": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lane": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 24
+          },
+          "only_for_destinations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(\\*|EU|SCHENGEN|[A-Z]{2})(-[A-Z0-9]{1,3})?$"
+            }
+          },
+          "not_for_destinations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(\\*|EU|SCHENGEN|[A-Z]{2})(-[A-Z0-9]{1,3})?$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "text",
+          "depends_on",
+          "duration_days",
+          "duration_basis",
+          "produces",
+          "consumes",
+          "evidence",
+          "tips",
+          "cost_ids",
+          "optional",
+          "lane"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 3
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fee",
+              "amount",
+              "duration",
+              "validity",
+              "deadline",
+              "count",
+              "threshold",
+              "rule"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "varies_by_cycle": {
+            "default": false,
+            "type": "boolean"
+          },
+          "cycle_year": {
+            "type": "string"
+          },
+          "evidence": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12,
+                  "maxLength": 400
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "source_id",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "value",
+          "unit",
+          "varies_by_cycle",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "costs": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 96,
+            "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 3
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "official_fee",
+              "proof_of_funds",
+              "translation",
+              "apostille_legalisation",
+              "notarisation",
+              "courier",
+              "biometrics",
+              "insurance",
+              "travel",
+              "deposit",
+              "living",
+              "testing",
+              "service_fee"
+            ]
+          },
+          "amount": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              }
+            },
+            "required": [
+              "min",
+              "max",
+              "currency"
+            ],
+            "additionalProperties": false
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "official",
+              "community_tip",
+              "estimate"
+            ]
+          },
+          "locked_funds": {
+            "default": false,
+            "type": "boolean"
+          },
+          "refundable": {
+            "default": false,
+            "type": "boolean"
+          },
+          "per": {
+            "default": "once",
+            "type": "string",
+            "enum": [
+              "once",
+              "per_document",
+              "per_month",
+              "per_year",
+              "per_application"
+            ]
+          },
+          "conditional": {
+            "default": false,
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          },
+          "evidence": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 96,
+                  "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 12,
+                  "maxLength": 400
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "source_id",
+                "quote"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "category",
+          "basis",
+          "locked_funds",
+          "refundable",
+          "per",
+          "conditional",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requires_workflows": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 96,
+        "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+      }
+    },
+    "disclaimer": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "category",
+    "summary",
+    "jurisdictions",
+    "origins",
+    "destinations",
+    "intents",
+    "tags",
+    "last_verified",
+    "documents",
+    "steps",
+    "facts",
+    "costs",
+    "requires_workflows"
+  ],
+  "additionalProperties": false
+}

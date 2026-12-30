@@ -1,0 +1,143 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ClearPath static civic graph API",
+    "version": "713e9b247705",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "description": "Read-only JSON/Parquet files served statically. No keys, no rate limits beyond your host's."
+  },
+  "servers": [
+    {
+      "url": "https://clearpath.example"
+    }
+  ],
+  "paths": {
+    "/data/corpus.json": {
+      "get": {
+        "summary": "Full compiled corpus",
+        "responses": {
+          "200": {
+            "description": "Corpus",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://clearpath.example/schemas/Corpus.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/workflows/{id}.json": {
+      "get": {
+        "summary": "One workflow with its sources",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "de-student-visa-pk",
+                "erasmus-mundus-joint-masters",
+                "gb-eng-deposit-dispute",
+                "pk-degree-documents-abroad"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workflow",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://clearpath.example/schemas/Workflow.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/redflags.json": {
+      "get": {
+        "summary": "Red-flag clause rule packs",
+        "responses": {
+          "200": {
+            "description": "Rule packs"
+          }
+        }
+      }
+    },
+    "/data/search-docs.json": {
+      "get": {
+        "summary": "Flat search documents",
+        "responses": {
+          "200": {
+            "description": "Documents"
+          }
+        }
+      }
+    },
+    "/data/parquet/{table}.parquet": {
+      "get": {
+        "summary": "Parquet tables for DuckDB",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "workflows",
+                "steps",
+                "costs",
+                "facts",
+                "sources",
+                "opportunities"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Parquet file",
+            "content": {
+              "application/vnd.apache.parquet": {}
+            }
+          }
+        }
+      }
+    },
+    "/catalog.json": {
+      "get": {
+        "summary": "DCAT catalog",
+        "responses": {
+          "200": {
+            "description": "Catalog"
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "LLM-oriented index",
+        "responses": {
+          "200": {
+            "description": "Markdown text",
+            "content": {
+              "text/plain": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

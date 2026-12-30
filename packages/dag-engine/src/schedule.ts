@@ -8,7 +8,7 @@ export interface ScheduleOptions {
   target: string;
   /** "Now" for the forward pass. ISO date. */
   today: string;
-  /** Which duration estimate to plan with. Default "safe" (max observed/official processing time). */
+  /** Which duration estimate to plan with. Default "safe": typical + 50% buffer, capped at the max. */
   mode?: PlanningMode;
   /** Extra percentage buffer on top of the chosen duration (e.g. 10 = +10%). */
   bufferPct?: number;
@@ -76,8 +76,13 @@ export interface ScheduleResult {
   parallelBatches: string[][];
 }
 
-export function plannedDuration(n: PlanNode, mode: PlanningMode, bufferPct = 0): number {
-  const base = mode === "safe" ? n.duration.max : mode === "typical" ? n.duration.typical : n.duration.min;
+/** Buffer applied to the typical duration in "safe" mode. Summing every step's worst case overstates
+ *  the plan wildly (maxima rarely coincide), so safe = typical x 1.5, never above the step's max. */
+export const SAFE_BUFFER = 1.5;
+
+export function plannedDuration(n: Pick<PlanNode, "duration">, mode: PlanningMode, bufferPct = 0): number {
+  const d = n.duration;
+  const base = mode === "safe" ? Math.min(d.max, Math.max(d.min, d.typical * SAFE_BUFFER)) : mode === "typical" ? d.typical : d.min;
   return Math.ceil(base * (1 + bufferPct / 100));
 }
 
