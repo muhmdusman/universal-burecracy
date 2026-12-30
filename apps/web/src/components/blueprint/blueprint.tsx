@@ -112,7 +112,7 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
       )}
 
       <div className="flex flex-wrap items-center gap-2">
-        <SegmentedTabs ariaLabel={t("blueprint.title")} idPrefix="bp" items={tabs} value={tab} onChange={setTab} />
+        <SegmentedTabs ariaLabel={t("blueprint.title")} idPrefix="bp" controls="bp-panel" items={tabs} value={tab} onChange={setTab} />
         <div className="ms-auto flex items-center gap-2">
           <BeamButton state={planState} />
           {variant === "hero" && (

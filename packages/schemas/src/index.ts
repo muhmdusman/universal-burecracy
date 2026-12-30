@@ -472,6 +472,10 @@ export const RedFlagRule = z
     patterns: z.array(PatternSpec).min(1),
     /** If any of these match within window_chars of a hit, suppress the hit. */
     unless: z.array(PatternSpec).default([]),
+    /** Absence rules only fire when one of these is present (e.g. "deposit" before "deposit protection missing"). */
+    requires: z.array(PatternSpec).default([]),
+    /** Built-in structural checks that regexes cannot express. */
+    special: z.enum(["duplicate_line_items"]).optional(),
     window_chars: z.number().int().positive().max(2000).default(240),
     explanation: z.string().min(10),
     pushback: z.string().min(10),
@@ -490,6 +494,9 @@ export const RedFlagPack = z.object({
   description: z.string(),
   detect: z.array(PatternSpec).min(1),
   rules: z.array(RedFlagRule).min(1),
+  /** Fictional sample document for the "load a sample" button (clearly labelled in the UI). */
+  sample: z.string().min(80).optional(),
+  last_reviewed: IsoDate,
 });
 export type RedFlagPack = z.infer<typeof RedFlagPack>;
 

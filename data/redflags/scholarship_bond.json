@@ -1,0 +1,206 @@
+{
+  "id": "scholarship_bond",
+  "title": "Scholarship & return-of-service bonds",
+  "last_reviewed": "2026-12-30",
+  "description": "Government, employer or university scholarships that require you to return and serve, with penalties for breach.",
+  "detect": [
+    {
+      "re": "\\b(scholar|scholarship|stipend|grantee|awardee|sponsorship)\\b"
+    },
+    {
+      "re": "\\b(bond|surety|undertaking)\\b"
+    },
+    {
+      "re": "\\bserve\\b.{0,40}\\byears?\\b"
+    },
+    {
+      "re": "\\breturn\\s+(to|and\\s+serve)\\b"
+    }
+  ],
+  "rules": [
+    {
+      "id": "service-years",
+      "pack": "scholarship_bond",
+      "title": "Years of service you owe",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(serve|work|service)\\b.{0,60}?\\b(\\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\\s+(\\(\\d{1,2}\\)\\s+)?years?\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "The service period is the real price of the scholarship. Check when it starts, where you must serve and what counts as service.",
+      "pushback": "Please confirm in writing: when the service period starts, whether study periods count, and whether service abroad or remote work qualifies.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "penalty-multiple",
+      "pack": "scholarship_bond",
+      "title": "Penalty is a multiple of the funding",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(twice|double|two\\s+times|three\\s+times|treble|triple|\\d(\\.\\d)?\\s?x|\\d\\s?times)\\b.{0,60}?\\b(amount|cost|scholarship|funding|expenditure|stipend)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Penalties above what was actually spent are a common trap; they can be life-altering sums.",
+      "pushback": "Please limit repayment to the amount actually disbursed, pro-rated by the service already completed, with no multiplier.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "not-pro-rated",
+      "pack": "scholarship_bond",
+      "title": "No pro-rata reduction for service completed",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(full|entire|whole|total)\\s+(amount|cost|sum)\\b.{0,80}?\\b(regardless|irrespective|even\\s+if|notwithstanding)\\b"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\bpro[\\s-]?rata\\b"
+        }
+      ],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "If you serve 4 of 5 years and still owe everything, the bond is punitive.",
+      "pushback": "Please add pro-rata reduction: the repayable amount reduces by 1/N for each year of service completed.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "penalty-interest",
+      "pack": "scholarship_bond",
+      "title": "Interest on the bond amount",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\binterest\\b.{0,40}?\\b(\\d{1,2}(\\.\\d+)?)\\s?%"
+        },
+        {
+          "re": "\\b(\\d{1,2}(\\.\\d+)?)\\s?%\\b.{0,40}?\\binterest\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Compounding interest on a large bond grows quickly while you are abroad.",
+      "pushback": "Please remove interest, or limit it to simple interest from the date of breach only.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "surety-guarantor",
+      "pack": "scholarship_bond",
+      "title": "Family surety, guarantor or property collateral",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(surety|sureties|guarantor|guarantee\\s+bond|collateral|mortgage|property\\s+documents?|title\\s+deeds?)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Bonds secured on family property put people who did not sign up for the scholarship at risk.",
+      "pushback": "Please accept a personal undertaking instead of third-party sureties or property collateral.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "document-retention",
+      "pack": "scholarship_bond",
+      "title": "They keep your passport or original degree",
+      "severity": "critical",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(surrender|deposit|retain|hold|submit)\\w*\\b.{0,40}?\\b(passport|original\\s+(degree|diploma|documents|certificates|transcripts))"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Holding your passport or original degrees as security can trap you and may be unlawful.",
+      "pushback": "Please remove the retention of original documents; certified copies are sufficient for record-keeping.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "posting-anywhere",
+      "pack": "scholarship_bond",
+      "title": "Can be posted anywhere",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(posted|assigned|deployed|transferred)\\b.{0,40}?\\b(anywhere|any\\s+(location|place|station|region|province))"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Open-ended posting clauses decide where you live for years.",
+      "pushback": "Please specify the eligible locations, or a right to request a location within [region].",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "unilateral-amendment",
+      "pack": "scholarship_bond",
+      "title": "Sponsor can change the terms unilaterally",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(amend|modify|revise|change)\\w*\\b.{0,60}?\\b(at\\s+(its|their)\\s+(sole\\s+)?discretion|from\\s+time\\s+to\\s+time|without\\s+(prior\\s+)?(notice|consent))"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "If the sponsor can rewrite the bond after you sign, the terms you agreed may not be the ones you serve.",
+      "pushback": "Please make amendments require my written consent.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    }
+  ],
+  "sample": "FICTIONAL SAMPLE: SCHOLARSHIP BOND AND UNDERTAKING\n\nThe awardee undertakes to return and serve the Department for a period of five (5) years after completion of studies, and may be posted anywhere in the country.\n\nIn case of breach, the awardee shall refund twice the amount of total expenditure incurred on the scholarship, together with interest at 12% per annum.\n\nThe full amount shall be recoverable regardless of any period of service already completed.\n\nThe awardee shall furnish two sureties and submit property documents as collateral, and shall surrender the original degree certificates to the Department until the service period is complete.\n\nThe Department may amend these terms from time to time at its sole discretion."
+}

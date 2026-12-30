@@ -64,6 +64,7 @@ export function SegmentedTabs<T extends string>({
   size = "md",
   ariaLabel,
   idPrefix,
+  controls,
 }: {
   items: SegmentItem<T>[];
   value: T;
@@ -72,6 +73,8 @@ export function SegmentedTabs<T extends string>({
   size?: "sm" | "md";
   ariaLabel: string;
   idPrefix?: string;
+  /** id of the tabpanel these tabs control (only set when such an element exists) */
+  controls?: string;
 }) {
   const gid = useId();
   const layoutId = `seg-${idPrefix ?? gid}`;
@@ -107,7 +110,7 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             type="button"
             aria-selected={active}
-            aria-controls={idPrefix ? `${idPrefix}-panel` : undefined}
+            aria-controls={controls}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(it.id)}
             onKeyDown={(e) => onKey(e, i)}

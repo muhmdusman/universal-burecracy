@@ -126,6 +126,33 @@
               "additionalProperties": false
             }
           },
+          "requires": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "re": {
+                  "type": "string",
+                  "minLength": 2
+                },
+                "flags": {
+                  "type": "string",
+                  "pattern": "^[gimsuy]*$"
+                }
+              },
+              "required": [
+                "re"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "special": {
+            "type": "string",
+            "enum": [
+              "duplicate_line_items"
+            ]
+          },
           "window_chars": {
             "default": 240,
             "type": "integer",
@@ -196,6 +223,7 @@
           "mode",
           "patterns",
           "unless",
+          "requires",
           "window_chars",
           "explanation",
           "pushback",
@@ -205,6 +233,14 @@
         ],
         "additionalProperties": false
       }
+    },
+    "sample": {
+      "type": "string",
+      "minLength": 80
+    },
+    "last_reviewed": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
   },
   "required": [
@@ -212,7 +248,8 @@
     "title",
     "description",
     "detect",
-    "rules"
+    "rules",
+    "last_reviewed"
   ],
   "additionalProperties": false
 }

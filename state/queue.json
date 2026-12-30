@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T17:55:00Z",
+  "updated_at": "2026-12-30T18:20:00Z",
   "policy": {
     "reseed_when_pending_below": 25,
     "reseed_batch_size": 40
@@ -116,7 +116,7 @@
       "title": "Feature 6: zero-upload Document X-Ray (Web Worker + pdf.js) with 6 rule packs",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 93,
       "retries": 0
     },
@@ -233,7 +233,7 @@
       "status": "in_progress",
       "priority": 80,
       "retries": 0,
-      "notes": "Screenshot harness shipped; Playwright assertions + axe pending"
+      "notes": "13 Playwright tests (synthesizer, X-Ray incl. PDF upload + zero external requests, keyboard tabs, axe on 6 pages) pass; visual suite via scripts/screenshots.mjs"
     },
     {
       "id": "qa-links",
@@ -501,7 +501,7 @@
       "title": "Red-flag pack: freelance/remote contractor contracts",
       "tier": 3,
       "kind": "rules",
-      "status": "pending",
+      "status": "verified",
       "priority": 78,
       "retries": 0
     },
@@ -510,7 +510,7 @@
       "title": "Red-flag pack: residential leases",
       "tier": 3,
       "kind": "rules",
-      "status": "pending",
+      "status": "verified",
       "priority": 78,
       "retries": 0
     },
@@ -519,7 +519,7 @@
       "title": "Red-flag pack: job offers, equity, non-competes",
       "tier": 3,
       "kind": "rules",
-      "status": "pending",
+      "status": "verified",
       "priority": 70,
       "retries": 0
     },
@@ -528,7 +528,7 @@
       "title": "Red-flag pack: scholarship return-of-service bonds",
       "tier": 3,
       "kind": "rules",
-      "status": "pending",
+      "status": "verified",
       "priority": 68,
       "retries": 0
     },
@@ -537,7 +537,7 @@
       "title": "Red-flag pack: health insurance denials",
       "tier": 3,
       "kind": "rules",
-      "status": "pending",
+      "status": "verified",
       "priority": 60,
       "retries": 0
     },
@@ -546,7 +546,7 @@
       "title": "Red-flag pack: medical bills (duplicate charges, unbundling)",
       "tier": 3,
       "kind": "rules",
-      "status": "pending",
+      "status": "verified",
       "priority": 58,
       "retries": 0
     },

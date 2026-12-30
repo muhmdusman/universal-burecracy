@@ -20,6 +20,7 @@ const SHOTS = [
   { name: "workflow", path: "/workflows/de-student-visa-pk/", delay: 1500 },
   { name: "contradictions", path: "/contradictions/", delay: 1500 },
   { name: "workflows", path: "/workflows/", delay: 800 },
+  { name: "xray", path: "/xray/?pack=freelance", delay: 800, select: ['select[aria-label="Load a sample"]', "freelance"] },
 ];
 const browser = await chromium.launch();
 const errors = [];
@@ -41,6 +42,10 @@ for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
       page.on("console", (m) => m.type() === "error" && errors.push(`${id} console: ${m.text()}`));
       await page.goto(`http://localhost:${PORT}${s.path}`, { waitUntil: "networkidle" });
       await page.waitForTimeout(s.delay ?? 800);
+      if (s.select) {
+        await page.selectOption(s.select[0], s.select[1]).catch((e) => errors.push(`${id}: select failed ${e.message}`));
+        await page.waitForTimeout(1200);
+      }
       if (s.click) {
         await page.click(s.click).catch((e) => errors.push(`${id}: click failed ${e.message}`));
         await page.waitForTimeout(900);

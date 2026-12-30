@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { PageBody, PageHeader } from "@/components/shell/page-header";
+import { DocumentXray } from "@/components/xray/xray";
 
-export const metadata: Metadata = { title: "Document X-Ray" };
+export const metadata: Metadata = {
+  title: "Document X-Ray",
+  description: "Scan a lease, freelance contract, job offer, scholarship bond, insurance denial or medical bill for red flags. Processed entirely on your device.",
+};
 
 export default function XrayPage() {
   return (
     <>
-      <PageHeader eyebrow="ClearPath" title="Document X-Ray">
-        Paste or drop a document; red-flag rules run in a Web Worker on your device.
+      <PageHeader eyebrow="Zero-upload Document X-Ray" title="See the clauses that cost people money">
+        Paste text or drop a PDF. A Web Worker on this device runs deterministic red-flag rules for leases, freelance contracts, job offers, scholarship bonds, insurance denials and medical bills, and drafts your pushback.
       </PageHeader>
       <PageBody>
-        <div className="card-elevated text-muted-foreground p-6 text-[14px]">This tool is being compiled in the current build chunk.</div>
+        <DocumentXray />
       </PageBody>
     </>
   );

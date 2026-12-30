@@ -23,7 +23,7 @@
   --secondary: oklch(0.958 0.007 255);
   --secondary-foreground: oklch(0.32 0.03 262);
   --muted: oklch(0.962 0.005 95);
-  --muted-foreground: oklch(0.5 0.02 262);
+  --muted-foreground: oklch(0.47 0.02 262);
   --accent: oklch(0.955 0.022 240);
   --accent-foreground: oklch(0.36 0.09 250);
   --destructive: oklch(0.58 0.2 18);
@@ -31,11 +31,12 @@
   --input: oklch(0.9 0.009 262);
   --ring: oklch(0.62 0.12 245);
 
-  --verified: oklch(0.56 0.12 162);
+  /* status inks are tuned for >= 4.5:1 on both the canvas and their own soft fills (axe-checked) */
+  --verified: oklch(0.47 0.105 162);
   --verified-soft: oklch(0.965 0.035 162);
-  --caution: oklch(0.66 0.14 68);
+  --caution: oklch(0.5 0.115 62);
   --caution-soft: oklch(0.972 0.045 88);
-  --critical: oklch(0.57 0.19 16);
+  --critical: oklch(0.5 0.18 18);
   --critical-soft: oklch(0.966 0.026 16);
   --sky-soft: oklch(0.966 0.022 240);
   --grid-dot: oklch(0.82 0.01 262 / 0.5);

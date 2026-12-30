@@ -8,16 +8,22 @@ Running metrics and changelog. Updated on every pushed chunk.
 | --- | --- |
 | Verified workflows | 4 (29 steps) |
 | Verified opportunities | 1 |
-| Sources in ledger (verified / total) | 15 / 15 |
-| Verbatim quotes verified | 154 / 154 |
+| Sources in ledger (verified / total) | 18 / 18 |
+| Verbatim quotes verified | 165 / 165 |
 | Contradictions logged | 3 (official vs official) |
 | Pre-flight rules | 30 |
-| Red-flag rules | 0 |
+| Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 1 / 10 (infrastructure for 10, RTL boot) |
-| Unit tests | 37 TS + 8 Python |
+| Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 3 · zero-upload Document X-Ray (2026-12-30)
+- `@clearpath/redflag-engine`: pack auto-detection, presence/absence rules with `unless` windows and `requires` preconditions, jurisdiction filtering with law-over-guideline dedupe, duplicate medical line-item detection, pushback email drafting. Bounded patterns plus a 300 KB adversarial-input test (all packs < 1.5 s; actual ~16 ms).
+- 59 rules across leases, freelance contracts, job offers, scholarship bonds, US insurance denials and US medical bills; law-backed rules cite GOV.UK (late payments, deposits), HealthCare.gov (180-day appeal window, parallel external review) and CMS (No Surprises Act, $400 estimate dispute). Fictional, labelled sample for each pack.
+- `/xray/`: Web Worker scanning with timeout-and-respawn, pdf.js text extraction on-device (scanned PDFs reported honestly), merged severity highlights, click-to-locate, copyable pushback, missing-protections group.
+- Playwright E2E + axe suite; contrast tokens retuned to pass WCAG AA; invalid `aria-controls` removed.
 
 ### Chunk 2 · verified vertical slice (2026-12-30)
 - **Pipeline** (`pipeline/`, uv): polite fetcher with fallback chain (identifiable UA → browser UA → Crawl4AI → reader proxy), lexbor/pypdf parsing (Docling when installed), verbatim quote verifier with SHA-256 ledger, contradiction miner (numeric facts + implied exchange rates), Parquet emitter, freshness monitor. Normalisation is pinned against the TypeScript twin by a shared fixture.

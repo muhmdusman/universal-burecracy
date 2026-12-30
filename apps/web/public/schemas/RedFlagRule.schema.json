@@ -82,6 +82,33 @@
         "additionalProperties": false
       }
     },
+    "requires": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "re": {
+            "type": "string",
+            "minLength": 2
+          },
+          "flags": {
+            "type": "string",
+            "pattern": "^[gimsuy]*$"
+          }
+        },
+        "required": [
+          "re"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "special": {
+      "type": "string",
+      "enum": [
+        "duplicate_line_items"
+      ]
+    },
     "window_chars": {
       "default": 240,
       "type": "integer",
@@ -152,6 +179,7 @@
     "mode",
     "patterns",
     "unless",
+    "requires",
     "window_chars",
     "explanation",
     "pushback",

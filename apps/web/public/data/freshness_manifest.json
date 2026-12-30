@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:01:10Z",
+  "generated_at": "2026-12-30T17:36:28Z",
   "sources": {
     "de-aa-blocked-account": {
       "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
@@ -106,14 +106,25 @@
         "workflows/erasmus-mundus-joint-masters.json"
       ]
     },
+    "gb-govuk-late-commercial-payments": {
+      "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/print",
+      "text_sha256": "e446484a679650fa675a4f7d58ea1f630951e4b9c1014c224e19a77163edaa22",
+      "sha256": "c27d778606c656ea75851f74d8c8405ffb2f02bc630913979c6285eb8b4b81db",
+      "verified_at": "2026-12-30T17:36:28Z",
+      "status": "verified",
+      "used_by": [
+        "redflags/freelance.json"
+      ]
+    },
     "gb-govuk-tenancy-deposit-protection": {
       "url": "https://www.gov.uk/tenancy-deposit-protection/print",
       "text_sha256": "2491c6326921e7a4e5603701d38e3082aad2e59f6d707e4293597e9060e99898",
-      "sha256": "1753745a2b0b9a1930ae334ae2e13af927b3c4e82e988e8845666abbd818db39",
-      "verified_at": "2026-12-30T17:01:10Z",
+      "sha256": "866afb40f22d93016c5915fbb006df900d3d85af1119bdc75830e9055cbba740",
+      "verified_at": "2026-12-30T17:36:26Z",
       "status": "verified",
       "used_by": [
         "preflight/gb-eng-deposit-dispute.json",
+        "redflags/lease.json",
         "workflows/gb-eng-deposit-dispute.json"
       ]
     },
@@ -170,6 +181,27 @@
       "status": "verified",
       "used_by": [
         "contradictions/de-pk-official-conflicts.json"
+      ]
+    },
+    "us-cms-medical-bill-rights": {
+      "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
+      "text_sha256": "f37dd12b244b8366a8d0e611588a5911c105379f267923174e684005efdccad7",
+      "sha256": "59b9f88e4fc106a502a51a4193ef4e1403f58f9c402987dc9bc7b4c12e5a55fc",
+      "verified_at": "2026-12-30T17:36:26Z",
+      "status": "verified",
+      "used_by": [
+        "redflags/insurance_denial.json",
+        "redflags/medical_bill.json"
+      ]
+    },
+    "us-healthcare-gov-internal-appeals": {
+      "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+      "text_sha256": "ec07e769d4bb7bb4afa9949f5cb66b0026295c07c2822a5c17a360e38116297d",
+      "sha256": "9793ff821647c7aad57689c871dd679cc70e939f6b16532f10be24f5b3f92fae",
+      "verified_at": "2026-12-30T17:36:26Z",
+      "status": "verified",
+      "used_by": [
+        "redflags/insurance_denial.json"
       ]
     }
   }

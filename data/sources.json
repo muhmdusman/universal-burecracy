@@ -150,5 +150,35 @@
     "jurisdiction": "GB-ENG",
     "language": "en",
     "notes": "Covers England and Wales; Scotland and Northern Ireland have separate schemes."
+  },
+  {
+    "id": "gb-govuk-late-commercial-payments",
+    "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/print",
+    "title": "Late commercial payments: charging interest and debt recovery (printable guide)",
+    "publisher": "GOV.UK",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "us-healthcare-gov-internal-appeals",
+    "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+    "title": "Internal appeals",
+    "publisher": "HealthCare.gov (U.S. Centers for Medicare & Medicaid Services)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-cms-medical-bill-rights",
+    "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
+    "title": "Medical bill rights (No Surprises Act)",
+    "publisher": "U.S. Centers for Medicare & Medicaid Services",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
   }
 ]
