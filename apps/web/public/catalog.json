@@ -4,8 +4,8 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-30T17:52:41Z",
-  "version": "b6ebf7e6ae57",
+  "modified": "2026-12-30T18:06:41Z",
+  "version": "a44d5c3c3342",
   "homepage": "https://clearpath.example",
   "stats": {
     "workflows": 4,
@@ -16,7 +16,7 @@
     "letters": 6,
     "simulators": 1,
     "redflag_rules": 59,
-    "translations": 0,
+    "translations": 2,
     "sources": 18,
     "sources_verified": 18,
     "quotes_checked": 179

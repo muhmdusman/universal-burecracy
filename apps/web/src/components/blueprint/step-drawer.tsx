@@ -9,6 +9,7 @@ import { EvidenceList } from "@/components/evidence/evidence";
 import { Button, Drawer, Pill } from "@/components/ui/primitives";
 import { useI18n } from "@/i18n/provider";
 import { useSpeech } from "@/hooks/use-speech";
+import { useWorkflowTranslation } from "@/hooks/use-workflow-translation";
 import { RegisterSwitch, RegisterText, useRegister } from "./register-switch";
 
 interface Props {
@@ -30,8 +31,10 @@ export function StepDrawer({ open, onClose, nodeId, workflows, corpus, scheduled
   const wf = workflows.find((w) => w.id === wfId);
   const step = wf?.steps.find((s) => s.id === stepId);
   const costs = wf?.costs.filter((c) => step?.cost_ids.includes(c.id)) ?? [];
+  const tr = useWorkflowTranslation(wf?.id);
+  const ts = step ? tr?.steps[step.id] : undefined;
 
-  const speakText = step ? (reg === "official" ? step.evidence.map((e) => e.quote).join(" ") : step.text[reg]) : "";
+  const speakText = step ? (reg === "official" ? step.evidence.map((e) => e.quote).join(" ") : (ts?.[reg] ?? step.text[reg])) : "";
 
   return (
     <Drawer
@@ -43,8 +46,8 @@ export function StepDrawer({ open, onClose, nodeId, workflows, corpus, scheduled
       title={
         step && (
           <div>
-            <div className="text-muted-foreground text-[11.5px] font-medium tracking-wide uppercase">{wf?.title}</div>
-            <h2 className="mt-0.5 text-[17px] leading-snug font-semibold">{step.title}</h2>
+            <div className="text-muted-foreground text-[11.5px] font-medium tracking-wide uppercase">{tr?.title ?? wf?.title}</div>
+            <h2 className="mt-0.5 text-[17px] leading-snug font-semibold">{ts?.title ?? step.title}</h2>
           </div>
         )
       }
@@ -86,7 +89,7 @@ export function StepDrawer({ open, onClose, nodeId, workflows, corpus, scheduled
                 </Button>
               )}
             </div>
-            <RegisterText text={step.text} evidence={step.evidence} corpus={corpus} />
+            <RegisterText text={step.text} evidence={step.evidence} corpus={corpus} translated={ts ? { eli15: ts.eli15, standard: ts.standard, machine: tr?.machine_translated } : undefined} />
           </div>
           <section>
             <h3 className="mb-2 text-[13px] font-semibold">{t("evidence.source")}</h3>

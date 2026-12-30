@@ -48,9 +48,11 @@ interface Props {
   onSelect: (id: string) => void;
   className?: string;
   height?: number;
+  /** Optional localised node titles keyed "workflow:step". */
+  labels?: Map<string, string>;
 }
 
-export function Constellation({ graph, layout, schedule, completed, selected, onSelect, className, height = 460 }: Props) {
+export function Constellation({ graph, layout, schedule, completed, selected, onSelect, className, height = 460, labels }: Props) {
   const { locale } = useI18n();
   const wrap = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ x: 0, y: 0, k: 1 });
@@ -278,7 +280,7 @@ export function Constellation({ graph, layout, schedule, completed, selected, on
                     <div className="flex h-full flex-col justify-between" dir="auto">
                       <div className="text-foreground line-clamp-2 text-[11.5px] leading-[1.25] font-semibold">
                         <span className="text-muted-foreground me-1 font-mono text-[10px]">{KIND_GLYPH[n.kind] ?? "•"}</span>
-                        {n.title}
+                        {labels?.get(pos.id) ?? n.title}
                       </div>
                       <div className="flex items-center gap-1.5 text-[10px]">
                         {st === "done" ? (

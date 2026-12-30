@@ -46,3 +46,6 @@ export const redflagLoader = createLoader<{ version: string; packs: RedFlagPack[
 export function useCorpus() {
   return corpusLoader.use();
 }
+
+import type { WorkflowTranslation } from "@clearpath/schemas";
+export const translationLoader = createLoader<{ version: string; translations: WorkflowTranslation[] }>("/data/translations.json");

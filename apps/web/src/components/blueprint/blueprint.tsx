@@ -10,6 +10,7 @@ import { assembleBlueprint, collectCosts, formatMoney, parseGoal, runPreflight, 
 import { Card, Pill, SegmentedTabs, Stat } from "@/components/ui/primitives";
 import { BeamButton } from "@/components/vault/beam";
 import { useI18n } from "@/i18n/provider";
+import { useStepTitleMap } from "@/hooks/use-workflow-translation";
 import { planKey, readLocal, useLocalSnapshot, useLocalState, writeLocal } from "@/lib/local-store";
 import { encodePlan, type PlanState } from "@/lib/plan-codec";
 import { ActionKit } from "./action-kit";
@@ -60,6 +61,7 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
   const { t, locale } = useI18n();
   const { key, bp, setTarget, mode, setMode, completed, toggleDone, doneList } = useBlueprint(goalText, corpus, today);
   const [tab, setTab] = useState<Tab>(initialTab);
+  const stepTitles = useStepTitleMap();
   const [selected, setSelected] = useState<string | null>(null);
 
   const packKeys = useMemo(() => (bp?.preflight ?? []).map((p) => `${key}.preflight.${p.id}`), [bp, key]);
@@ -97,23 +99,23 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
   return (
     <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 30 }} aria-label={t("blueprint.title")} className="space-y-4">
       <Card className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-3 lg:grid-cols-6">
-        <Stat label={t("blueprint.startBy")} value={formatHuman(schedule.startBy, locale)} hint={runway < 0 ? t("blueprint.behind", { n: -runway }) : t("blueprint.days", { n: runway }) + " runway"} tone={runway < 0 ? "critical" : runway < 30 ? "caution" : undefined} />
-        <Stat label={bp.asap ? "Done by (ASAP)" : t("timeline.target")} value={formatHuman(bp.target, locale)} hint={bp.asap ? "no deadline given: fastest safe path" : bp.targetIsDefault ? "default: next intake" : "from your sentence"} />
-        <Stat label="Steps" value={graph.nodes.size} hint={`${schedule.criticalPath.length} on the critical path`} />
-        <Stat label="Official sources" value={bp.sourceIds.length} hint="verbatim-verified" tone="verified" />
-        <Stat label={t("costs.upfront")} value={main ? formatMoney(main.spentMax + main.lockedMax, main.currency, locale) : "—"} hint={main && main.lockedMax ? `${formatMoney(main.lockedMax, main.currency, locale)} parked` : costs.totals.length > 1 ? `+ ${costs.totals.length - 1} other currencies` : undefined} />
-        <Stat label="Risk flags" value={flags} hint={`${bp.contradictions.length} source contradictions`} tone={flags ? "caution" : "verified"} />
+        <Stat label={t("blueprint.startBy")} value={formatHuman(schedule.startBy, locale)} hint={runway < 0 ? t("blueprint.behind", { n: -runway }) : t("blueprint.stat.runway", { n: runway })} tone={runway < 0 ? "critical" : runway < 30 ? "caution" : undefined} />
+        <Stat label={bp.asap ? t("blueprint.stat.asap") : t("timeline.target")} value={formatHuman(bp.target, locale)} hint={bp.asap ? t("blueprint.stat.asapHint") : bp.targetIsDefault ? t("blueprint.stat.defaultIntake") : t("blueprint.stat.fromSentence")} />
+        <Stat label={t("blueprint.stat.steps")} value={graph.nodes.size} hint={t("blueprint.stat.onCritical", { n: schedule.criticalPath.length })} />
+        <Stat label={t("blueprint.stat.sources")} value={bp.sourceIds.length} hint={t("blueprint.stat.verbatim")} tone="verified" />
+        <Stat label={t("costs.upfront")} value={main ? formatMoney(main.spentMax + main.lockedMax, main.currency, locale) : "—"} hint={main && main.lockedMax ? t("blueprint.stat.parked", { amount: formatMoney(main.lockedMax, main.currency, locale) }) : costs.totals.length > 1 ? `+ ${costs.totals.length - 1}` : undefined} />
+        <Stat label={t("blueprint.stat.flags")} value={flags} hint={t("blueprint.stat.contradictions", { n: bp.contradictions.length })} tone={flags ? "caution" : "verified"} />
       </Card>
 
       {!schedule.feasible && (
         <div className="border-critical/30 bg-critical-soft flex flex-wrap items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[13px]">
-          <span className="text-critical font-semibold">At {mode} processing times this misses {formatHuman(bp.target, locale)} by {-schedule.minSlackDays} days.</span>
+          <span className="text-critical font-semibold">{t("blueprint.infeasible", { mode: t(`timeline.${mode}` as "timeline.safe"), date: formatHuman(bp.target, locale), n: -schedule.minSlackDays })}</span>
           {bp.alternative ? (
-            <span>
-              It works at <button type="button" className="text-primary font-medium underline underline-offset-2" onClick={() => setMode(bp.alternative!.mode)}>{bp.alternative.mode}</button> processing times ({bp.alternative.slackDays} days spare). Start the critical-path steps this week.
-            </span>
+            <button type="button" className="text-start underline-offset-2 hover:underline" onClick={() => setMode(bp.alternative!.mode)}>
+              {t("blueprint.worksAt", { mode: t(`timeline.${bp.alternative.mode}` as "timeline.safe"), n: bp.alternative.slackDays })}
+            </button>
           ) : (
-            <span>Consider a later intake or deadline; the timeline shows which steps are already late.</span>
+            <span>{t("blueprint.laterIntake")}</span>
           )}
         </div>
       )}
@@ -135,7 +137,7 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
           <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.16 }}>
             {tab === "constellation" && (
               <div className="space-y-3">
-                <Constellation graph={graph} layout={layout} schedule={schedule} completed={completed} selected={selected} onSelect={setSelected} height={variant === "hero" ? 440 : 600} />
+                <Constellation graph={graph} layout={layout} schedule={schedule} completed={completed} labels={stepTitles} selected={selected} onSelect={setSelected} height={variant === "hero" ? 440 : 600} />
                 <div className="flex flex-wrap gap-2 text-[12.5px]">
                   {bp.matches.map((m) => (
                     <Pill key={m.workflow.id} tone="primary">

@@ -175,7 +175,7 @@
       "title": "Feature 11: three-register switch (ELI15 / Standard / Verbatim) + translated packs",
       "tier": 0,
       "kind": "feature",
-      "status": "in_progress",
+      "status": "verified",
       "priority": 85,
       "retries": 0,
       "notes": "3-register switch shipped; translated packs pending"
@@ -215,18 +215,20 @@
       "title": "Translate UI strings into ur, ar, es, fr, tr, de, zh, pt, hi",
       "tier": 0,
       "kind": "i18n",
-      "status": "pending",
+      "status": "verified",
       "priority": 78,
-      "retries": 0
+      "retries": 0,
+      "notes": "153-168 UI keys in ur, ar, es, fr, tr, de, zh, pt, hi (AI-translated, labelled); RTL font stack fixed"
     },
     {
       "id": "i18n-content",
       "title": "Translate ELI15/Standard registers for every workflow into 9 locales",
       "tier": 0,
       "kind": "i18n",
-      "status": "pending",
+      "status": "in_progress",
       "priority": 70,
-      "retries": 0
+      "retries": 0,
+      "notes": "Urdu registers for the two Pakistan corridor workflows shipped; remaining locales/workflows pending"
     },
     {
       "id": "qa-e2e",

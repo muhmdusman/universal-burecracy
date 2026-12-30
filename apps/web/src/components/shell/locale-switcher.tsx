@@ -103,6 +103,9 @@ export function LocaleSwitcher({ className }: { className?: string }) {
                 </button>
               </li>
             ))}
+            <li role="none" className="text-muted-foreground border-border mt-1 border-t px-2.5 pt-2 pb-1 text-[11px] leading-snug">
+              Translations are AI-generated at build time; official quotes stay in their original language.
+            </li>
           </motion.ul>
         )}
       </AnimatePresence>

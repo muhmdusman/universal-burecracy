@@ -15,6 +15,7 @@ import { AudioWalkthrough } from "@/components/audio/audio-walkthrough";
 import { Card, Pill } from "@/components/ui/primitives";
 import { useI18n } from "@/i18n/provider";
 import { useCorpus } from "@/lib/corpus-client";
+import { useStepTitleMap, useWorkflowTranslation } from "@/hooks/use-workflow-translation";
 import { encodePlan } from "@/lib/plan-codec";
 
 export function WorkflowDetail({ workflowId, initial }: { workflowId: string; initial: Workflow }) {
@@ -26,6 +27,8 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
   const [selected, setSelected] = useState<string | null>(null);
   const [reg] = useRegister();
   const [speakingStep, setSpeakingStep] = useState<number | null>(null);
+  const tr = useWorkflowTranslation(w.id);
+  const titles = useStepTitleMap();
 
   const graphData = useMemo(() => {
     const g = buildGraph([w], { strict: true });
@@ -34,8 +37,13 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
   }, [w, today]);
 
   const segments = useMemo(
-    () => w.steps.map((st) => ({ id: st.id, title: st.title, text: reg === "official" ? st.evidence.map((e) => e.quote).join(" ") : st.text[reg] })),
-    [w, reg],
+    () =>
+      w.steps.map((st) => ({
+        id: st.id,
+        title: tr?.steps[st.id]?.title ?? st.title,
+        text: reg === "official" ? st.evidence.map((e) => e.quote).join(" ") : (tr?.steps[st.id]?.[reg] ?? st.text[reg]),
+      })),
+    [w, reg, tr],
   );
   const onStep = (i: number | null) => {
     setSpeakingStep(i);
@@ -53,7 +61,7 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
     <>
       <PageHeader
         eyebrow={`${w.category} · ${w.jurisdictions.join(" · ")}`}
-        title={w.title}
+        title={tr?.title ?? w.title}
         actions={
           <div className="flex flex-wrap gap-2">
             {w.official_portal && (
@@ -77,14 +85,14 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
             <RegisterSwitch />
           </div>
           <AudioWalkthrough segments={segments} lang={reg === "official" ? "en" : locale} onStep={onStep} />
-          {corpus && <RegisterText text={w.summary} evidence={w.steps[0]!.evidence.slice(0, 1)} corpus={corpus} />}
+          {corpus && <RegisterText text={w.summary} evidence={w.steps[0]!.evidence.slice(0, 1)} corpus={corpus} translated={tr ? { ...tr.summary, machine: tr.machine_translated } : undefined} />}
           {!corpus && <p className="text-[14.5px] leading-relaxed">{w.summary.standard}</p>}
           {w.disclaimer && <p className="text-muted-foreground text-[12.5px]">{w.disclaimer}</p>}
         </Card>
 
         <section aria-labelledby="graph-h" className="space-y-3">
           <h2 id="graph-h" className="text-[18px] font-semibold">{t("blueprint.constellation")}</h2>
-          <Constellation graph={graphData.g} layout={graphData.layout} schedule={graphData.sched} completed={new Set()} selected={selected} onSelect={(id) => { setSelected(id); document.getElementById(id.split(":")[1]!)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} height={380} />
+          <Constellation graph={graphData.g} layout={graphData.layout} schedule={graphData.sched} completed={new Set()} labels={titles} selected={selected} onSelect={(id) => { setSelected(id); document.getElementById(id.split(":")[1]!)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} height={380} />
         </section>
 
         <section aria-labelledby="steps-h" className="space-y-3">
@@ -94,7 +102,7 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
               <li key={s.id} id={s.id} className={`card-elevated scroll-mt-24 p-5 transition-shadow ${speakingStep === i ? "ring-primary ring-2" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-lg font-mono text-[12px] font-semibold">{i + 1}</span>
-                  <h3 className="text-[15.5px] font-semibold">{s.title}</h3>
+                  <h3 className="text-[15.5px] font-semibold">{tr?.steps[s.id]?.title ?? s.title}</h3>
                   <span className="ms-auto flex flex-wrap gap-1.5">
                     <Pill tone="neutral">{s.kind}</Pill>
                     <Pill tone={s.duration_basis === "official" ? "verified" : "caution"} mono>
@@ -105,7 +113,7 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
                     {s.not_for_destinations && <Pill tone="neutral">not for {s.not_for_destinations.join(", ")}</Pill>}
                   </span>
                 </div>
-                <div className="mt-3">{corpus ? <RegisterText text={s.text} evidence={s.evidence} corpus={corpus} /> : <p className="text-[14.5px] leading-relaxed">{s.text.standard}</p>}</div>
+                <div className="mt-3">{corpus ? <RegisterText text={s.text} evidence={s.evidence} corpus={corpus} translated={tr?.steps[s.id] ? { eli15: tr.steps[s.id]!.eli15, standard: tr.steps[s.id]!.standard, machine: tr.machine_translated } : undefined} /> : <p className="text-[14.5px] leading-relaxed">{s.text.standard}</p>}</div>
                 <details className="mt-3">
                   <summary className="text-primary cursor-pointer text-[13px] font-medium">{s.evidence.length} verbatim official quote{s.evidence.length > 1 ? "s" : ""}</summary>
                   {corpus ? <EvidenceList evidence={s.evidence} corpus={corpus} className="mt-2" dense /> : (

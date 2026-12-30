@@ -103,7 +103,7 @@
   --color-sky-soft: var(--sky-soft);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans", var(--font-symbols), sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, var(--font-naskh), var(--font-devanagari), var(--font-symbols), monospace;
   /* Latin first (Geist), Arabic script falls back per glyph to Naskh: mixed Urdu/English stays crisp. */
   --font-arabic: var(--font-geist-sans), var(--font-naskh), "Noto Naskh Arabic", "Geeza Pro", Tahoma, var(--font-symbols), sans-serif;
   --font-devanagari: var(--font-devanagari), "Noto Sans Devanagari", "Nirmala UI", sans-serif;

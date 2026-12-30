@@ -13,11 +13,16 @@ Running metrics and changelog. Updated on every pushed chunk.
 | Contradictions logged | 3 (official vs official) |
 | Pre-flight rules | 30 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
-| Locales with UI strings | 1 / 10 (infrastructure for 10, RTL boot) |
+| Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
 | Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 9 · multilingual packs and RTL polish (2026-12-30)
+- UI strings for all 10 locales (en, ur, ar, es, fr, tr, de, zh, pt, hi); Urdu and Arabic cover the new blueprint keys as well; untranslated keys fall back to English.
+- Build-time content translations (`data/i18n/ur/`) for the German student visa and Pakistani degree-documents workflows, validated by the compiler against real step ids and rendered in workflow pages, the step drawer, constellation labels and narration, always marked "AI-translated" with the verbatim official text one click away.
+- RTL fixes: Latin-first font stack with Naskh fallback, `unicode-bidi: plaintext` for untranslated Latin text, Arabic glyph fallback in monospace pills.
 
 ### Chunk 8 · offline vault, PWA and audio walkthrough (2026-12-30)
 - Service worker stamped with the corpus version at build: network-first navigations, cache-first static chunks and engines (DuckDB, pdf.js, jsDelivr fallback), stale-while-revalidate data; corridor packs cached on request with progress over a MessageChannel.
