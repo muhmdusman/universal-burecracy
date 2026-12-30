@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { SqlExplorer } from "@/components/costs/sql-explorer";
 import { PageBody, PageHeader } from "@/components/shell/page-header";
 
-export const metadata: Metadata = { title: "True cost engine" };
+export const metadata: Metadata = { title: "True cost engine", description: "Query every fee, parked fund and hidden cost with SQL in your browser (DuckDB-Wasm over Parquet)." };
 
 export default function CostsPage() {
   return (
     <>
-      <PageHeader eyebrow="ClearPath" title="True cost engine">
-        In-browser SQL (DuckDB-Wasm) over the compiled Parquet tables.
+      <PageHeader eyebrow="Hidden cost & reality engine" title="The real price, in SQL, in your browser">
+        DuckDB-Wasm runs inside this tab over the compiled Parquet tables: official fees, parked funds such as blocked accounts, costs that only an official page confirms exist, and step durations. Start with a preset or write your own query.
       </PageHeader>
       <PageBody>
-        <div className="card-elevated text-muted-foreground p-6 text-[14px]">This tool is being compiled in the current build chunk.</div>
+        <SqlExplorer />
       </PageBody>
     </>
   );

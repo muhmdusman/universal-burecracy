@@ -125,10 +125,10 @@
       "title": "Feature 8: hidden cost engine (JS calculator + DuckDB-Wasm SQL over Parquet)",
       "tier": 0,
       "kind": "feature",
-      "status": "in_progress",
+      "status": "verified",
       "priority": 90,
       "retries": 0,
-      "notes": "Blueprint cost panel + Parquet shipped; DuckDB SQL page pending"
+      "notes": "DuckDB-Wasm SQL explorer over Parquet (self-hosted + jsDelivr fallback), presets; blueprint cost panel"
     },
     {
       "id": "f7-contradictions",
@@ -205,10 +205,10 @@
       "title": "Feature 14: llms.txt, openapi.json, catalog.json, Parquet downloads, MCP server, freshness workflow",
       "tier": 0,
       "kind": "feature",
-      "status": "in_progress",
+      "status": "verified",
       "priority": 84,
       "retries": 0,
-      "notes": "llms.txt, openapi.json, catalog.json, schemas shipped; MCP server + freshness workflow pending"
+      "notes": "llms.txt, openapi.json, catalog.json, JSON Schemas, Parquet, MCP server (6 tools, stdio-tested), weekly freshness workflow + issue script, CI workflow"
     },
     {
       "id": "i18n-ui",

@@ -19,6 +19,13 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 ## Changelog
 
+### Chunk 7 · cost engine, open data, MCP, freshness (2026-12-30)
+- `/costs/`: DuckDB-Wasm (dev136) in the tab over six Parquet tables, self-hosted with jsDelivr fallback, six preset queries (cash before day one, official fees, unquantified costs, slowest steps, evidence density, source status), Ctrl+Enter.
+- `/opportunities/`: verified coverage lines with verbatim quotes and cycle-marked deadlines.
+- `packages/mcp-server`: stdio MCP server with search, get_workflow, plan, preflight, scan_document and list_contradictions; answers cite quote + URL + hash; local, file or remote-site data modes; stdio integration test.
+- `.github/workflows/ci.yml` (gate, typecheck, lint, unit, build, E2E, pipeline tests) and `freshness.yml` (weekly re-fetch; one labelled issue listing changed sources and affected workflows).
+- `/open-data/`: endpoint index, MCP client configs and a live freshness table.
+
 ### Chunk 6 · portal flight simulator (2026-12-30)
 - Non-submitting rehearsal of the German Consular Services Portal (study): mission by province, passport (15-month validity, signature), admission, proof of funds (€11,904, provider verification login, Pakistani-university scholarships rejected), education documents the portal mislabels as optional, insurance.
 - Each trap quotes the missions' guidance verbatim; formatting-only checks are labelled as non-official. Files are inspected for name and size only.

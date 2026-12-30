@@ -1,0 +1,23 @@
+{
+  "name": "@clearpath/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "stdio MCP server exposing ClearPath's verified civic graph (search, workflows, planning, pre-flight, document scanning, contradictions).",
+  "bin": {
+    "clearpath-mcp": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@clearpath/dag-engine": "workspace:*",
+    "@clearpath/redflag-engine": "workspace:*",
+    "@clearpath/schemas": "workspace:*",
+    "@clearpath/synthesizer": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
