@@ -1,0 +1,333 @@
+[
+  {
+    "id": "de-consular-portal-student",
+    "title": "German Consular Services Portal: student visa rehearsal",
+    "workflow_id": "de-student-visa-pk",
+    "step_id": "portal-application",
+    "portal": {
+      "name": "Consular Services Portal (study)",
+      "url": "https://digital.diplo.de/studium"
+    },
+    "intro": "A practice run of the questions and uploads the German missions in Pakistan describe for student visas. Every trap below quotes the missions' own guidance. Nothing you enter leaves this tab and nothing is submitted.",
+    "last_verified": "2026-12-30",
+    "screens": [
+      {
+        "id": "mission",
+        "title": "Which mission handles you?",
+        "intro": "Your province decides whether Islamabad or Karachi processes your application.",
+        "fields": [
+          {
+            "id": "province",
+            "label": "Province or territory of residence",
+            "type": "select",
+            "options": [
+              "Islamabad Capital Territory",
+              "Punjab",
+              "Khyber Pakhtunkhwa",
+              "Gilgit-Baltistan",
+              "Azad Jammu & Kashmir",
+              "Sindh",
+              "Balochistan"
+            ],
+            "annotation": "Islamabad serves ICT, Gilgit-Baltistan, Khyber Pakhtunkhwa, AJK and Punjab; applicants from Sindh and Balochistan apply through the Karachi link.",
+            "traps": [
+              {
+                "check": "required",
+                "message": "Pick your province: it determines which mission (and which portal link) you use.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "The Embassy Islamabad is open for applicants from the Islamabad Capital Territory, Gilgit-Baltistan, Khyber Pakthtunkwa, Azad Jammu & Kashmir and the Punjab."
+                  },
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "Applicants from Sindh and Baluchistan can submit their applications for Student Visa at this link:"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "passport",
+        "title": "Passport",
+        "intro": "Most first-time rejections start here.",
+        "fields": [
+          {
+            "id": "passport_number",
+            "label": "Passport number",
+            "type": "text",
+            "example": "AB1234567",
+            "annotation": "Type it exactly as printed on the data page: capital Latin letters and digits, no spaces.",
+            "traps": [
+              {
+                "check": "uppercase_latin",
+                "message": "Use capital Latin letters and digits only, as printed on the passport.",
+                "basis": "estimate"
+              }
+            ]
+          },
+          {
+            "id": "passport_expiry",
+            "label": "Passport expiry date",
+            "type": "date",
+            "annotation": "The missions' student checklist asks for a passport valid for at least one year plus three months.",
+            "traps": [
+              {
+                "check": "date_min_months_ahead",
+                "value": 15,
+                "message": "Your passport must be valid for at least 15 more months. Renew it before you upload anything.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-leaflet",
+                    "quote": "validity of passport: at least one year plus three months"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "passport_signed",
+            "label": "I have signed (or thumb-printed) my passport",
+            "type": "checkbox",
+            "annotation": "Pakistani passports are only valid with the holder's signature or thumb impression; minors sign themselves.",
+            "traps": [
+              {
+                "check": "confirm",
+                "message": "Sign the passport first: the Embassy cannot print a visa in an unsigned passport.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-visa-general",
+                    "quote": "The Embassy cannot print a visa in passports that are not signed."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "admission",
+        "title": "Admission",
+        "intro": "Upload what the university sent you.",
+        "fields": [
+          {
+            "id": "admission_letter",
+            "label": "Letter of admission",
+            "type": "file",
+            "annotation": "The checklist lists the letter of admission as a required document.",
+            "traps": [
+              {
+                "check": "required",
+                "message": "Add your letter of admission.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-leaflet",
+                    "quote": "8) Letter of admission"
+                  }
+                ]
+              },
+              {
+                "check": "file_types",
+                "value": [
+                  ".pdf",
+                  ".jpg",
+                  ".jpeg",
+                  ".png"
+                ],
+                "message": "Upload a PDF or an image scan.",
+                "basis": "estimate"
+              }
+            ]
+          },
+          {
+            "id": "semester_started",
+            "label": "My semester has already started",
+            "type": "checkbox",
+            "annotation": "If the semester has started, an enrolment certificate plus a university letter confirming you can join later becomes mandatory.",
+            "traps": []
+          }
+        ]
+      },
+      {
+        "id": "funds",
+        "title": "Proof of funds",
+        "intro": "A blocked account is the most common route.",
+        "fields": [
+          {
+            "id": "funding",
+            "label": "How do you prove funds?",
+            "type": "select",
+            "options": [
+              "Blocked account",
+              "Verpflichtungserklärung (sponsor in Germany)",
+              "HEC scholarship",
+              "Scholarship from a Pakistani university",
+              "German or foreign official scholarship"
+            ],
+            "annotation": "A scholarship from a Pakistani university is not accepted; an HEC scholarship is.",
+            "traps": [
+              {
+                "check": "pattern",
+                "value": "^(?!Scholarship from a Pakistani university).*$",
+                "message": "A Pakistani university scholarship is not sufficient: use a blocked account, a Verpflichtungserklärung, or an HEC / official scholarship.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-finance",
+                    "quote": "Please note that a scholarship awarded by a Pakistani University is not sufficient, only a scholarship awarded by HEC can be accepted."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "blocked_amount",
+            "label": "Amount in the blocked account (EUR)",
+            "type": "number",
+            "example": "11904",
+            "annotation": "For applications from 1 January 2025: €992 per month, €11,904 per year. The older PDF checklist still says €11,208.",
+            "traps": [
+              {
+                "check": "min_value",
+                "value": 11904,
+                "message": "Below €11,904: top the account up before uploading the confirmation (ignore the €11,208 on the old PDF).",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-finance",
+                    "quote": "will increase to 992,00 Euros monthly or 11.904,00 Euros yearly. This increased amount applies to all visa applications submitted from 1 January 2025."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "provider_login",
+            "label": "My provider gives the mission a verification login",
+            "type": "checkbox",
+            "annotation": "Any provider is allowed, but the mission must be able to verify the account.",
+            "traps": [
+              {
+                "check": "confirm",
+                "message": "Check with the provider first: it must offer a login code for authorities (or a contact) so the mission can verify the account.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-finance",
+                    "quote": "please ensure that the provider offers a login code for authorities which allows us to verify the blocked account"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "education",
+        "title": "Education documents",
+        "intro": "The portal may label these optional. They are not.",
+        "fields": [
+          {
+            "id": "degrees",
+            "label": "Past degree certificates (school, bachelor, previous master)",
+            "type": "file",
+            "portal_label": "optional",
+            "annotation": "Shown as optional because of a known technical issue, but mandatory from the outset.",
+            "traps": [
+              {
+                "check": "required",
+                "message": "Upload it anyway: without past degree certificates your online registration stays halted.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "Due to technical difficulties, some mandatory documents are currently marked as only optional on the system."
+                  },
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "If you do not submit these documents, your online registration will remain halted."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "transcripts",
+            "label": "Degree transcripts",
+            "type": "file",
+            "portal_label": "optional",
+            "annotation": "Also mandatory despite the optional label.",
+            "traps": [
+              {
+                "check": "required",
+                "message": "Upload your transcripts now; they are mandatory.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "Due to technical difficulties, some mandatory documents are currently marked as only optional on the system."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "copies_quality",
+            "label": "My scans are readable A4 pages in the right order",
+            "type": "checkbox",
+            "annotation": "Well readable A4 copies, sorted, speed up processing for everyone in the queue.",
+            "traps": [
+              {
+                "check": "confirm",
+                "message": "Rescan at A4, check legibility, and sort files as the questionnaire lists them; incomplete applications are processed more slowly.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "Prepare well readable copies in A4 format"
+                  },
+                  {
+                    "source_id": "de-pk-mission-student-visa",
+                    "quote": "Please be advised that incomplete applications result in delayed processing."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "insurance",
+        "title": "Travel health insurance",
+        "intro": "Cover must start the day you travel.",
+        "fields": [
+          {
+            "id": "insurance_policy",
+            "label": "Travel health insurance policy",
+            "type": "file",
+            "annotation": "Required, valid from your intended date of travel.",
+            "traps": [
+              {
+                "check": "required",
+                "message": "Add a travel health insurance policy valid from your travel date.",
+                "basis": "official",
+                "evidence": [
+                  {
+                    "source_id": "de-pk-mission-student-leaflet",
+                    "quote": "Travel health insurance - valid from intended date of travel"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

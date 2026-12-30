@@ -1719,6 +1719,9 @@
                       "example": {
                         "type": "string"
                       },
+                      "portal_label": {
+                        "type": "string"
+                      },
                       "traps": {
                         "default": [],
                         "type": "array",
@@ -1732,10 +1735,11 @@
                                 "pattern",
                                 "max_length",
                                 "min_length",
+                                "min_value",
                                 "file_max_bytes",
                                 "file_types",
                                 "date_not_past",
-                                "date_order",
+                                "date_min_months_ahead",
                                 "uppercase_latin",
                                 "confirm"
                               ]

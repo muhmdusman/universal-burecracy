@@ -165,9 +165,10 @@
       "title": "Feature 5: portal flight simulators (annotated non-submitting mock forms)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 86,
-      "retries": 0
+      "retries": 0,
+      "notes": "German Consular Services Portal (study): 6 screens, 14 traps, 11 official-quote backed"
     },
     {
       "id": "f11-registers",

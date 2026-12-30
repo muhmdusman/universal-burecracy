@@ -9,7 +9,7 @@ Running metrics and changelog. Updated on every pushed chunk.
 | Verified workflows | 4 (29 steps) |
 | Verified opportunities | 1 |
 | Sources in ledger (verified / total) | 18 / 18 |
-| Verbatim quotes verified | 165 / 165 |
+| Verbatim quotes verified | 179 / 179 |
 | Contradictions logged | 3 (official vs official) |
 | Pre-flight rules | 30 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
@@ -18,6 +18,11 @@ Running metrics and changelog. Updated on every pushed chunk.
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 6 · portal flight simulator (2026-12-30)
+- Non-submitting rehearsal of the German Consular Services Portal (study): mission by province, passport (15-month validity, signature), admission, proof of funds (€11,904, provider verification login, Pakistani-university scholarships rejected), education documents the portal mislabels as optional, insurance.
+- Each trap quotes the missions' guidance verbatim; formatting-only checks are labelled as non-official. Files are inspected for name and size only.
+- New trap checks: `min_value`, `date_min_months_ahead`; pure evaluator in `@clearpath/synthesizer`.
 
 ### Chunk 5 · action packet & letter studio (2026-12-30)
 - Six jurisdiction-aware templates: deposit return request (England & Wales, with protected/unknown/unprotected branches), UK late-payment notice (8% + base rate, £40/£70/£100 fixed sums), US health-plan internal appeal (expedited + parallel external review), US medical bill itemisation/No Surprises dispute, German university late-arrival request, German visa cover letter.

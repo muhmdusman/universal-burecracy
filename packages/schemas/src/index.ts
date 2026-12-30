@@ -537,7 +537,7 @@ export type LetterTemplate = z.infer<typeof LetterTemplate>;
 /* ------------------------------------------------------------------ */
 
 export const SimTrap = z.object({
-  check: z.enum(["required", "pattern", "max_length", "min_length", "file_max_bytes", "file_types", "date_not_past", "date_order", "uppercase_latin", "confirm"]),
+  check: z.enum(["required", "pattern", "max_length", "min_length", "min_value", "file_max_bytes", "file_types", "date_not_past", "date_min_months_ahead", "uppercase_latin", "confirm"]),
   value: z.union([z.string(), z.number(), z.array(z.string())]).optional(),
   message: z.string().min(5),
   basis: Basis,
@@ -551,6 +551,8 @@ export const SimField = z.object({
   options: z.array(z.string()).optional(),
   annotation: z.string().min(8),
   example: z.string().optional(),
+  /** How the real portal labels the field (e.g. "optional") when that label itself is a trap. */
+  portal_label: z.string().optional(),
   traps: z.array(SimTrap).default([]),
 });
 
