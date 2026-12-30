@@ -74,6 +74,14 @@ def parquet() -> None:
 
 
 @app.command()
+def embed() -> None:
+    """Pre-compute the semantic search layer (static word + document vectors) into apps/web/public/data/semantic.json."""
+    from .compile.embed import build
+
+    console.print(json.dumps(build()))
+
+
+@app.command()
 def freshness(output: str = typer.Option("", help="Write changes as JSON to this path.")) -> None:
     """Re-fetch official sources and report pages whose normalised text changed since verification."""
     from .freshness import check

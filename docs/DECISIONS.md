@@ -93,3 +93,8 @@ Each entry: **Context**, **Decision**, **Consequence**. Newest at the bottom.
 - **Context:** The goal parser runs on every keystroke; building ~500 RegExp objects per call cost 5.2 ms.
 - **Decision:** Country, intent and field lexicons compile once into longest-first alternation regexes with lookup maps.
 - **Consequence:** 0.027 ms per parse (≈190× faster); end-to-end parse + plan measured at ~16 ms cold in the browser, under 1 ms warm.
+
+### ADR-019 · Semantic search without a runtime model (2026-12-30)
+- **Context:** "Pre-computed semantic vector search" must answer arbitrary queries with no model in the browser and no API.
+- **Decision:** Build time: model2vec static embeddings (potion-base-8M) encode documents and a relevance-pruned vocabulary (3.4k words), PCA to 48 dims, int8 + base64 (259 KB, 175 KB gzip). Query time: sum word vectors, cosine against document vectors, fused with Orama's typo-tolerant ranking by reciprocal-rank fusion; Pagefind adds full-page text.
+- **Consequence:** "sperrkonto money" finds the blocked-account rules and "apostile" (typo) finds apostille, fully offline; the index loads only when the palette opens and degrades gracefully if stale.

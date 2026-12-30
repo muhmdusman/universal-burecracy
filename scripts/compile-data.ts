@@ -311,6 +311,13 @@ for (const c of contradictions) docs.push({ id: `co:${c.id}`, type: "contradicti
 for (const l of letters) docs.push({ id: `le:${l.id}`, type: "letter", title: l.title, body: `${l.description} ${l.when_to_use}`, href: `/letters/${l.id}/`, tags: l.category });
 for (const s of simulators) docs.push({ id: `si:${s.id}`, type: "simulator", title: s.title, body: s.intro, href: `/simulators/${s.id}/`, tags: s.portal.name });
 write("data/search-docs.json", json(docs));
+const semPath = join(PUBLIC, "data", "semantic.json");
+if (existsSync(semPath)) {
+  const sem = JSON.parse(readFileSync(semPath, "utf8")) as { docIds: string[] };
+  const fresh = new Set(docs.map((d) => d.id));
+  const stale = sem.docIds.length !== fresh.size || sem.docIds.some((id) => !fresh.has(id));
+  if (stale) console.warn("warn  data/semantic.json is stale: run `cd pipeline && uv run clearpath embed` (concept search falls back gracefully)");
+}
 
 // JSON Schemas for open-data consumers
 for (const [name, schema] of Object.entries(schemaRegistry)) {

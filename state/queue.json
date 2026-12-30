@@ -145,9 +145,10 @@
       "title": "Feature 9: Cmd+K triple-layer search (actions + Orama fuzzy/concept vectors + Pagefind)",
       "tier": 0,
       "kind": "feature",
-      "status": "pending",
+      "status": "verified",
       "priority": 88,
-      "retries": 0
+      "retries": 0,
+      "notes": "Quick actions + Orama fuzzy + int8 concept vectors (RRF) + Pagefind; 3 E2E tests"
     },
     {
       "id": "f10-letters",

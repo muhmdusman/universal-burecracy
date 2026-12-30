@@ -22,6 +22,8 @@ dependencies = [
 # Heavy engines: used when installed, with automatic fallbacks to httpx/selectolax/pypdf when not.
 crawl = ["crawl4ai>=0.9.7"]
 docling = ["docling>=2.159"]
+# Build-time static embeddings for the semantic layer of Cmd+K search (no runtime model).
+embed = ["model2vec>=0.6", "numpy>=2.0"]
 
 [project.scripts]
 clearpath = "clearpath_pipeline.cli:app"

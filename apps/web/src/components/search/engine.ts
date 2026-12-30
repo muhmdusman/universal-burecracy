@@ -33,13 +33,24 @@ type Searcher = (q: string) => Promise<PaletteItem[]>;
 let oramaSearcher: Promise<Searcher> | null = null;
 let pagefindSearcher: Promise<Searcher> | null = null;
 
+// A failed load (offline, flaky network) is not cached: the next keystroke retries.
 function loadOrama(): Promise<Searcher> {
-  oramaSearcher ??= import("./orama-index").then((m) => m.createOramaSearcher()).catch(() => async () => []);
+  oramaSearcher ??= import("./orama-index")
+    .then((m) => m.createOramaSearcher())
+    .catch(() => {
+      oramaSearcher = null;
+      return async () => [];
+    });
   return oramaSearcher;
 }
 
 function loadPagefind(): Promise<Searcher> {
-  pagefindSearcher ??= import("./pagefind").then((m) => m.createPagefindSearcher()).catch(() => async () => []);
+  pagefindSearcher ??= import("./pagefind")
+    .then((m) => m.createPagefindSearcher())
+    .catch(() => {
+      pagefindSearcher = null;
+      return async () => [];
+    });
   return pagefindSearcher;
 }
 

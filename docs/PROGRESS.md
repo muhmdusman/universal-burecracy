@@ -19,6 +19,11 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 ## Changelog
 
+### Chunk 4 · triple-layer Cmd+K search (2026-12-30)
+- Palette (Watermelon command-search morph, full combobox/listbox semantics) now fuses three local layers: quick actions, Orama typo-tolerant BM25 and pre-computed concept vectors (reciprocal-rank fusion, "≈" badge for concept-only hits), plus Pagefind WASM full text over every page.
+- `uv run clearpath embed`: model2vec static embeddings, relevance-pruned vocabulary, PCA 48-d, int8 quantised (175 KB gzip). `scripts/refresh-data.sh` runs verify → compile → Parquet → embed → check.
+- Failed index loads are retried instead of cached; stale vectors are ignored safely.
+
 ### Chunk 3 · zero-upload Document X-Ray (2026-12-30)
 - `@clearpath/redflag-engine`: pack auto-detection, presence/absence rules with `unless` windows and `requires` preconditions, jurisdiction filtering with law-over-guideline dedupe, duplicate medical line-item detection, pushback email drafting. Bounded patterns plus a 300 KB adversarial-input test (all packs < 1.5 s; actual ~16 ms).
 - 59 rules across leases, freelance contracts, job offers, scholarship bonds, US insurance denials and US medical bills; law-backed rules cite GOV.UK (late payments, deposits), HealthCare.gov (180-day appeal window, parallel external review) and CMS (No Surprises Act, $400 estimate dispute). Fictional, labelled sample for each pack.
