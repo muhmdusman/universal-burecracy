@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (set before paint by an inline script in <head>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   ClearPath design tokens
+   Light-first, calm: warm off-white canvas, elevated white cards,
+   serene slate/sky accent, restrained status colours.
+   shadcn-compatible names so Watermelon "-base" components inherit them.
+------------------------------------------------------------------- */
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(0.983 0.0035 95);
+  --foreground: oklch(0.225 0.024 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.225 0.024 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.225 0.024 262);
+  --primary: oklch(0.53 0.125 247);
+  --primary-foreground: oklch(0.985 0.006 247);
+  --secondary: oklch(0.958 0.007 255);
+  --secondary-foreground: oklch(0.32 0.03 262);
+  --muted: oklch(0.962 0.005 95);
+  --muted-foreground: oklch(0.5 0.02 262);
+  --accent: oklch(0.955 0.022 240);
+  --accent-foreground: oklch(0.36 0.09 250);
+  --destructive: oklch(0.58 0.2 18);
+  --border: oklch(0.915 0.007 262);
+  --input: oklch(0.9 0.009 262);
+  --ring: oklch(0.62 0.12 245);
+
+  --verified: oklch(0.56 0.12 162);
+  --verified-soft: oklch(0.965 0.035 162);
+  --caution: oklch(0.66 0.14 68);
+  --caution-soft: oklch(0.972 0.045 88);
+  --critical: oklch(0.57 0.19 16);
+  --critical-soft: oklch(0.966 0.026 16);
+  --sky-soft: oklch(0.966 0.022 240);
+  --grid-dot: oklch(0.82 0.01 262 / 0.5);
+  --shadow-rgb: 30 41 59;
+}
+
+.dark {
+  --background: oklch(0.165 0.018 262);
+  --foreground: oklch(0.94 0.008 262);
+  --card: oklch(0.205 0.02 262);
+  --card-foreground: oklch(0.94 0.008 262);
+  --popover: oklch(0.215 0.02 262);
+  --popover-foreground: oklch(0.94 0.008 262);
+  --primary: oklch(0.72 0.11 240);
+  --primary-foreground: oklch(0.18 0.02 262);
+  --secondary: oklch(0.255 0.02 262);
+  --secondary-foreground: oklch(0.9 0.01 262);
+  --muted: oklch(0.24 0.018 262);
+  --muted-foreground: oklch(0.7 0.018 262);
+  --accent: oklch(0.27 0.035 245);
+  --accent-foreground: oklch(0.88 0.06 240);
+  --destructive: oklch(0.66 0.19 20);
+  --border: oklch(0.3 0.02 262);
+  --input: oklch(0.32 0.02 262);
+  --ring: oklch(0.7 0.11 240);
+
+  --verified: oklch(0.74 0.13 162);
+  --verified-soft: oklch(0.27 0.045 162);
+  --caution: oklch(0.8 0.13 78);
+  --caution-soft: oklch(0.29 0.05 78);
+  --critical: oklch(0.7 0.17 18);
+  --critical-soft: oklch(0.28 0.06 18);
+  --sky-soft: oklch(0.26 0.04 240);
+  --grid-dot: oklch(0.42 0.02 262 / 0.45);
+  --shadow-rgb: 0 0 0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-verified: var(--verified);
+  --color-verified-soft: var(--verified-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-sky-soft: var(--sky-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-arabic: var(--font-naskh), "Noto Naskh Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --font-devanagari: var(--font-devanagari), "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+@theme {
+  --shadow-elevated: 0 1px 0 0 rgb(var(--shadow-rgb) / 0.03), 0 1px 2px -1px rgb(var(--shadow-rgb) / 0.07), 0 10px 28px -14px rgb(var(--shadow-rgb) / 0.16);
+  --shadow-lift: 0 1px 0 0 rgb(var(--shadow-rgb) / 0.04), 0 4px 10px -4px rgb(var(--shadow-rgb) / 0.1), 0 24px 48px -20px rgb(var(--shadow-rgb) / 0.24);
+  --shadow-inset-hair: inset 0 0 0 1px rgb(var(--shadow-rgb) / 0.06);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s var(--ease-out-expo) infinite;
+  --animate-dash: dash 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent); }
+    70% { box-shadow: 0 0 0 10px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -24; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+  }
+  html:lang(ur) body,
+  html:lang(ar) body {
+    font-family: var(--font-arabic);
+    line-height: 1.85;
+  }
+  html:lang(hi) body {
+    font-family: var(--font-devanagari), var(--font-sans);
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .canvas-dots {
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .card-elevated {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-elevated);
+  }
+  .pill-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    padding: 0.0625rem 0.5rem;
+    background: color-mix(in oklch, var(--muted) 70%, transparent);
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .text-balance-safe {
+    text-wrap: balance;
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, var(--muted) 0%, color-mix(in oklch, var(--muted) 40%, var(--card)) 50%, var(--muted) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+/* Honour reduced-motion everywhere (Motion components also use reducedMotion="user"). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: Action Kits and Letter Studio print clean, citation-first pages. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card-elevated {
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #444;
+    word-break: break-all;
+  }
+}
+.print-only {
+  display: none;
+}

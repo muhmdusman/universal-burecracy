@@ -1,0 +1,18 @@
+{
+  "name": "@clearpath/synthesizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic natural-language goal parser and blueprint assembler (no runtime LLM).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@clearpath/dag-engine": "workspace:*",
+    "@clearpath/schemas": "workspace:*"
+  }
+}

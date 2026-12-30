@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+coverage/
+
+# generated at build time (re-created by scripts)
+apps/web/public/duckdb/
+apps/web/public/pdfjs/
+apps/web/public/_pagefind/
+
+# pipeline caches: raw scrapes, PDFs, OCR output never get committed
+pipeline/.cache/
+pipeline/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# test artifacts
+test-results/
+playwright-report/
+blob-report/
+tests/e2e/.screenshots-tmp/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# os/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

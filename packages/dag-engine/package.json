@@ -1,0 +1,17 @@
+{
+  "name": "@clearpath/dag-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure TypeScript topological bundler, backward critical-path scheduler, expiry-collision detector and .ics exporter.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@clearpath/schemas": "workspace:*"
+  }
+}

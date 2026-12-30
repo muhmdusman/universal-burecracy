@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30T16:40:00Z",
+  "policy": {
+    "reseed_when_pending_below": 25,
+    "reseed_batch_size": 40
+  },
+  "cursors": {
+    "tier1": 0,
+    "tier2": 0,
+    "tier3": 0,
+    "tier4": 0
+  },
+  "tasks": [
+    {
+      "id": "c1-scaffold",
+      "title": "Monorepo scaffold, MIT license, state files, design tokens, Watermelon components",
+      "tier": 0,
+      "kind": "infra",
+      "status": "verified",
+      "priority": 100,
+      "retries": 0
+    },
+    {
+      "id": "c1-dag-engine",
+      "title": "DAG engine: topo bundling, cycle detection, backward CPM, expiry collisions, layout, ICS + tests",
+      "tier": 0,
+      "kind": "engine",
+      "status": "verified",
+      "priority": 100,
+      "retries": 0
+    },
+    {
+      "id": "c2-pipeline",
+      "title": "Python pipeline: discovery seeds, crawl (httpx + Crawl4AI fallback), parse (Docling + fallbacks), verify quotes, ledger",
+      "tier": 0,
+      "kind": "pipeline",
+      "status": "pending",
+      "priority": 98,
+      "retries": 0
+    },
+    {
+      "id": "c2-wf-erasmus",
+      "title": "Workflow: Erasmus Mundus Joint Masters scholarship (EMJM) with verified quotes",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 97,
+      "retries": 0
+    },
+    {
+      "id": "c2-wf-de-student-visa",
+      "title": "Workflow: Germany national student visa from Pakistan (German Missions in Pakistan)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 97,
+      "retries": 0
+    },
+    {
+      "id": "c2-wf-pk-attestation",
+      "title": "Workflow: Pakistan degree attestation chain (HEC -> MOFA apostille)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 97,
+      "retries": 0
+    },
+    {
+      "id": "c2-compile",
+      "title": "Data compiler: Zod validation, corpus.json, shards, catalog.json, llms.txt, openapi.json, freshness manifest",
+      "tier": 0,
+      "kind": "compile",
+      "status": "pending",
+      "priority": 96,
+      "retries": 0
+    },
+    {
+      "id": "f1-synthesizer",
+      "title": "Feature 1: deterministic Life-Goal Synthesizer hero (parser + blueprint assembly)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 95,
+      "retries": 0
+    },
+    {
+      "id": "f2-constellation",
+      "title": "Feature 2: pan/zoom Bureaucracy Constellation DAG explorer",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 95,
+      "retries": 0
+    },
+    {
+      "id": "f3-timeline",
+      "title": "Feature 3: backward critical-path timeline + expiry warnings + .ics export",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 94,
+      "retries": 0
+    },
+    {
+      "id": "f4-preflight",
+      "title": "Feature 4: rejection pre-flight simulator with rule packs",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 93,
+      "retries": 0
+    },
+    {
+      "id": "f6-xray",
+      "title": "Feature 6: zero-upload Document X-Ray (Web Worker + pdf.js) with 6 rule packs",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 93,
+      "retries": 0
+    },
+    {
+      "id": "f8-costs",
+      "title": "Feature 8: hidden cost engine (JS calculator + DuckDB-Wasm SQL over Parquet)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 90,
+      "retries": 0
+    },
+    {
+      "id": "f7-contradictions",
+      "title": "Feature 7: contradiction radar (side-by-side verbatim, hashes, clarification email)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 90,
+      "retries": 0
+    },
+    {
+      "id": "f9-search",
+      "title": "Feature 9: Cmd+K triple-layer search (actions + Orama fuzzy/concept vectors + Pagefind)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 88,
+      "retries": 0
+    },
+    {
+      "id": "f10-letters",
+      "title": "Feature 10: letter studio (react-hook-form + zod, signature pad, print, citation QR)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 88,
+      "retries": 0
+    },
+    {
+      "id": "f5-simulators",
+      "title": "Feature 5: portal flight simulators (annotated non-submitting mock forms)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 86,
+      "retries": 0
+    },
+    {
+      "id": "f11-registers",
+      "title": "Feature 11: three-register switch (ELI15 / Standard / Verbatim) + translated packs",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 85,
+      "retries": 0
+    },
+    {
+      "id": "f12-audio",
+      "title": "Feature 12: audio walkthrough (Web Speech API + waveform scrubber)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 80,
+      "retries": 0
+    },
+    {
+      "id": "f13-vault",
+      "title": "Feature 13: offline vault (service worker, local persistence, QR beam sync)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 82,
+      "retries": 0
+    },
+    {
+      "id": "f14-open-graph",
+      "title": "Feature 14: llms.txt, openapi.json, catalog.json, Parquet downloads, MCP server, freshness workflow",
+      "tier": 0,
+      "kind": "feature",
+      "status": "pending",
+      "priority": 84,
+      "retries": 0
+    },
+    {
+      "id": "i18n-ui",
+      "title": "Translate UI strings into ur, ar, es, fr, tr, de, zh, pt, hi",
+      "tier": 0,
+      "kind": "i18n",
+      "status": "pending",
+      "priority": 78,
+      "retries": 0
+    },
+    {
+      "id": "i18n-content",
+      "title": "Translate ELI15/Standard registers for every workflow into 9 locales",
+      "tier": 0,
+      "kind": "i18n",
+      "status": "pending",
+      "priority": 70,
+      "retries": 0
+    },
+    {
+      "id": "qa-e2e",
+      "title": "Playwright E2E + axe audits + screenshots (1440/768/390, light/dark/RTL)",
+      "tier": 0,
+      "kind": "qa",
+      "status": "pending",
+      "priority": 80,
+      "retries": 0
+    },
+    {
+      "id": "qa-links",
+      "title": "Link-integrity checker over every source URL and internal link",
+      "tier": 0,
+      "kind": "qa",
+      "status": "pending",
+      "priority": 75,
+      "retries": 0
+    },
+    {
+      "id": "t1-chevening",
+      "title": "Opportunity: Chevening Scholarships (UK)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 70,
+      "retries": 0
+    },
+    {
+      "id": "t1-daad-epos",
+      "title": "Opportunity: DAAD EPOS / Development-related postgraduate courses",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 72,
+      "retries": 0
+    },
+    {
+      "id": "t1-fulbright-pk",
+      "title": "Opportunity: Fulbright (USEFP Pakistan)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 65,
+      "retries": 0
+    },
+    {
+      "id": "t1-mext",
+      "title": "Opportunity: MEXT Japanese Government Scholarship",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 62,
+      "retries": 0
+    },
+    {
+      "id": "t1-gks",
+      "title": "Opportunity: Global Korea Scholarship (GKS)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 62,
+      "retries": 0
+    },
+    {
+      "id": "t1-stipendium-hungaricum",
+      "title": "Opportunity: Stipendium Hungaricum",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t1-turkiye-burslari",
+      "title": "Opportunity: Turkiye Burslari",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t1-commonwealth",
+      "title": "Opportunity: Commonwealth Master's Scholarships",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 58,
+      "retries": 0
+    },
+    {
+      "id": "t1-gates-cambridge",
+      "title": "Opportunity: Gates Cambridge",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0
+    },
+    {
+      "id": "t1-eiffel",
+      "title": "Opportunity: Eiffel Excellence Scholarship (France)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0
+    },
+    {
+      "id": "t1-swiss-excellence",
+      "title": "Opportunity: Swiss Government Excellence Scholarships",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 52,
+      "retries": 0
+    },
+    {
+      "id": "t1-australia-awards",
+      "title": "Opportunity: Australia Awards Scholarships",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0
+    },
+    {
+      "id": "t1-csc",
+      "title": "Opportunity: Chinese Government Scholarship (CSC)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0
+    },
+    {
+      "id": "t1-knight-hennessy",
+      "title": "Opportunity: Knight-Hennessy Scholars",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0
+    },
+    {
+      "id": "t1-rhodes",
+      "title": "Opportunity: Rhodes Scholarship",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0
+    },
+    {
+      "id": "t1-vanier",
+      "title": "Opportunity: Vanier CGS (Canada)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 40,
+      "retries": 0
+    },
+    {
+      "id": "t2-uk-student-visa",
+      "title": "Workflow: UK Student visa (gov.uk) incl. financial evidence 28-day rule",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 74,
+      "retries": 0
+    },
+    {
+      "id": "t2-us-f1",
+      "title": "Workflow: US F-1 student visa (DS-160, SEVIS I-901, interview)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 70,
+      "retries": 0
+    },
+    {
+      "id": "t2-ca-study-permit",
+      "title": "Workflow: Canada study permit (IRCC)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 66,
+      "retries": 0
+    },
+    {
+      "id": "t2-de-blocked-account",
+      "title": "Workflow: Germany blocked account (Sperrkonto) opening",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 72,
+      "retries": 0
+    },
+    {
+      "id": "t2-de-opportunity-card",
+      "title": "Workflow: Germany Opportunity Card (Chancenkarte)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t2-de-anmeldung",
+      "title": "Workflow: Germany arrival: Anmeldung, residence permit, health insurance",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 64,
+      "retries": 0
+    },
+    {
+      "id": "t2-schengen-tourist",
+      "title": "Workflow: Schengen short-stay visa",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0
+    },
+    {
+      "id": "t2-au-student",
+      "title": "Workflow: Australia Student visa (subclass 500)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0
+    },
+    {
+      "id": "t2-kr-d2",
+      "title": "Workflow: South Korea D-2 student visa",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0
+    },
+    {
+      "id": "t2-tr-residence",
+      "title": "Workflow: Turkiye student residence permit",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 40,
+      "retries": 0
+    },
+    {
+      "id": "t3-uk-deposit",
+      "title": "Workflow + letter: England tenancy deposit dispute (TDP schemes, gov.uk)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 76,
+      "retries": 0
+    },
+    {
+      "id": "t3-eu261",
+      "title": "Workflow + letter: EU261 flight delay/cancellation compensation",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t3-freelance-redflags",
+      "title": "Red-flag pack: freelance/remote contractor contracts",
+      "tier": 3,
+      "kind": "rules",
+      "status": "pending",
+      "priority": 78,
+      "retries": 0
+    },
+    {
+      "id": "t3-lease-redflags",
+      "title": "Red-flag pack: residential leases",
+      "tier": 3,
+      "kind": "rules",
+      "status": "pending",
+      "priority": 78,
+      "retries": 0
+    },
+    {
+      "id": "t3-job-offer-redflags",
+      "title": "Red-flag pack: job offers, equity, non-competes",
+      "tier": 3,
+      "kind": "rules",
+      "status": "pending",
+      "priority": 70,
+      "retries": 0
+    },
+    {
+      "id": "t3-bond-redflags",
+      "title": "Red-flag pack: scholarship return-of-service bonds",
+      "tier": 3,
+      "kind": "rules",
+      "status": "pending",
+      "priority": 68,
+      "retries": 0
+    },
+    {
+      "id": "t3-insurance-redflags",
+      "title": "Red-flag pack: health insurance denials",
+      "tier": 3,
+      "kind": "rules",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t3-medical-bill-redflags",
+      "title": "Red-flag pack: medical bills (duplicate charges, unbundling)",
+      "tier": 3,
+      "kind": "rules",
+      "status": "pending",
+      "priority": 58,
+      "retries": 0
+    },
+    {
+      "id": "t3-us-dot-refunds",
+      "title": "Workflow + letter: US DOT airline refund rule",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0
+    },
+    {
+      "id": "t4-nomad-visas",
+      "title": "Long tail: digital nomad visa comparisons",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 30,
+      "retries": 0
+    },
+    {
+      "id": "t4-more-locales",
+      "title": "Long tail: add more locales (bn, id, fa, ru, sw)",
+      "tier": 4,
+      "kind": "i18n",
+      "status": "pending",
+      "priority": 25,
+      "retries": 0
+    },
+    {
+      "id": "audit-contradictions",
+      "title": "Adversarial contradiction sweep across HTML vs PDF sources",
+      "tier": 0,
+      "kind": "audit",
+      "status": "pending",
+      "priority": 74,
+      "retries": 0
+    },
+    {
+      "id": "audit-reverify",
+      "title": "Re-verify all quotes against fresh snapshots; refresh ledger hashes",
+      "tier": 0,
+      "kind": "audit",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    }
+  ]
+}
