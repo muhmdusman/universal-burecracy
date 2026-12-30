@@ -22,7 +22,7 @@ export const EXAMPLES = [
   "Pakistani CS undergrad → fully funded master's in Germany, start Oct 2027",
   "Student in London → landlord kept my £1,200 deposit",
   "Remote developer → audit my freelance contract before signing",
-  "Pakistani graduate → get my degree attested for Germany",
+  "Pakistani CS graduate → master's in London, start Sep 2027",
 ];
 
 const ROLE_STYLE: Record<ParsedToken["role"], string> = {

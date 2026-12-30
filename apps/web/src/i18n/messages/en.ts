@@ -77,7 +77,7 @@ export const en = {
   "blueprint.laterIntake": "Consider a later intake or deadline; the timeline shows which steps are already late.",
   "timeline.target": "Target date",
   "timeline.mode": "Planning mode",
-  "timeline.safe": "Safe (max processing times)",
+  "timeline.safe": "Safe (+50% buffer)",
   "timeline.typical": "Typical",
   "timeline.optimistic": "Optimistic",
   "timeline.latestStart": "Latest safe start",
