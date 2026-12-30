@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono, Noto_Naskh_Arabic, Noto_Sans_Devanagari, Noto_Sans_Math } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/shell/site-footer";
@@ -44,7 +45,7 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
