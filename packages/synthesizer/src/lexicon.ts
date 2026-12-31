@@ -111,6 +111,8 @@ export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
   ["erasmus mundus", ["scholarship", "masters", "study_abroad"]],
   ["daad", ["scholarship", "study_abroad"]],
   ["fulbright", ["scholarship", "study_abroad"]],
+  ["mext", ["scholarship", "study_abroad"]],
+  ["monbukagakusho", ["scholarship", "study_abroad"]],
   ["full scholarship", ["scholarship"]],
   ["scholarship", ["scholarship"]],
   ["scholarships", ["scholarship"]],

@@ -1,0 +1,87 @@
+{
+  "id": "mext-research",
+  "name": "Japanese Government (MEXT) Scholarship: Research Students",
+  "provider": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan",
+  "kind": "scholarship",
+  "destinations": [
+    "JP"
+  ],
+  "eligible_origins": [
+    "*"
+  ],
+  "levels": [
+    "master",
+    "phd"
+  ],
+  "funding": "full",
+  "summary": {
+    "eli15": "Japan's government pays tuition, a monthly allowance and your flight for a master's or PhD, chosen first by the Japanese embassy in your country.",
+    "standard": "Research-student scholarship for graduate study in Japan: tuition and exam fees waived, a monthly allowance (144,000 yen master's, 145,000 yen doctoral under the 2027 guidelines) and an economy flight; first screening by the Japanese mission in your country, second screening and placement by MEXT."
+  },
+  "coverage": [
+    {
+      "label": "Tuition",
+      "value": "Entrance exam, matriculation and tuition fees waived",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Fees for the entrance examination, matriculation, and tuition at universities are waivered."
+        }
+      ]
+    },
+    {
+      "label": "Allowance (master's)",
+      "value": "144,000 yen per month (2027 guidelines)",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Regular students enrolled in master’s or professional degree courses: 144,000 yen per month"
+        }
+      ]
+    },
+    {
+      "label": "Allowance (doctoral)",
+      "value": "145,000 yen per month (2027 guidelines)",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Regular students enrolled in doctoral courses: 145,000 yen per month."
+        }
+      ]
+    },
+    {
+      "label": "Travel",
+      "value": "Economy ticket to Japan",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "The airline ticket will be an economy-class ticket for the flight from the international airport closest to the grantee’s residence"
+        }
+      ]
+    }
+  ],
+  "deadline": {
+    "varies_by_cycle": true,
+    "cycle_year": "2027",
+    "note": "The 2027 round closed in Pakistan on 26 May 2026. Recruitment for the next round runs in April–May of the year before arrival; each mission sets its own deadline.",
+    "evidence": [
+      {
+        "source_id": "jp-pk-embassy-mext-research",
+        "quote": "Last date to apply for the scholarship was 26th May 2026."
+      },
+      {
+        "source_id": "jp-studyinjapan-mext-research",
+        "quote": "Recruitment for those arriving in Japan in April 2027 or September/October 2027 is made between April and May of the previous year."
+      }
+    ]
+  },
+  "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+  "workflow_id": "mext-research-pk",
+  "evidence": [
+    {
+      "source_id": "jp-mext-research-guidelines-2027",
+      "quote": "Fees for the entrance examination, matriculation, and tuition at universities are waivered."
+    }
+  ],
+  "last_verified": "2026-12-31"
+}

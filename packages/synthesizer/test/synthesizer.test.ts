@@ -329,6 +329,27 @@ describe("post-study work in the US and Canada", () => {
   });
 });
 
+describe("MEXT (Japan)", () => {
+  it("moves a closed 2027 round to the 2028 intake and lands the submission in spring 2027", () => {
+    const g = parseGoal("Pakistani engineer → MEXT scholarship for a master's in Japan", TODAY);
+    expect(g.destination?.code).toBe("JP");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toContain("mext-research-pk");
+    expect(bp.cycleNotices.find((n) => n.workflowId === "mext-research-pk")?.shiftedTo).toBe("2028-10-01");
+    expect(bp.opportunities.map((o) => o.id)).toContain("mext-research");
+    // recruitment runs April–May of the year before arrival: the backward plan must reflect that
+    const submit = bp.schedule!.nodes.get("mext-research-pk:submit")!;
+    expect(submit.latestStart >= "2027-03-01" && submit.latestStart <= "2027-06-30").toBe(true);
+  });
+
+  it("flags documents sent to MEXT directly and too many acceptance letters", () => {
+    const pack = corpus.preflight.find((p) => p.workflow_id === "mext-research-pk")!;
+    const base = { ...defaultProfile(pack), university_attested: true, recommendation: true, health_by_doctor: true };
+    expect(runPreflight(pack, base).triggered).toEqual([]);
+    expect(runPreflight(pack, { ...base, sending_to_mext: true, provisional_letters: 3 }).triggered.map((r) => r.id)).toEqual(["direct-to-mext", "too-many-letters"]);
+  });
+});
+
 describe("example goals", () => {
   // Every workflow advertises an example sentence; that sentence must plan the workflow it belongs to.
   it.each(corpus.workflows.map((w) => [w.id, w.example_goal ?? ""] as const))("%s plans from its own example goal", (id, example) => {

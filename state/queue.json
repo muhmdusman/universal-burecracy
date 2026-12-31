@@ -283,7 +283,7 @@
       "title": "Opportunity: MEXT Japanese Government Scholarship",
       "tier": 1,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 62,
       "retries": 0,
       "seed_sources": [
@@ -293,7 +293,8 @@
           "via": "crawl4ai",
           "checked": "2026-12-31"
         }
-      ]
+      ],
+      "notes": "Opportunity + workflow + 9 pre-flight rules from the Embassy of Japan in Pakistan (Crawl4AI), Study in Japan and the 2027 MEXT guidelines; 2027 round closed (26 May 2026), plan shifts to the 2028 intake"
     },
     {
       "id": "t1-gks",

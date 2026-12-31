@@ -603,5 +603,36 @@
     "format": "html",
     "jurisdiction": "CA",
     "language": "en"
+  },
+  {
+    "id": "jp-pk-embassy-mext-research",
+    "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+    "title": "MEXT Research Scholarship 2027 (for Masters and Ph.D)",
+    "publisher": "Embassy of Japan in Pakistan",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "JP",
+    "language": "en",
+    "notes": "Blocks direct HTTP clients (403); rendered with Crawl4AI."
+  },
+  {
+    "id": "jp-studyinjapan-mext-research",
+    "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+    "title": "MEXT Scholarship for 2027: Embassy Recommendation (Research Students)",
+    "publisher": "Study in Japan (JASSO, government-approved)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "JP",
+    "language": "en"
+  },
+  {
+    "id": "jp-mext-research-guidelines-2027",
+    "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+    "title": "Japanese Government (MEXT) Scholarship for 2027: Application Guidelines (Research Students, Embassy Recommendation)",
+    "publisher": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), via Study in Japan",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "JP",
+    "language": "en"
   }
 ]

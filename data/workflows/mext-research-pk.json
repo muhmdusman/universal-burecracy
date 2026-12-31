@@ -1,0 +1,328 @@
+{
+  "id": "mext-research-pk",
+  "title": "MEXT Research Scholarship (Japan) via the Embassy of Japan in Pakistan",
+  "category": "scholarship",
+  "summary": {
+    "eli15": "Japan's government pays tuition, a monthly allowance and your flight for a master's or PhD. From Pakistan you apply on paper to the Embassy in Islamabad or the Consulate in Karachi. The 2027 round closed on 26 May 2026; the next call usually opens in spring.",
+    "standard": "The Japanese Government (MEXT) Research Scholarship covers tuition, a monthly allowance (144,000 yen for master's, 145,000 yen for doctoral students under the 2027 guidelines) and an economy flight. Pakistani applicants post a complete, unstapled set (university-attested degree and transcripts, recommendation letter, research plan, health certificate) to the Embassy or the Karachi Consulate-General; shortlisted candidates sit a test and interview, then obtain up to two letters of provisional acceptance before MEXT's second screening and placement. Applications for 2027 closed on 26 May 2026."
+  },
+  "jurisdictions": ["JP"],
+  "origins": ["PK"],
+  "destinations": ["JP"],
+  "intents": ["mext", "monbukagakusho", "japanese government scholarship", "mext research scholarship", "scholarship in japan", "fully funded", "scholarship"],
+  "example_goal": "Pakistani engineer → MEXT scholarship for a master's in Japan",
+  "tags": ["scholarship", "japan", "masters", "phd", "fully-funded", "mext", "pakistan"],
+  "cycle": {
+    "varies_by_cycle": true,
+    "cycle_year": "2027",
+    "status": "closed",
+    "status_origins": ["PK"],
+    "status_evidence": [
+      { "source_id": "jp-pk-embassy-mext-research", "quote": "Applications for MEXT Research Scholarships for 2027 are NOW CLOSED" },
+      { "source_id": "jp-pk-embassy-mext-research", "quote": "Last date to apply for the scholarship was 26th May 2026." }
+    ],
+    "intake": { "from": "2027-04-01", "to": "2027-10-31" },
+    "note": "Closed status verified on the Embassy of Japan in Pakistan's page. The intake window is ClearPath's mapping of the April and September/October 2027 arrivals. The next round's deadline is not published yet; the step durations follow the 2027 schedule."
+  },
+  "last_verified": "2026-12-31",
+  "official_portal": {
+    "name": "Embassy of Japan in Pakistan: MEXT Research Scholarship",
+    "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html"
+  },
+  "documents": [
+    { "id": "mext-application-set", "name": "Application form, mark sheet form, research plan and placement preference form" },
+    { "id": "mext-attested-transcripts", "name": "Degree and transcripts attested by your university" },
+    { "id": "mext-recommendation", "name": "Recommendation letter from the president/dean or academic advisor" },
+    { "id": "mext-health-certificate", "name": "Certificate of Health completed by a medical doctor" }
+  ],
+  "steps": [
+    {
+      "id": "eligibility",
+      "title": "Check nationality, age and willingness to learn Japanese",
+      "kind": "decision",
+      "lane": "admission",
+      "text": {
+        "eli15": "Under the 2027 rules you had to be born on or after 2 April 1992, hold a nationality with diplomatic relations with Japan and be willing to learn Japanese. Check the new guidelines when they come out.",
+        "standard": "The 2027 guidelines require nationality of a country with diplomatic relations with Japan, birth on or after 2 April 1992 (in principle), willingness to learn Japanese and an academic background that admits you to a master's or doctoral course."
+      },
+      "depends_on": [],
+      "duration_days": { "min": 0, "typical": 1, "max": 3 },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "Applicants must have the nationality of a country that has diplomatic relations with Japan." },
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "Applicants, in principle, must have been born on or after April 2, 1992." },
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "Applicants must be willing to learn Japanese." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "application-set",
+      "title": "Fill in the forms and write the research plan",
+      "kind": "document",
+      "lane": "admission",
+      "text": {
+        "eli15": "Download the forms from Study in Japan, fill them in and write your research plan. Send them to the embassy, never to MEXT in Japan.",
+        "standard": "The application forms, research plan, health certificate and recommendation letter are submitted to the Japanese embassy or consulate-general in your country, not to MEXT."
+      },
+      "depends_on": ["eligibility"],
+      "duration_days": { "min": 7, "typical": 21, "max": 45 },
+      "duration_basis": "estimate",
+      "produces": ["mext-application-set"],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-studyinjapan-mext-research", "quote": "Application Forms along with Certificate of Health, and Recommendation Letter should be submitted to the Japanese embassy or consulate general in your country." },
+        { "source_id": "jp-studyinjapan-mext-research", "quote": "DO NOT send any application documents directly to MEXT (Ministry of Education, Culture, Sports, Science and Technology) in Japan." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "attested-transcripts",
+      "title": "Get your degree and transcripts attested by your university",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "Your own university must attest the degree (or hope certificate) and transcripts. The embassy says this is mandatory.",
+        "standard": "Attested copies of the degree (or hope certificate) and transcripts from the last universities attended; attestation by the respective university is mandatory."
+      },
+      "depends_on": [],
+      "duration_days": { "min": 3, "typical": 14, "max": 30 },
+      "duration_basis": "estimate",
+      "produces": ["mext-attested-transcripts"],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Attested copy of degree (hope certificate) and transcripts from the last universities attended." },
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "(Attestation by the respective University is mandatory)." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "recommendation",
+      "title": "Get a recommendation letter from your dean or academic advisor",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "Ask the president, dean or your academic advisor at your current or last university for one original letter.",
+        "standard": "One original recommendation letter from the president/dean or the academic advisor at the current or last university attended (plus one from the employer, if applicable)."
+      },
+      "depends_on": [],
+      "duration_days": { "min": 3, "typical": 10, "max": 30 },
+      "duration_basis": "estimate",
+      "produces": ["mext-recommendation"],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Recommendation Letter from the president/dean or the academic advisor at the current or last university attended." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "health-certificate",
+      "title": "Have a doctor complete the Certificate of Health",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "A medical doctor must fill in the official health form.",
+        "standard": "The Certificate of Health must be completed by a professional medical doctor."
+      },
+      "depends_on": [],
+      "duration_days": { "min": 1, "typical": 5, "max": 14 },
+      "duration_basis": "estimate",
+      "produces": ["mext-health-certificate"],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-studyinjapan-mext-research", "quote": "Note: Certificate of Health must be filled in by a professional medical doctor." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "submit",
+      "title": "Post the complete, unstapled set to the Embassy (Islamabad) or Consulate-General (Karachi)",
+      "kind": "application",
+      "lane": "admission",
+      "text": {
+        "eli15": "Print on A4, hold the pages with a paper clip (no staples) and post them before the deadline. Karachi, Balochistan and Quetta applicants send to the Karachi consulate. You will not get a receipt.",
+        "standard": "Applications are printed on A4 and assembled with a paper clip, not stapled; applicants from Karachi, Balochistan and Quetta post to the Consulate-General in Karachi, others to the Embassy in Islamabad. Receipt is not confirmed, incomplete applications are not considered and extra documents are ignored."
+      },
+      "depends_on": ["application-set", "attested-transcripts", "recommendation", "health-certificate"],
+      "duration_days": { "min": 1, "typical": 3, "max": 7 },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [{ "doc_id": "mext-application-set" }, { "doc_id": "mext-attested-transcripts" }, { "doc_id": "mext-recommendation" }, { "doc_id": "mext-health-certificate" }],
+      "evidence": [
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Application should be unstapled (assemble only with paper clip) and printed on A4 size paper." },
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Applicants (from Karachi,Baluchistan and Quetta) who will appear for test & interview in Karachi (if shortlisted), should send application at the following address" },
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Due to the large number of applications received every year, we are unable to confirm receipt of documents." },
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Only complete applications will be considered for the scholarship." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "first-screening",
+      "title": "First screening: shortlist, written test and interview at the mission",
+      "kind": "wait",
+      "lane": "funding",
+      "text": {
+        "eli15": "Only shortlisted people are contacted for a test and an interview. In 2026 this ran from about May to July.",
+        "standard": "Missions run the first screening (shortlisting, written examination, interview) between May and July; only shortlisted candidates are contacted, and passing it does not guarantee selection."
+      },
+      "depends_on": ["submit"],
+      "duration_days": { "min": 60, "typical": 80, "max": 95 },
+      "duration_basis": "official",
+      "duration_evidence": [
+        { "source_id": "jp-studyinjapan-mext-research", "quote": "First screening is conducted between May and July by the Japanese Embassies or Consulates General." }
+      ],
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-pk-embassy-mext-research", "quote": "Only the shortlisted candidates will be contacted for test and interview." },
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "Those who pass the First Screening will not necessarily be selected as the MEXT Scholarship grantees." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "provisional-acceptance",
+      "title": "Ask up to two universities for letters of provisional acceptance",
+      "kind": "application",
+      "lane": "admission",
+      "text": {
+        "eli15": "After passing the first screening, contact Japanese universities yourself. You may hold at most two acceptance letters. Without one you may be rejected.",
+        "standard": "Applicants who pass the first screening contact universities directly for letters of provisional acceptance (in 2026, by 1 September Japan time); at most two letters, up to two universities contacted at a time, and the letter strongly influences final selection."
+      },
+      "depends_on": ["first-screening"],
+      "duration_days": { "min": 20, "typical": 40, "max": 60 },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "A letter of provisional acceptance will greatly influence final selection results." },
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "Applicants may be rejected if they have not obtained any such letter." },
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "Do not obtain more than two letters of provisional acceptance." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "second-screening",
+      "title": "MEXT second screening and university placement",
+      "kind": "decision",
+      "lane": "funding",
+      "text": {
+        "eli15": "MEXT in Japan makes the final choice and matches you to a university. Without a university that accepts you, the application is rejected. Results came between January and March for the 2027 round.",
+        "standard": "MEXT's second screening uses the first-screening results and places grantees, in principle at the university that issued a provisional acceptance; without an accepting university the application is rejected."
+      },
+      "depends_on": ["provisional-acceptance"],
+      "duration_days": { "min": 60, "typical": 120, "max": 150 },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "If no acceptance has been obtained, the application will be rejected." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "pre-departure",
+      "title": "Prepare to leave and learn some Japanese before your arrival window",
+      "kind": "wait",
+      "lane": "visa",
+      "text": {
+        "eli15": "Between the result and your arrival there are weeks (April start) or months (October start). Use them for your visa and for Japanese.",
+        "standard": "Grantees are expected to learn Japanese and gather information before departure; April-term arrivals were 1–7 April 2027, October-term arrivals within two weeks of the university's term start. The duration here assumes an October start."
+      },
+      "depends_on": ["second-screening"],
+      "duration_days": { "min": 14, "typical": 180, "max": 210 },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "In principle, applicants must be able to arrive in Japan between April 1, 2027, and April 7, 2027." }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "travel",
+      "title": "Fly to Japan on the economy ticket MEXT provides",
+      "kind": "travel",
+      "lane": "visa",
+      "text": {
+        "eli15": "MEXT gives you an economy ticket from the airport nearest your home, if you arrive in the set period.",
+        "standard": "MEXT sets the route and provides an economy-class ticket from the international airport closest to your residence, if you arrive within the specified period."
+      },
+      "depends_on": ["pre-departure"],
+      "duration_days": { "min": 1, "typical": 3, "max": 14 },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        { "source_id": "jp-mext-research-guidelines-2027", "quote": "The airline ticket will be an economy-class ticket for the flight from the international airport closest to the grantee’s residence" }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "mext-deadline-2027-pk",
+      "label": "2027 round deadline (Pakistan)",
+      "kind": "deadline",
+      "value": "2026-05-26",
+      "unit": "date",
+      "varies_by_cycle": true,
+      "cycle_year": "2027",
+      "evidence": [{ "source_id": "jp-pk-embassy-mext-research", "quote": "Last date to apply for the scholarship was 26th May 2026." }]
+    },
+    {
+      "id": "mext-allowance-masters",
+      "label": "Monthly allowance, master's students (2027 guidelines)",
+      "kind": "amount",
+      "value": 144000,
+      "unit": "JPY/month",
+      "varies_by_cycle": true,
+      "cycle_year": "2027",
+      "evidence": [{ "source_id": "jp-mext-research-guidelines-2027", "quote": "Regular students enrolled in master’s or professional degree courses: 144,000 yen per month" }]
+    },
+    {
+      "id": "mext-allowance-doctoral",
+      "label": "Monthly allowance, doctoral students (2027 guidelines)",
+      "kind": "amount",
+      "value": 145000,
+      "unit": "JPY/month",
+      "varies_by_cycle": true,
+      "cycle_year": "2027",
+      "evidence": [{ "source_id": "jp-mext-research-guidelines-2027", "quote": "Regular students enrolled in doctoral courses: 145,000 yen per month." }]
+    },
+    {
+      "id": "mext-recruitment",
+      "label": "When recruitment runs",
+      "kind": "rule",
+      "value": "April–May of the year before arrival",
+      "unit": "window",
+      "evidence": [{ "source_id": "jp-studyinjapan-mext-research", "quote": "Recruitment for those arriving in Japan in April 2027 or September/October 2027 is made between April and May of the previous year." }]
+    }
+  ],
+  "costs": [],
+  "requires_workflows": [],
+  "alternatives": [],
+  "disclaimer": "Embassy-recommendation route from Pakistan. Amounts and the age limit come from the 2027 guidelines; check the next guidelines when the embassy publishes them. The university-recommendation route and the Japanese student visa are not covered."
+}

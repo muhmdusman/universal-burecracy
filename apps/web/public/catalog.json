@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-31T11:50:25Z",
-  "version": "1d5f1053bae6",
+  "modified": "2026-12-31T11:57:16Z",
+  "version": "caf6e919d138",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 14,
-    "steps": 107,
-    "opportunities": 2,
-    "preflight_rules": 116,
+    "workflows": 15,
+    "steps": 118,
+    "opportunities": 3,
+    "preflight_rules": 125,
     "contradictions": 4,
     "letters": 7,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 60,
-    "sources_verified": 58,
-    "quotes_checked": 543
+    "sources": 63,
+    "sources_verified": 61,
+    "quotes_checked": 585
   },
   "dataset": [
     {
@@ -136,6 +136,16 @@
       "modified": "2026-12-30",
       "spatial": [
         "GB"
+      ]
+    },
+    {
+      "title": "MEXT Research Scholarship (Japan) via the Embassy of Japan in Pakistan",
+      "identifier": "mext-research-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/mext-research-pk.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "JP"
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:49:16Z",
+  "generated_at": "2026-12-31T11:56:55Z",
   "entries": [
     {
       "source_id": "ca-ircc-fees",
@@ -1104,6 +1104,91 @@
       "verified_quotes": [
         "16723d288e490622",
         "47c228f07bc28cd8"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "jp-mext-research-guidelines-2027",
+      "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+      "final_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+      "http_status": 200,
+      "sha256": "41121b625bd81fafb422d3fad5dac97105fb7a4bdb9b3029a277428a63f94fde",
+      "text_sha256": "d1edba6bdb9004320dc6a1fd7f5b27cbd9a82f4e9c2084bd284aa3acc65c1c95",
+      "retrieved_at": "2026-12-31T11:56:55Z",
+      "bytes": 416454,
+      "content_type": "application/pdf; parsed=pypdf",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 21,
+      "quotes_verified": 21,
+      "verified_quotes": [
+        "08f235b0163cfa81",
+        "1ad5436927aa1cec",
+        "2b58a9710f736b2e",
+        "4209c320845be74b",
+        "468d9fbebe04c994",
+        "4e9973f560f7006b",
+        "583c7c783ce7ae1c",
+        "8f37ecb0d1418925",
+        "908fa4baa876df42",
+        "9193c9c7a98f82b4",
+        "a88ca22c565125c7",
+        "a9bd7edf8e885b55",
+        "e87311f427bbcb1f"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "jp-pk-embassy-mext-research",
+      "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+      "final_url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+      "http_status": 200,
+      "sha256": "9b9d8435ae3a2e08da8d586cc8294af98e5f2a4860243a3cf6e32e3021e32fdd",
+      "text_sha256": "12d57e3a068489368e2a5f18e0da3b579dceea5667e68b81ee3e4679dc56ff7e",
+      "retrieved_at": "2026-12-31T11:56:55Z",
+      "bytes": 23352,
+      "content_type": "text/html; rendered=crawl4ai; parsed=lexbor",
+      "fetch_method": "crawl4ai",
+      "verification_status": "verified",
+      "confidence": 0.9,
+      "quotes_checked": 15,
+      "quotes_verified": 15,
+      "verified_quotes": [
+        "09ae3b43b27820e4",
+        "317c41aa06affa69",
+        "3796af8d707ce3bc",
+        "666ff8097477ee51",
+        "76af1f32284d5eed",
+        "9ae3b594b6a174dc",
+        "a5d0b73d1fc16b1b",
+        "af4b648fecfe45e3",
+        "b4a8f08c1517a920",
+        "ef65a43bc358de93"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "jp-studyinjapan-mext-research",
+      "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+      "final_url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+      "http_status": 200,
+      "sha256": "ebf0b4017444c955e578dda64d62cbc4dcf03dee57f8e31bbfc2bc226fb0f926",
+      "text_sha256": "9f48e04c1056d5c3d600b3385ea11311d50ad9c2bd4a984288e399343ba57ffb",
+      "retrieved_at": "2026-12-31T11:56:53Z",
+      "bytes": 18578,
+      "content_type": "text/html; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 8,
+      "quotes_verified": 8,
+      "verified_quotes": [
+        "1ab6cf5e590761b3",
+        "4408dd2cab7bf013",
+        "88c47606dff41509",
+        "b1cca8fec05eac47",
+        "bb03f48af99356d6"
       ],
       "failures": []
     },

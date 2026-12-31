@@ -6,18 +6,22 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 14 (107 steps) |
-| Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 58 / 60 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
-| Verbatim quotes verified | 547 / 547 |
+| Verified workflows | 15 (118 steps) |
+| Verified opportunities | 3 |
+| Sources in ledger (verified / total) | 61 / 63 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
+| Verbatim quotes verified | 591 / 591 |
 | Contradictions logged | 4 (official vs official) |
-| Pre-flight rules | 116 |
+| Pre-flight rules | 125 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
-| Tests | 89 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
+| Tests | 92 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 20 · MEXT Research Scholarship from Pakistan (2026-12-31)
+- Opportunity, workflow and 9 pre-flight rules from the Embassy of Japan in Pakistan (readable only through Crawl4AI), Study in Japan and the 2027 MEXT guidelines: nationality, age (born on or after 2 April 1992 in 2027), willingness to learn Japanese, university-attested degree and transcripts, recommendation letter, doctor-signed health certificate, unstapled A4 set posted to Islamabad or Karachi (never to MEXT), first screening May–July, at most two letters of provisional acceptance, second screening and placement, economy flight. Allowance 144,000 yen (master's) / 145,000 yen (doctoral); tuition waived.
+- The 2027 round closed on 26 May 2026, so a default plan moves to the October 2028 intake and says why; the backward schedule puts the submission in April 2027, matching the official April–May recruitment window.
 
 ### Chunk 19 · Post-study work in the US (OPT) and Canada (PGWP) (2026-12-31)
 - OPT workflow and 10 pre-flight rules from Study in the States, the USCIS Form I-765 page and Policy Manual, and the CIS Ombudsman's tip sheet: eligibility (one academic year, related job, under 12 months of full-time CPT), DSO recommendation and signed I-20, Form I-765 within 30 days of the recommendation and between 90 days before and 60 days after the program end date, decision and EAD, start only on the EAD date, 10-day reporting, 90 days of unemployment at most, optional 24-month STEM extension. The 30-day clock is modelled as a freshness limit on the I-20; the I-765 fee is shown as "check manually" because USCIS publishes it only in an interactive tool.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:49:16Z",
+  "generated_at": "2026-12-31T11:56:55Z",
   "sources": {
     "ca-ircc-fees": {
       "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
@@ -502,6 +502,42 @@
       "used_by": [
         "preflight/pk-degree-documents-abroad.json",
         "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "jp-mext-research-guidelines-2027": {
+      "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+      "text_sha256": "d1edba6bdb9004320dc6a1fd7f5b27cbd9a82f4e9c2084bd284aa3acc65c1c95",
+      "sha256": "41121b625bd81fafb422d3fad5dac97105fb7a4bdb9b3029a277428a63f94fde",
+      "verified_at": "2026-12-31T11:56:55Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/mext-research.json",
+        "preflight/mext-research-pk.json",
+        "workflows/mext-research-pk.json"
+      ]
+    },
+    "jp-pk-embassy-mext-research": {
+      "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+      "text_sha256": "12d57e3a068489368e2a5f18e0da3b579dceea5667e68b81ee3e4679dc56ff7e",
+      "sha256": "9b9d8435ae3a2e08da8d586cc8294af98e5f2a4860243a3cf6e32e3021e32fdd",
+      "verified_at": "2026-12-31T11:56:55Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/mext-research.json",
+        "preflight/mext-research-pk.json",
+        "workflows/mext-research-pk.json"
+      ]
+    },
+    "jp-studyinjapan-mext-research": {
+      "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+      "text_sha256": "9f48e04c1056d5c3d600b3385ea11311d50ad9c2bd4a984288e399343ba57ffb",
+      "sha256": "ebf0b4017444c955e578dda64d62cbc4dcf03dee57f8e31bbfc2bc226fb0f926",
+      "verified_at": "2026-12-31T11:56:53Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/mext-research.json",
+        "preflight/mext-research-pk.json",
+        "workflows/mext-research-pk.json"
       ]
     },
     "pk-embassy-berlin-attestations": {
