@@ -6,18 +6,24 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 9 (68 steps) |
+| Verified workflows | 10 (74 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 37 / 39 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
-| Verbatim quotes verified | 352 / 352 |
+| Sources in ledger (verified / total) | 39 / 41 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
+| Verbatim quotes verified | 376 / 376 |
 | Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 68 |
+| Pre-flight rules | 74 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
-| Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
+| Tests | 64 unit (TS) + 16 Python + 21 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 15 · Germany Opportunity Card + study/work purpose filter (2026-12-30)
+- Job-seeker workflow from the German Missions in Pakistan (Opportunity Card page and PDF checklist): degree recognised via anabin printouts or a ZAB Statement of Comparability, HEC-attested degrees and transcripts, English and/or German language certificates, €1,027 per month of stay plus €500 for the return ticket, Consular Services Portal (Islamabad) or checklist appointment (Karachi), €75 fee paid in PKR; 6 pre-flight rules.
+- Planner: a "study" goal never gets a work visa and a "work" goal never gets a student visa; `requires_workflows` pulls prerequisite workflows (degree attestation) into the bundle with the reason shown, unless the user removed them.
+- Costs: monthly amounts default to 12 months and are adjustable (×1–36) in the True-cost panel.
+- Crawl4AI now runs in the sandbox (system Node for Playwright's driver); challenge pages it renders are rejected like any other bot challenge. make-it-in-germany.com still renders as an empty JS shell, so the points system is not claimed.
 
 ### Chunk 14 · US F-1 corridor + proxy-aware block detection (2026-12-30)
 - F-1 workflow from DHS Study in the States (I-901, Form I-20, visa application, financial ability) and the ICE fee page: SEVP-certified admission, financial evidence before the I-20, signatures, $350 SEVIS fee and receipt, embassy application, interview with financial evidence, post-issuance checks; 6 pre-flight rules.

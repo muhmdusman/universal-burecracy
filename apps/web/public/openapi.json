@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ClearPath static civic graph API",
-    "version": "d46b18243c98",
+    "version": "ef86ff560285",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -45,6 +45,7 @@
               "enum": [
                 "ca-study-permit",
                 "chevening-scholarship",
+                "de-opportunity-card-pk",
                 "de-student-visa-pk",
                 "erasmus-mundus-joint-masters",
                 "eu-air-passenger-compensation",

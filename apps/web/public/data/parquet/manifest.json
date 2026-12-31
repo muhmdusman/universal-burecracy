@@ -1,10 +1,10 @@
 {
   "tables": {
-    "workflows": 9,
-    "steps": 68,
-    "costs": 22,
-    "facts": 39,
-    "sources": 39,
+    "workflows": 10,
+    "steps": 74,
+    "costs": 25,
+    "facts": 42,
+    "sources": 41,
     "opportunities": 2
   }
 }

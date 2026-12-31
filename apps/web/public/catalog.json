@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-31T11:01:03Z",
-  "version": "d46b18243c98",
+  "modified": "2026-12-31T11:10:38Z",
+  "version": "ef86ff560285",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 9,
-    "steps": 68,
+    "workflows": 10,
+    "steps": 74,
     "opportunities": 2,
-    "preflight_rules": 68,
+    "preflight_rules": 74,
     "contradictions": 3,
     "letters": 7,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 39,
-    "sources_verified": 37,
-    "quotes_checked": 348
+    "sources": 41,
+    "sources_verified": 39,
+    "quotes_checked": 372
   },
   "dataset": [
     {
@@ -46,6 +46,16 @@
       "modified": "2026-12-30",
       "spatial": [
         "GB"
+      ]
+    },
+    {
+      "title": "Germany Opportunity Card (job-seeking) from Pakistan",
+      "identifier": "de-opportunity-card-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/de-opportunity-card-pk.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "DE"
       ]
     },
     {

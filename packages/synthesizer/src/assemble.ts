@@ -45,7 +45,7 @@ const INTENT_TO_CATEGORY: Partial<Record<GoalIntent, Workflow["category"][]>> = 
   documents: ["documents"],
   deposit_dispute: ["housing"],
   flight_claim: ["travel"],
-  work: ["work", "visa"],
+  work: ["work"],
 };
 
 const SPECIFIC_INTENTS: ReadonlySet<GoalIntent> = new Set<GoalIntent>(["flight_claim", "deposit_dispute"]);
@@ -67,9 +67,31 @@ function jurisdictionMatches(list: readonly string[], code: string | undefined):
 
 const wordRe = (phrase: string) => new RegExp(`(?<![\\p{L}\\p{N}])${phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu");
 
+/** "study" vs "work" purpose: a student visa must never be planned for a job-seeker and vice versa. */
+function goalPurpose(goal: ParsedGoal): "study" | "work" | null {
+  const study = goal.intents.some((i) => i === "study_abroad" || i === "masters" || i === "phd" || i === "scholarship");
+  if (study) return "study";
+  return goal.intents.includes("work") ? "work" : null;
+}
+function workflowPurpose(w: Workflow): "study" | "work" | null {
+  if (w.tags.includes("student") || w.category === "scholarship" || w.category === "admission") return "study";
+  if (w.tags.includes("work") || w.category === "work") return "work";
+  return null;
+}
+
+/** The workflow's origin/destination lists do not exclude the goal's corridor. */
+function corridorFits(w: Workflow, goal: ParsedGoal): boolean {
+  if (!w.destinations.includes("*") && goal.destination && !jurisdictionMatches(w.destinations, goal.destination.code)) return false;
+  if (!w.origins.includes("*") && goal.origin && !jurisdictionMatches(w.origins, goal.origin.code)) return false;
+  return true;
+}
+
 export function scoreWorkflow(w: Workflow, goal: ParsedGoal): WorkflowMatch | null {
   const reasons: string[] = [];
   let score = 0;
+  const gp = goalPurpose(goal);
+  const wp = workflowPurpose(w);
+  if (gp && wp && gp !== wp) return null;
   const destOk = jurisdictionMatches(w.destinations, goal.destination?.code);
   const originOk = jurisdictionMatches(w.origins, goal.origin?.code);
   if (!w.destinations.includes("*") && goal.destination && !destOk) return null;
@@ -172,6 +194,16 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
     if (!matches.some((m) => m.workflow.id === id)) {
       const w = corpus.workflows.find((x) => x.id === id);
       if (w) matches.push({ workflow: w, score: 0, reasons: ["added manually"] });
+    }
+  }
+  // Prerequisite workflows (e.g. attesting degrees before a job-seeker visa) join the bundle even when the
+  // sentence alone does not score them, as long as they fit the goal's corridor and the user did not remove them.
+  for (let i = 0; i < matches.length; i++) {
+    const parent = matches[i]!.workflow;
+    for (const id of parent.requires_workflows) {
+      if (matches.some((m) => m.workflow.id === id) || opts.exclude?.includes(id)) continue;
+      const w = corpus.workflows.find((x) => x.id === id);
+      if (w && corridorFits(w, goal)) matches.push({ workflow: w, score: 0, reasons: [`required by ${parent.title}`] });
     }
   }
 

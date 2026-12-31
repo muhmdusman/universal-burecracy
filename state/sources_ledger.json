@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:00:41Z",
+  "generated_at": "2026-12-31T11:06:25Z",
   "entries": [
     {
       "source_id": "ca-ircc-fees",
@@ -305,6 +305,56 @@
         "718c973c6dd29e0f",
         "cbda0bf51d685d39",
         "e198c03325cdd66a"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "de-pk-mission-opportunity-card",
+      "url": "https://pakistan.diplo.de/pk-en/service/2632954-2632954",
+      "final_url": "https://pakistan.diplo.de/pk-en/service/2632954-2632954",
+      "http_status": 200,
+      "sha256": "80e64540b93a88feb907a7c81acda3cff7a8818fb24218822d8ad7745925002f",
+      "text_sha256": "16e745cbe8ea791395630ca7fa7b64afc0359813154473808ef11688e52d68c8",
+      "retrieved_at": "2026-12-31T11:06:24Z",
+      "bytes": 46118,
+      "content_type": "text/html;charset=UTF-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 12,
+      "quotes_verified": 12,
+      "verified_quotes": [
+        "4ffe572cba7526ca",
+        "a6ff16261c7bde7d",
+        "cd7b04bdbc0c80cb",
+        "e826628871d67cc9",
+        "fdcc0a21c91532da"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "de-pk-mission-opportunity-card-checklist",
+      "url": "https://pakistan.diplo.de/resource/blob/2660740/fbda69ed9a7f88712ee01d161e67cff9/opportunity-card-pdf-data.pdf",
+      "final_url": "https://pakistan.diplo.de/resource/blob/2660740/fbda69ed9a7f88712ee01d161e67cff9/opportunity-card-pdf-data.pdf",
+      "http_status": 200,
+      "sha256": "c9da7487d310cff50cb5f47522a3337614f9e7336915cc282b240730b15b6569",
+      "text_sha256": "0d03923198b794cdb9afbc91582b54aafca03b020f04c57d097982b7d9818bc9",
+      "retrieved_at": "2026-12-31T11:06:25Z",
+      "bytes": 296770,
+      "content_type": "application/pdf; parsed=pypdf",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 12,
+      "quotes_verified": 12,
+      "verified_quotes": [
+        "131b8174f8986605",
+        "18fd0190d2cb4b22",
+        "3173d12bdbed7541",
+        "758ade59d22266a4",
+        "8d174b2235857336",
+        "c5f96188d2ebd14d",
+        "c9f0c5471bfd896b"
       ],
       "failures": []
     },

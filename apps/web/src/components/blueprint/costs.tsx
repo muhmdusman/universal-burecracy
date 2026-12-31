@@ -60,13 +60,13 @@ export function CostPanel({ workflows, corpus, storageKey }: { workflows: Workfl
                 {l.locked_funds && <Pill tone="primary"><Lock size={11} /> parked</Pill>}
                 {l.conditional && <Pill tone="neutral">conditional</Pill>}
                 <Pill tone={l.basis === "official" ? "verified" : "caution"}>{l.basis === "official" ? t("evidence.official") : t("costs.estimate")}</Pill>
-                {l.per === "per_document" && (
+                {(l.per === "per_document" || l.per === "per_month") && (
                   <span className="flex items-center gap-1" onClick={(e) => e.preventDefault()}>
-                    <button type="button" aria-label="Fewer documents" className="border-border hover:bg-muted rounded-md border p-1" onClick={() => setQty((q) => ({ ...q, [key]: Math.max(1, l.quantity - 1) }))}>
+                    <button type="button" aria-label={l.per === "per_month" ? "Fewer months" : "Fewer documents"} className="border-border hover:bg-muted rounded-md border p-1" onClick={() => setQty((q) => ({ ...q, [key]: Math.max(1, l.quantity - 1) }))}>
                       <Minus size={12} />
                     </button>
-                    <span className="pill-mono">×{l.quantity}</span>
-                    <button type="button" aria-label="More documents" className="border-border hover:bg-muted rounded-md border p-1" onClick={() => setQty((q) => ({ ...q, [key]: Math.min(20, l.quantity + 1) }))}>
+                    <span className="pill-mono">×{l.quantity}{l.per === "per_month" ? " mo" : ""}</span>
+                    <button type="button" aria-label={l.per === "per_month" ? "More months" : "More documents"} className="border-border hover:bg-muted rounded-md border p-1" onClick={() => setQty((q) => ({ ...q, [key]: Math.min(l.per === "per_month" ? 36 : 20, l.quantity + 1) }))}>
                       <Plus size={12} />
                     </button>
                   </span>

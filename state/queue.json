@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-30T20:10:00Z",
+  "updated_at": "2026-12-30",
   "policy": {
     "reseed_when_pending_below": 25,
     "reseed_batch_size": 40
@@ -439,9 +439,10 @@
       "title": "Workflow: Germany Opportunity Card (Chancenkarte)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 60,
-      "retries": 0
+      "retries": 0,
+      "notes": "Workflow + 6 pre-flight rules from the German Missions in Pakistan page and PDF checklist (anabin/Statement of Comparability, HEC-attested degrees, English and/or German certificates, EUR 1,027/month + EUR 500 return, EUR 75 fee); make-it-in-germany.com is a JS shell that Crawl4AI could not render, so points and language levels are not claimed"
     },
     {
       "id": "t2-de-anmeldung",

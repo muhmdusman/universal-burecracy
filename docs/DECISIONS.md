@@ -103,3 +103,14 @@ Each entry: **Context**, **Decision**, **Consequence**. Newest at the bottom.
 - **Context:** Chevening's Pakistan page says applications are closed; planning a 2027 intake as if it were open would be wrong.
 - **Decision:** Workflows carry `cycle.status` with a verbatim quote, the intake window it covers and the origins it was verified for. Default (inferred) targets in a closed cycle move to the next intake with an explanation; user-chosen targets are kept and flagged. Official step deadlines are cycle-scoped and bind only plans in their intake.
 - **Consequence:** Plans never silently target a closed round; intake windows that ClearPath maps (not published) are labelled as such in `cycle.note`.
+
+### ADR-021 · Purpose filter: study vs work (2026-12-30)
+- **Context:** "Find a job in Germany" scored the German student visa through the shared destination and the generic `work → visa` mapping.
+- **Decision:** Goals and workflows each get a purpose (study from masters/PhD/scholarship/study-abroad intents or `student` tags and admission/scholarship categories; work from the `work` intent, tag or category). A mismatch excludes the workflow before scoring. `work` maps only to the `work` category. Prerequisites are declared with `requires_workflows` and added when their corridor fits the goal.
+- **Consequence:** Job-seeker plans contain the Opportunity Card and degree attestation only; student plans never contain a work visa. Removing a prerequisite in the workspace is respected.
+
+### ADR-022 · Crawl4AI through the system Node (2026-12-30)
+- **Context:** Playwright's bundled Node driver needs `libatomic.so.1`, which the sandbox lacks, and `~/.crawl4ai` is read-only.
+- **Decision:** `PLAYWRIGHT_NODEJS_PATH` points the Python driver at the system Node 24 and `CRAWL4_AI_BASE_DIRECTORY` moves Crawl4AI's state to a writable cache. Rendered pages pass through the same challenge detector as direct fetches.
+- **Consequence:** JavaScript-rendered official pages can be verified when they render; sites that serve challenges or empty shells (State Department, Make it in Germany) stay `bot_blocked_manual_check` instead of producing quotes from an interstitial.
+

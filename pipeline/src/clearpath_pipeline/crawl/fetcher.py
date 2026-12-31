@@ -162,8 +162,9 @@ async def fetch(url: str, mirrors: list[str] | None = None, allow_proxy: bool = 
             rendered = await _crawl4ai_get(target)
             if rendered:
                 status, body, ctype = rendered
-                attempts.append(Attempt("crawl4ai", status))
-                if 200 <= status < 300 and len(body) > 500:
+                challenged = looks_like_challenge(status, body)
+                attempts.append(Attempt("crawl4ai", status, "challenge" if challenged else None))
+                if 200 <= status < 300 and len(body) > 500 and not challenged:
                     return FetchResult(url, target, status, body, ctype, "crawl4ai", attempts)
         if allow_proxy:
             try:

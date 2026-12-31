@@ -181,6 +181,39 @@ describe("US F-1", () => {
   });
 });
 
+describe("Germany Opportunity Card", () => {
+  it("plans a job search, pulls in degree attestation and keeps student routes out", () => {
+    const g = parseGoal("Pakistani engineer → find a job in Germany with the Opportunity Card", TODAY);
+    expect(g.intents).toContain("work");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    const ids = bp.workflows.map((w) => w.id);
+    expect(ids).toEqual(expect.arrayContaining(["de-opportunity-card-pk", "pk-degree-documents-abroad"]));
+    expect(ids).not.toContain("de-student-visa-pk");
+    expect(ids).not.toContain("erasmus-mundus-joint-masters");
+    expect(bp.matches.find((m) => m.workflow.id === "pk-degree-documents-abroad")?.reasons[0]).toMatch(/^required by /);
+    // the HEC edge survives because the prerequisite workflow is in the bundle
+    expect(bp.graph!.nodes.get("de-opportunity-card-pk:hec-attested-degrees")!.deps).toContain("pk-degree-documents-abroad:hec-certificate");
+    expect(bp.graph!.droppedEdges).toEqual([]);
+    expect(bp.asap).toBe(true);
+    const eur = collectCosts(bp.workflows).totals.find((t) => t.currency === "EUR")!;
+    expect(eur.lockedMax).toBe(12 * 1027 + 500);
+    expect(eur.spentMax).toBe(75);
+  });
+
+  it("never plans the job-seeker visa for a study goal", () => {
+    const g = parseGoal("Pakistani CS undergrad → master's in Germany, start Oct 2027", TODAY);
+    const ids = assembleBlueprint(g, corpus, { today: TODAY }).workflows.map((w) => w.id);
+    expect(ids).toContain("de-student-visa-pk");
+    expect(ids).not.toContain("de-opportunity-card-pk");
+  });
+
+  it("respects a removed prerequisite", () => {
+    const g = parseGoal("Pakistani engineer → Opportunity Card for Germany", TODAY);
+    const ids = assembleBlueprint(g, corpus, { today: TODAY, exclude: ["pk-degree-documents-abroad"] }).workflows.map((w) => w.id);
+    expect(ids).toEqual(["de-opportunity-card-pk"]);
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;

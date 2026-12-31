@@ -177,6 +177,12 @@ export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
   ["missed connection", ["flight_claim"]],
   ["hospital bill", ["medical_bill"]],
   ["work visa", ["work", "visa"]],
+  ["opportunity card", ["work", "visa"]],
+  ["chancenkarte", ["work", "visa"]],
+  ["job seeker", ["work", "visa"]],
+  ["jobseeker", ["work", "visa"]],
+  ["find a job", ["work"]],
+  ["work in", ["work"]],
   ["job", ["work"]],
 ];
 

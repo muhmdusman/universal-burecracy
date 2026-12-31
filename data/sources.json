@@ -392,5 +392,25 @@
     "jurisdiction": "US",
     "language": "en",
     "notes": "Reference only: Cloudflare blocks automated fetches (403) and the reader proxy, so it is recorded as bot_blocked_manual_check and backs no quotes. Check visa fees and timing there manually."
+  },
+  {
+    "id": "de-pk-mission-opportunity-card",
+    "url": "https://pakistan.diplo.de/pk-en/service/2632954-2632954",
+    "title": "Opportunity Card (Jobseeking)",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-opportunity-card-checklist",
+    "url": "https://pakistan.diplo.de/resource/blob/2660740/fbda69ed9a7f88712ee01d161e67cff9/opportunity-card-pdf-data.pdf",
+    "title": "Visa application preparation and checklist: Opportunity Card (Section 20a Residence Act), PDF 10/24",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "en"
   }
 ]

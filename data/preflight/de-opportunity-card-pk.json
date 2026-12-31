@@ -1,0 +1,182 @@
+{
+  "id": "preflight-de-opportunity-card-pk",
+  "workflow_id": "de-opportunity-card-pk",
+  "title": "Opportunity Card (Pakistan): pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "recognised",
+      "label": "My degree is recognised (anabin H+ printouts or Statement of Comparability)",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "hec_both",
+      "label": "Both my degree and my final transcripts are HEC-attested",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "language",
+      "label": "I have English and/or German certificates",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "monthly_funds",
+      "label": "Living funds I can show per month",
+      "type": "number",
+      "min": 0,
+      "max": 3000,
+      "step": 1,
+      "unit": "EUR",
+      "default": 1027
+    },
+    {
+      "id": "ticket_funds",
+      "label": "Money set aside for a return ticket",
+      "type": "number",
+      "min": 0,
+      "max": 2000,
+      "step": 10,
+      "unit": "EUR",
+      "default": 500
+    },
+    {
+      "id": "copies",
+      "label": "I have originals plus one full set of copies",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "not-recognised",
+      "title": "No proof your degree is recognised",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "recognised",
+        "op": "falsy"
+      },
+      "explanation": "This route requires a degree recognised in Germany, shown by anabin printouts or a Statement of Comparability.",
+      "remediation": [
+        "Print the anabin entries for your degree and university, or apply for a Statement of Comparability early (it takes time)."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You hold a university degree which is recognized in Germany (either according to the anabin database or a Statement of Comparability)."
+        }
+      ]
+    },
+    {
+      "id": "hec-missing",
+      "title": "Degree or transcripts not HEC-attested",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "hec_both",
+        "op": "falsy"
+      },
+      "explanation": "The checklist requires degrees and final transcripts, both attested by HEC.",
+      "remediation": [
+        "Apply for HEC e-attestation of every degree and transcript (Rs 3,000 per document)."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "University degrees including final transcripts of record (BOTH attested by the HEC)"
+        }
+      ]
+    },
+    {
+      "id": "no-language",
+      "title": "No language certificate",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "language",
+        "op": "falsy"
+      },
+      "explanation": "The checklist asks for English and/or German language certificates.",
+      "remediation": [
+        "Book an accepted English or German test now."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Language certificates (English and/or German)"
+        }
+      ]
+    },
+    {
+      "id": "funds-short",
+      "title": "Monthly funds below €1,027",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "var": "monthly_funds",
+        "op": "lt",
+        "value": 1027
+      },
+      "explanation": "Living expenses must be covered at €1,027 per month.",
+      "remediation": [
+        "Increase the blocked amount or add a sponsor's declaration of commitment."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for your living expenses in Germany in the amount of €1,027 per month."
+        }
+      ]
+    },
+    {
+      "id": "ticket-short",
+      "title": "Return-ticket money below €500",
+      "severity": "high",
+      "weight": 20,
+      "when": {
+        "var": "ticket_funds",
+        "op": "lt",
+        "value": 500
+      },
+      "explanation": "You also need €500 for a return ticket to Pakistan.",
+      "remediation": [
+        "Add €500 to the funds you show."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for a return ticket to Pakistan in the amount of €500."
+        }
+      ]
+    },
+    {
+      "id": "no-copies",
+      "title": "Missing the set of copies",
+      "severity": "medium",
+      "weight": 10,
+      "when": {
+        "var": "copies",
+        "op": "falsy"
+      },
+      "explanation": "Documents are submitted in the original and one set of copies.",
+      "remediation": [
+        "Prepare one complete set of copies in checklist order."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Documents (in the original and one set of copies)"
+        }
+      ]
+    }
+  ]
+}

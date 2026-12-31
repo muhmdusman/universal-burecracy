@@ -25,7 +25,7 @@ export function collectCosts(workflows: Workflow[], quantities: Record<string, n
   const lines: CostLine[] = [];
   for (const w of workflows) {
     for (const c of w.costs) {
-      const q = quantities[`${w.id}:${c.id}`] ?? (c.per === "per_document" ? 2 : 1);
+      const q = quantities[`${w.id}:${c.id}`] ?? (c.per === "per_document" ? 2 : c.per === "per_month" ? 12 : 1);
       lines.push({ ...c, workflowId: w.id, quantity: q });
     }
   }

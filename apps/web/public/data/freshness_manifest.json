@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:00:41Z",
+  "generated_at": "2026-12-31T11:06:25Z",
   "sources": {
     "ca-ircc-fees": {
       "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
@@ -143,6 +143,28 @@
         "preflight/de-student-visa-pk.json",
         "workflows/de-student-visa-pk.json",
         "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "de-pk-mission-opportunity-card": {
+      "url": "https://pakistan.diplo.de/pk-en/service/2632954-2632954",
+      "text_sha256": "16e745cbe8ea791395630ca7fa7b64afc0359813154473808ef11688e52d68c8",
+      "sha256": "80e64540b93a88feb907a7c81acda3cff7a8818fb24218822d8ad7745925002f",
+      "verified_at": "2026-12-31T11:06:24Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-opportunity-card-pk.json",
+        "workflows/de-opportunity-card-pk.json"
+      ]
+    },
+    "de-pk-mission-opportunity-card-checklist": {
+      "url": "https://pakistan.diplo.de/resource/blob/2660740/fbda69ed9a7f88712ee01d161e67cff9/opportunity-card-pdf-data.pdf",
+      "text_sha256": "0d03923198b794cdb9afbc91582b54aafca03b020f04c57d097982b7d9818bc9",
+      "sha256": "c9da7487d310cff50cb5f47522a3337614f9e7336915cc282b240730b15b6569",
+      "verified_at": "2026-12-31T11:06:25Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-opportunity-card-pk.json",
+        "workflows/de-opportunity-card-pk.json"
       ]
     },
     "de-pk-mission-student-leaflet": {

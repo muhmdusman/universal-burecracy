@@ -207,6 +207,11 @@ export function parseGoal(raw: string, today: string): ParsedGoal {
     intents.add("visa");
     intents.add("documents");
   }
+  // Working abroad also needs documents and a visa.
+  if (intents.has("work") && goal.origin && goal.destination && goal.origin.code !== goal.destination.code) {
+    intents.add("visa");
+    intents.add("documents");
+  }
   goal.intents = [...intents];
 
   for (const f of FIELD_RES) {
