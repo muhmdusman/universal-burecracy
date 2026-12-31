@@ -214,6 +214,15 @@ describe("Germany Opportunity Card", () => {
   });
 });
 
+describe("example goals", () => {
+  // Every workflow advertises an example sentence; that sentence must plan the workflow it belongs to.
+  it.each(corpus.workflows.map((w) => [w.id, w.example_goal ?? ""] as const))("%s plans from its own example goal", (id, example) => {
+    expect(example).not.toBe("");
+    const bp = assembleBlueprint(parseGoal(example, TODAY), corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toContain(id);
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;

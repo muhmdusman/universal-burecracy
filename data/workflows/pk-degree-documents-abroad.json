@@ -17,6 +17,8 @@
   ],
   "intents": [
     "attestation",
+    "attest",
+    "attested",
     "degree attestation",
     "hec",
     "apostille",
