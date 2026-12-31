@@ -107,6 +107,21 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
         <Stat label={t("blueprint.stat.flags")} value={flags} hint={t("blueprint.stat.contradictions", { n: bp.contradictions.length })} tone={flags ? "caution" : "verified"} />
       </Card>
 
+      {bp.cycleNotices.map((n) => (
+        <div key={n.workflowId} className="border-caution/35 bg-caution-soft rounded-xl border px-3.5 py-2.5 text-[13px]">
+          <p className="font-medium">
+            {n.shiftedTo
+              ? t("blueprint.cycleClosedShifted", { title: n.title, cycle: n.cycleYear, date: formatHuman(n.shiftedTo, locale) })
+              : t("blueprint.cycleClosed", { title: n.title, cycle: n.cycleYear })}
+          </p>
+          {n.evidence[0] && (
+            <p className="text-muted-foreground mt-0.5 text-[12px]">
+              “{n.evidence[0].quote}” · {corpus.sources.find((x) => x.id === n.evidence[0]!.source_id)?.publisher}
+            </p>
+          )}
+        </div>
+      ))}
+
       {!schedule.feasible && (
         <div className="border-critical/30 bg-critical-soft flex flex-wrap items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[13px]">
           <span className="text-critical font-semibold">{t("blueprint.infeasible", { mode: t(`timeline.${mode}` as "timeline.safe"), date: formatHuman(bp.target, locale), n: -schedule.minSlackDays })}</span>
@@ -149,7 +164,7 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
               </div>
             )}
             {tab === "timeline" && (
-              <Timeline graph={graph} schedule={schedule} workflows={workflows} today={today} target={bp.target} mode={mode} onTarget={setTarget} onMode={setMode} onSelect={setSelected} goalText={goalText} />
+              <Timeline graph={graph} schedule={schedule} workflows={workflows} today={today} target={bp.target} mode={mode} onTarget={setTarget} onMode={setMode} onSelect={setSelected} goalText={goalText} deadlines={bp.deadlines.filter((d) => d.applies)} />
             )}
             {tab === "preflight" && (
               <div className="space-y-6">

@@ -1,6 +1,61 @@
 {
-  "generated_at": "2026-12-30T18:12:06Z",
+  "generated_at": "2026-12-31T10:45:43Z",
   "sources": {
+    "chevening-eligibility": {
+      "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+      "text_sha256": "32046351a7ff18fd07731b11244c4be1c63f77d9e3c5bdfe29595347a1a7a6fd",
+      "sha256": "e8bc78c5fd5a4a853c6ae091df91515062e760cef0113a299a4ca79770f66e78",
+      "verified_at": "2026-12-31T10:45:36Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/chevening-scholarship.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "chevening-pakistan": {
+      "url": "https://www.chevening.org/scholarship/pakistan/",
+      "text_sha256": "dd867e7b56b5cef454fcdef3e10891ad7599fd5d42238df01928d28b4f11c061",
+      "sha256": "b50461637a6f50d4c0ad96b26142ac6af765362fb0abc6e32a988e85ea245b85",
+      "verified_at": "2026-12-31T10:45:43Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/chevening.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "chevening-scholarships": {
+      "url": "https://www.chevening.org/scholarships/",
+      "text_sha256": "449b324411b14d5101971df64526515d5af91e5f3a0c84e25e6234a341ec40e2",
+      "sha256": "892d808c346e59b1477816048355bdf9fa64c2a01b9a66809ca0a7f44fb6ad0a",
+      "verified_at": "2026-12-31T10:45:40Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/chevening.json"
+      ]
+    },
+    "chevening-timeline": {
+      "url": "https://www.chevening.org/scholarships/application-timeline/",
+      "text_sha256": "120debb636a22f5a04aa5825779ef8fcd477f1a2712c139044c185a65e37f3c3",
+      "sha256": "34bb8ae2f543d9aeabedb824908a70a9f04237f162126cc01daedc98ac4d08ff",
+      "verified_at": "2026-12-31T10:45:40Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/chevening.json",
+        "preflight/chevening-scholarship.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "chevening-work-experience": {
+      "url": "https://www.chevening.org/scholarships/who-can-apply/work-experience/",
+      "text_sha256": "2999684f115097d0132530d5d1407b0af33e351dc7083b3bce71da9abb906825",
+      "sha256": "9400db9ecc9a7f04cac028b8b200a53005073bfeefd0deff0a05cf42d09c6ecb",
+      "verified_at": "2026-12-31T10:45:38Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/chevening-scholarship.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
     "de-aa-blocked-account": {
       "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
       "text_sha256": "fb2a59d9df685a280ff9854f7648600588ad9295bda56b1869d788aee3d01976",

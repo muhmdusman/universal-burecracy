@@ -254,9 +254,10 @@
       "title": "Opportunity: Chevening Scholarships (UK)",
       "tier": 1,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 70,
-      "retries": 0
+      "retries": 0,
+      "notes": "Workflow + opportunity + 11 pre-flight rules from 5 chevening.org pages (2027/28 cycle); closed-for-PK status, 8 Jul 2027 offer deadline; flaky host recovered via retries"
     },
     {
       "id": "t1-daad-epos",

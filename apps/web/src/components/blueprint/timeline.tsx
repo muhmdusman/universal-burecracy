@@ -26,9 +26,11 @@ interface Props {
   onMode: (m: PlanningMode) => void;
   onSelect: (id: string) => void;
   goalText: string;
+  /** Official step deadlines that bind this plan (drawn as markers, exported to the calendar). */
+  deadlines?: { nodeId: string; date: string; label: string }[];
 }
 
-export function Timeline({ graph, schedule, workflows, today, target, mode, onTarget, onMode, onSelect, goalText }: Props) {
+export function Timeline({ graph, schedule, workflows, today, target, mode, onTarget, onMode, onSelect, goalText, deadlines = [] }: Props) {
   const { t, locale } = useI18n();
   const rows = useMemo(
     () =>
@@ -79,6 +81,7 @@ export function Timeline({ graph, schedule, workflows, today, target, mode, onTa
         alarmsDaysBefore: r.s.critical ? [14, 3] : [7],
         categories: ["ClearPath", r.n.lane],
       }));
+    for (const d of deadlines) events.push({ uid: `deadline-${d.nodeId}@clearpath`, date: d.date, summary: `⏰ Official deadline: ${d.label}`, description: graph.nodes.get(d.nodeId)?.title ?? "", alarmsDaysBefore: [30, 7], categories: ["ClearPath", "deadline"] });
     events.push({ uid: `target-${target}@clearpath`, date: target, summary: `🎯 Target: ${goalText.slice(0, 60)}`, description: "Your ClearPath target date.", alarmsDaysBefore: [30], categories: ["ClearPath"] });
     const ics = toIcs(events, { calendarName: `ClearPath: ${goalText.slice(0, 40)}` });
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
@@ -147,6 +150,11 @@ export function Timeline({ graph, schedule, workflows, today, target, mode, onTa
                 <span className="bg-primary absolute inset-y-0 w-0.5" style={{ left: pct(today) }}>
                   <span className="bg-primary text-primary-foreground absolute -top-0 left-1 rounded px-1 font-mono text-[9.5px]">today</span>
                 </span>
+                {deadlines.map((d) => (
+                  <span key={d.nodeId} title={`${d.label} (${d.date})`} className="bg-critical absolute inset-y-0 w-0.5 opacity-80" style={{ left: pct(d.date) }}>
+                    <span className="bg-critical absolute top-5 left-1 rounded px-1 font-mono text-[9.5px] whitespace-nowrap text-white">{d.label.split(" ").slice(0, 3).join(" ")}</span>
+                  </span>
+                ))}
                 <span className="bg-verified absolute inset-y-0 w-0.5" style={{ left: pct(target) }}>
                   <span className="bg-verified absolute -top-0 right-1 rounded px-1 font-mono text-[9.5px] text-white">target</span>
                 </span>

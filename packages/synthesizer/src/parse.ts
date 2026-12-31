@@ -1,4 +1,4 @@
-import { COUNTRIES, FIELDS, INTENT_KEYWORDS, MONTHS, SEASONS, type CountryEntry, type GoalIntent } from "./lexicon.ts";
+import { COUNTRIES, FIELDS, INTENT_KEYWORDS, MONTHS, PROGRAM_DESTINATIONS, SEASONS, type CountryEntry, type GoalIntent } from "./lexicon.ts";
 
 export type TokenRole = "origin" | "destination" | "location" | "intent" | "field" | "date" | "money" | "funding" | "level";
 
@@ -165,6 +165,13 @@ export function parseGoal(raw: string, today: string): ParsedGoal {
     else if (role === "location" && !goal.location) goal.location = { ...entry, city: h.city ? h.country.cities?.find((c) => c === h.city) : undefined };
     else continue;
     add(h.start, h.end, role, h.country.code);
+  }
+  // A named programme ("Chevening", "DAAD") implies its destination when no country is named.
+  if (!goal.destination) {
+    const prog = Object.keys(PROGRAM_DESTINATIONS)
+      .sort((a, b) => b.length - a.length)
+      .find((k) => new RegExp(`(?<![\\p{L}])${k}(?![\\p{L}])`, "iu").test(text));
+    if (prog) goal.destination = PROGRAM_DESTINATIONS[prog]!;
   }
   // A person "in London" who wants a local outcome (deposit, contract) stays in that country.
   if (goal.location && !goal.destination) goal.destination = { code: goal.location.code, name: goal.location.name };

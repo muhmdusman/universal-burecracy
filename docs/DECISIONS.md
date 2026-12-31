@@ -98,3 +98,8 @@ Each entry: **Context**, **Decision**, **Consequence**. Newest at the bottom.
 - **Context:** "Pre-computed semantic vector search" must answer arbitrary queries with no model in the browser and no API.
 - **Decision:** Build time: model2vec static embeddings (potion-base-8M) encode documents and a relevance-pruned vocabulary (3.4k words), PCA to 48 dims, int8 + base64 (259 KB, 175 KB gzip). Query time: sum word vectors, cosine against document vectors, fused with Orama's typo-tolerant ranking by reciprocal-rank fusion; Pagefind adds full-page text.
 - **Consequence:** "sperrkonto money" finds the blocked-account rules and "apostile" (typo) finds apostille, fully offline; the index loads only when the palette opens and degrades gracefully if stale.
+
+### ADR-020 · Cycle-aware planning (2026-12-30)
+- **Context:** Chevening's Pakistan page says applications are closed; planning a 2027 intake as if it were open would be wrong.
+- **Decision:** Workflows carry `cycle.status` with a verbatim quote, the intake window it covers and the origins it was verified for. Default (inferred) targets in a closed cycle move to the next intake with an explanation; user-chosen targets are kept and flagged. Official step deadlines are cycle-scoped and bind only plans in their intake.
+- **Consequence:** Plans never silently target a closed round; intake windows that ClearPath maps (not published) are labelled as such in `cycle.note`.

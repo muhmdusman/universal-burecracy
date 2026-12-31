@@ -210,5 +210,55 @@
     "format": "html",
     "jurisdiction": "GB",
     "language": "en"
+  },
+  {
+    "id": "chevening-eligibility",
+    "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+    "title": "Chevening eligibility criteria",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-work-experience",
+    "url": "https://www.chevening.org/scholarships/who-can-apply/work-experience/",
+    "title": "Work experience requirements",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-timeline",
+    "url": "https://www.chevening.org/scholarships/application-timeline/",
+    "title": "Chevening Scholarship application timeline (2027/28)",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-scholarships",
+    "url": "https://www.chevening.org/scholarships/",
+    "title": "Chevening Scholarships",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-pakistan",
+    "url": "https://www.chevening.org/scholarship/pakistan/",
+    "title": "Chevening Scholarships: Pakistan",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "PK",
+    "language": "en"
   }
 ]

@@ -104,6 +104,10 @@ export type GoalIntent =
 /** keyword -> intents (phrases are matched as whole words, longest first) */
 export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
   ["fully funded", ["scholarship"]],
+  ["chevening", ["scholarship", "masters", "study_abroad"]],
+  ["erasmus mundus", ["scholarship", "masters", "study_abroad"]],
+  ["daad", ["scholarship", "study_abroad"]],
+  ["fulbright", ["scholarship", "study_abroad"]],
   ["full scholarship", ["scholarship"]],
   ["scholarship", ["scholarship"]],
   ["scholarships", ["scholarship"]],
@@ -170,6 +174,25 @@ export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
   ["work visa", ["work", "visa"]],
   ["job", ["work"]],
 ];
+
+/** Named programmes imply a destination when the sentence does not name a country. */
+export const PROGRAM_DESTINATIONS: Record<string, { code: string; name: string }> = {
+  chevening: { code: "GB", name: "United Kingdom" },
+  "commonwealth scholarship": { code: "GB", name: "United Kingdom" },
+  "gates cambridge": { code: "GB", name: "United Kingdom" },
+  rhodes: { code: "GB", name: "United Kingdom" },
+  daad: { code: "DE", name: "Germany" },
+  "erasmus mundus": { code: "EU", name: "Europe (EU)" },
+  erasmus: { code: "EU", name: "Europe (EU)" },
+  fulbright: { code: "US", name: "United States" },
+  mext: { code: "JP", name: "Japan" },
+  "global korea scholarship": { code: "KR", name: "South Korea" },
+  gks: { code: "KR", name: "South Korea" },
+  "stipendium hungaricum": { code: "HU", name: "Hungary" },
+  "turkiye burslari": { code: "TR", name: "Türkiye" },
+  "türkiye bursları": { code: "TR", name: "Türkiye" },
+  eiffel: { code: "FR", name: "France" },
+};
 
 export const MONTHS: Record<string, number> = {
   jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4, may: 5, jun: 6, june: 6,

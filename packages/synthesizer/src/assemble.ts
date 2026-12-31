@@ -1,4 +1,4 @@
-import type { Contradiction, Corpus, Opportunity, PreflightPack, RedFlagPackId, Workflow } from "@clearpath/schemas";
+import type { Contradiction, Corpus, Evidence, Opportunity, PreflightPack, RedFlagPackId, Workflow } from "@clearpath/schemas";
 import { addDays, buildGraph, layoutGraph, schedule, type Graph, type Layout, type PlanningMode, type ScheduleResult } from "@clearpath/dag-engine";
 import { EU_CODES, type GoalIntent } from "./lexicon.ts";
 import type { ParsedGoal } from "./parse.ts";
@@ -22,6 +22,10 @@ export interface Blueprint {
   asap: boolean;
   /** When infeasible, the first faster planning mode that still makes the target. */
   alternative: { mode: PlanningMode; slackDays: number } | null;
+  /** Workflows whose application cycle for the planned intake is closed (and what the plan did about it). */
+  cycleNotices: { workflowId: string; title: string; cycleYear: string; shiftedTo?: string; evidence: Evidence[] }[];
+  /** Official step deadlines and whether they bind this plan's intake. */
+  deadlines: { nodeId: string; date: string; label: string; cycleYear: string; applies: boolean }[];
   preflight: PreflightPack[];
   contradictions: Contradiction[];
   opportunities: Opportunity[];
@@ -31,10 +35,11 @@ export interface Blueprint {
   sourceIds: string[];
 }
 
+// Scholarships are opt-in: only funding intents ("fully funded", "scholarship", a programme name) select them.
 const INTENT_TO_CATEGORY: Partial<Record<GoalIntent, Workflow["category"][]>> = {
   scholarship: ["scholarship"],
-  masters: ["scholarship", "admission"],
-  phd: ["scholarship", "admission"],
+  masters: ["admission"],
+  phd: ["admission"],
   study_abroad: ["admission", "visa", "documents"],
   visa: ["visa"],
   documents: ["documents"],
@@ -181,6 +186,35 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
   const ids = new Set(workflows.map((w) => w.id));
   let target = opts.target ?? defaultTarget(goal, opts.today) ?? addDays(opts.today, 365);
   const asap = !opts.target && defaultTarget(goal, opts.today) === null;
+  // A closed cycle cannot be planned for. When the target came from the default intake (not from the user),
+  // move it to the next intake; otherwise keep the user's date and surface the closure.
+  const closedFor = (t: string) =>
+    workflows.filter(
+      (w) =>
+        w.cycle?.status === "closed" &&
+        w.cycle.intake &&
+        t >= w.cycle.intake.from &&
+        t <= w.cycle.intake.to &&
+        (!w.cycle.status_origins || (goal.origin && jurisdictionMatches(w.cycle.status_origins, goal.origin.code))),
+    );
+  const cycleNotices: Blueprint["cycleNotices"] = [];
+  const userChoseTarget = Boolean(opts.target || goal.targetDate);
+  let closed = closedFor(target);
+  if (closed.length && !userChoseTarget && !asap) {
+    let shifted = target;
+    for (let i = 0; i < 3 && closedFor(shifted).length; i++) shifted = `${Number(shifted.slice(0, 4)) + 1}${shifted.slice(4)}`;
+    for (const w of closed) cycleNotices.push({ workflowId: w.id, title: w.title, cycleYear: w.cycle!.cycle_year ?? "", shiftedTo: shifted, evidence: w.cycle!.status_evidence ?? [] });
+    target = shifted;
+    closed = [];
+  }
+  for (const w of closed) cycleNotices.push({ workflowId: w.id, title: w.title, cycleYear: w.cycle!.cycle_year ?? "", evidence: w.cycle!.status_evidence ?? [] });
+  const deadlinesFor = (t: string) =>
+    workflows.flatMap((w) =>
+      w.steps
+        .filter((s) => s.deadline)
+        .map((s) => ({ nodeId: `${w.id}:${s.id}`, date: s.deadline!.date, label: s.deadline!.label, cycleYear: s.deadline!.cycle_year, applies: t >= s.deadline!.intake.from && t <= s.deadline!.intake.to })),
+    );
+  const fixed = (t: string) => Object.fromEntries(deadlinesFor(t).filter((d) => d.applies).map((d) => [d.nodeId, d.date]));
 
   let graph: Graph | null = null;
   let layout: Layout | null = null;
@@ -189,15 +223,15 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
   if (workflows.length) {
     graph = buildGraph(workflows, { strict: true });
     layout = layoutGraph(graph, { laneOrder: ["documents", "admission", "funding", "visa", "evidence", "dispute"] });
-    sched = schedule(graph, { target, today: opts.today, mode, completed: opts.completed });
+    sched = schedule(graph, { target, today: opts.today, mode, completed: opts.completed, fixedDeadlines: fixed(target) });
     if (asap) {
       // no deadline: the plan finishes when its longest required chain finishes
       target = sched.projectedFinish;
-      sched = schedule(graph, { target, today: opts.today, mode, completed: opts.completed });
+      sched = schedule(graph, { target, today: opts.today, mode, completed: opts.completed, fixedDeadlines: fixed(target) });
     }
     if (!sched.feasible && mode !== "optimistic") {
       for (const m of (mode === "safe" ? ["typical", "optimistic"] : ["optimistic"]) as PlanningMode[]) {
-        const alt = schedule(graph, { target, today: opts.today, mode: m, completed: opts.completed });
+        const alt = schedule(graph, { target, today: opts.today, mode: m, completed: opts.completed, fixedDeadlines: fixed(target) });
         if (alt.feasible) {
           alternative = { mode: m, slackDays: alt.minSlackDays };
           break;
@@ -228,6 +262,8 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
     targetIsDefault: !opts.target && !goal.targetDate,
     asap,
     alternative,
+    deadlines: deadlinesFor(target),
+    cycleNotices,
     preflight: corpus.preflight.filter((p) => ids.has(p.workflow_id)),
     contradictions: corpus.contradictions.filter((c) => c.workflow_ids.some((w) => ids.has(w))),
     opportunities,

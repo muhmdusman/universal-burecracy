@@ -14,6 +14,7 @@ Rules for agents: quote the `evidence[].quote` verbatim with its `source_id` URL
 - MCP server: `packages/mcp-server` in the repository (stdio; tools: search, get_workflow, plan, list_contradictions)
 
 ## Workflows
+- [Chevening Scholarship (UK, one-year master's)](https://clearpath.example/data/workflows/chevening-scholarship.json): Chevening funds one-year master's degrees in the UK for emerging leaders. Jurisdictions GB; last verified 2026-12-30.
 - [German student visa from Pakistan](https://clearpath.example/data/workflows/de-student-visa-pk.json): Pakistani students apply for a national (D) visa through the Federal Foreign Office's Consular Services Portal: questionnaire and uploads first, screening by a visa officer, then an appointment for originals, the €75 fee (cash, in PKR) and biometrics. Jurisdictions DE; last verified 2026-12-30.
 - [Erasmus Mundus Joint Masters scholarship](https://clearpath.example/data/workflows/erasmus-mundus-joint-masters.json): Erasmus Mundus Joint Masters (EMJM) are 1–2 year joint programmes by consortia of at least three institutions in three countries. Jurisdictions EU; last verified 2026-12-30.
 - [Get your tenancy deposit back (England & Wales)](https://clearpath.example/data/workflows/gb-eng-deposit-dispute.json): Deposits on assured periodic tenancies (which replaced assured shorthold tenancies on 1 May 2026) must be placed in a government-approved TDP scheme within 30 days. Jurisdictions GB-ENG; last verified 2026-12-30.

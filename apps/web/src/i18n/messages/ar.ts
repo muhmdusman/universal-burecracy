@@ -169,6 +169,9 @@ const messages: Partial<Messages> = {
   "blueprint.infeasible": "بوتيرة {mode} تفوت هذه الخطة موعد {date} بـ {n} يومًا.",
   "blueprint.worksAt": "تنجح بوتيرة {mode} (بهامش {n} يومًا). ابدأ خطوات المسار الحرج هذا الأسبوع.",
   "blueprint.laterIntake": "فكّر في دفعة أو موعد لاحق؛ يوضح الجدول الزمني الخطوات المتأخرة بالفعل.",
+  "blueprint.cycleClosedShifted": "{title}: التقديم لدورة {cycle} مغلق لمسارك، لذا تستهدف هذه الخطة الدفعة التالية ({date}).",
+  "blueprint.cycleClosed": "{title}: التقديم لدورة {cycle} مغلق لمسارك. التاريخ الذي اخترته يقع ضمن تلك الدورة.",
+  "blueprint.officialDeadline": "الموعد الرسمي",
 };
 
 export default messages;

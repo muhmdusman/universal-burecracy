@@ -106,6 +106,38 @@ describe("UK Student visa corridor", () => {
   });
 });
 
+describe("Chevening: closed cycles and official deadlines", () => {
+  it("moves a default-intake plan to the next cycle when the current one is closed for the origin", () => {
+    const g = parseGoal("Pakistani engineer → Chevening scholarship for a master's in the UK", TODAY);
+    expect(g.destination?.code).toBe("GB");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toEqual(expect.arrayContaining(["chevening-scholarship", "gb-student-visa"]));
+    expect(bp.cycleNotices[0]).toMatchObject({ workflowId: "chevening-scholarship", cycleYear: "2027/28", shiftedTo: "2028-10-01" });
+    expect(bp.target).toBe("2028-10-01");
+    expect(bp.deadlines.find((d) => d.nodeId === "chevening-scholarship:unconditional-offer")?.applies).toBe(false);
+  });
+
+  it("keeps a user-chosen 2027 intake, binds the 8 July 2027 offer deadline and reports the closure", () => {
+    const g = parseGoal("Pakistani engineer → Chevening scholarship, start Sep 2027", TODAY);
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.target).toBe("2027-09-01");
+    expect(bp.cycleNotices[0]?.shiftedTo).toBeUndefined();
+    const d = bp.deadlines.find((x) => x.nodeId === "chevening-scholarship:unconditional-offer")!;
+    expect(d.applies).toBe(true);
+    expect(bp.schedule!.nodes.get(d.nodeId)!.latestFinish <= "2027-07-08").toBe(true);
+  });
+
+  it("infers the destination from a programme name", () => {
+    expect(parseGoal("Nigerian lawyer wants Chevening", TODAY).destination?.code).toBe("GB");
+    expect(parseGoal("Indian student applying for DAAD", TODAY).destination?.code).toBe("DE");
+  });
+
+  it("does not attach scholarships to plain admission goals", () => {
+    const bp = assembleBlueprint(parseGoal("Pakistani CS graduate → master's in London, start Sep 2027", TODAY), corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).not.toContain("chevening-scholarship");
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;

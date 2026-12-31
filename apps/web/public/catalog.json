@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-30T18:12:31Z",
-  "version": "df74eeef5366",
+  "modified": "2026-12-31T10:47:07Z",
+  "version": "121963a409f6",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 5,
-    "steps": 36,
-    "opportunities": 1,
-    "preflight_rules": 37,
+    "workflows": 6,
+    "steps": 47,
+    "opportunities": 2,
+    "preflight_rules": 48,
     "contradictions": 3,
     "letters": 6,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 21,
-    "sources_verified": 21,
-    "quotes_checked": 217
+    "sources": 26,
+    "sources_verified": 26,
+    "quotes_checked": 260
   },
   "dataset": [
     {
@@ -27,6 +27,16 @@
       "mediaType": "application/json",
       "downloadURL": "https://clearpath.example/data/corpus.json",
       "conformsTo": "https://clearpath.example/schemas/Corpus.schema.json"
+    },
+    {
+      "title": "Chevening Scholarship (UK, one-year master's)",
+      "identifier": "chevening-scholarship",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/chevening-scholarship.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "GB"
+      ]
     },
     {
       "title": "German student visa from Pakistan",

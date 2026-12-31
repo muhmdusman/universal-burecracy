@@ -170,6 +170,9 @@ const messages: Partial<Messages> = {
   "blueprint.infeasible": "{mode} رفتار پر یہ منصوبہ {date} سے {n} دن پیچھے رہ جاتا ہے۔",
   "blueprint.worksAt": "{mode} رفتار پر یہ ممکن ہے ({n} دن کی گنجائش)۔ فیصلہ کن راستے کے مراحل اسی ہفتے شروع کریں۔",
   "blueprint.laterIntake": "بعد کا داخلہ یا آخری تاریخ دیکھیں؛ ٹائم لائن بتاتی ہے کون سے مراحل پہلے ہی تاخیر میں ہیں۔",
+  "blueprint.cycleClosedShifted": "{title}: آپ کے راستے کے لیے {cycle} کی درخواستیں بند ہیں، اس لیے یہ منصوبہ اگلے داخلے ({date}) کو ہدف بناتا ہے۔",
+  "blueprint.cycleClosed": "{title}: آپ کے راستے کے لیے {cycle} کی درخواستیں بند ہیں۔ آپ کی منتخب تاریخ اسی دور میں آتی ہے۔",
+  "blueprint.officialDeadline": "سرکاری آخری تاریخ",
 };
 
 export default messages;

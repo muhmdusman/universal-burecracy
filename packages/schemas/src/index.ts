@@ -207,6 +207,16 @@ export const Step = z.object({
   optional: z.boolean().default(false),
   /** Free-form lane label for the constellation (e.g. "documents", "funding", "visa"). */
   lane: z.string().min(2).max(24),
+  /** Official hard deadline for finishing this step. Binds only plans whose target falls in `intake`. */
+  deadline: z
+    .object({
+      date: IsoDate,
+      label: z.string().min(4),
+      cycle_year: z.string().min(4),
+      intake: z.object({ from: IsoDate, to: IsoDate }),
+      evidence: z.array(Evidence).min(1),
+    })
+    .optional(),
   /** Cannot start earlier than this many days before the plan's target (e.g. "apply at most 6 months before the course"). */
   opens_days_before_target: z.number().int().positive().optional(),
   /** Conditional DAG: keep this step only for these destinations (pruned otherwise, edges bridged). */
@@ -306,7 +316,15 @@ export const Workflow = z.object({
       varies_by_cycle: z.boolean(),
       cycle_year: z.string().optional(),
       note: z.string().optional(),
+      /** Application status for `cycle_year`, backed by a verbatim quote when closed/open. */
+      status: z.enum(["open", "closed", "rolling", "unknown"]).optional(),
+      status_evidence: z.array(Evidence).optional(),
+      /** Intake dates served by `cycle_year` (plans targeting these dates are affected by `status`). */
+      intake: z.object({ from: IsoDate, to: IsoDate }).optional(),
+      /** Origins the status was verified for (e.g. a country page); omitted = all origins. */
+      status_origins: z.array(Jurisdiction).optional(),
     })
+    .refine((c) => c.status !== "closed" || (c.status_evidence?.length && c.intake), { message: "a closed cycle needs status_evidence and intake" })
     .optional(),
   last_verified: IsoDate,
   official_portal: z.object({ name: z.string(), url: z.url() }).optional(),

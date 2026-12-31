@@ -6,18 +6,24 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 5 (36 steps) |
-| Verified opportunities | 1 |
-| Sources in ledger (verified / total) | 21 / 21 |
-| Verbatim quotes verified | 219 / 219 |
+| Verified workflows | 6 (47 steps) |
+| Verified opportunities | 2 |
+| Sources in ledger (verified / total) | 26 / 26 |
+| Verbatim quotes verified | 263 / 263 |
 | Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 37 |
+| Pre-flight rules | 48 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
 | Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 11 · Chevening + cycle-aware planning (2026-12-30)
+- Chevening workflow, opportunity and 11 pre-flight rules from five chevening.org pages (eligibility, work experience, 2027/28 timeline, scholarships, Pakistan page); chevening.org timed out intermittently and was recovered by retries, not skipped.
+- Schema: `cycle.status` (open/closed/rolling) with verbatim evidence, intake window and origin scope; `step.deadline` (official, cycle-scoped hard deadlines).
+- Planner: a closed cycle moves a default-intake plan to the next intake and explains why (quote shown); a user-chosen date in a closed cycle is kept and flagged. Official deadlines bind the backward pass only for their intake (8 July 2027 unconditional offer), appear as timeline markers and export to `.ics`.
+- Parser: named programmes imply a destination ("Chevening" → UK, "DAAD" → Germany); scholarships are only attached when the sentence asks for funding.
 
 ### Chunk 10 · UK Student visa corridor + opening windows (2026-12-30)
 - New workflow from GOV.UK (student visa, TB test, Immigration Health Surcharge): CAS, TB certificate (6 months from x-ray), 28 consecutive days of funds ending within 31 days of applying (£1,570/month London, £1,203 elsewhere, up to 9 months), £558 fee, £776/year IHS, biometrics (£0–£76.50), ~3-week decision, no travel before the visa start date. 7 pre-flight rules.

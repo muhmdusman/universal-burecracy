@@ -137,6 +137,10 @@ for (const w of workflows) {
     const where = `workflow ${w.id} › step ${s.id}`;
     checkEvidence(s.evidence, where, true);
     if (s.duration_evidence) checkEvidence(s.duration_evidence, `${where} (duration)`, false);
+    if (s.deadline) {
+      checkEvidence(s.deadline.evidence, `${where} (deadline)`, true);
+      if (s.deadline.intake.from > s.deadline.intake.to) err(`${where}: deadline intake window is reversed`);
+    }
     for (const c of s.cost_ids) if (!costIds.has(c)) err(`${where}: unknown cost id ${c}`);
     for (const d of s.depends_on) {
       if (!d.includes(":")) continue;

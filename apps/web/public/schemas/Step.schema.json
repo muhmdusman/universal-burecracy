@@ -244,6 +244,78 @@
       "minLength": 2,
       "maxLength": 24
     },
+    "deadline": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 4
+        },
+        "cycle_year": {
+          "type": "string",
+          "minLength": 4
+        },
+        "intake": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "evidence": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 96,
+                "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 12,
+                "maxLength": 400
+              },
+              "locator": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "source_id",
+              "quote"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "date",
+        "label",
+        "cycle_year",
+        "intake",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
     "opens_days_before_target": {
       "type": "integer",
       "exclusiveMinimum": 0,

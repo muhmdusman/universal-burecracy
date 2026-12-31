@@ -62,6 +62,14 @@ export function StepDrawer({ open, onClose, nodeId, workflows, corpus, scheduled
             {scheduled?.critical && <Pill tone="primary">{t("blueprint.critical")}</Pill>}
             {step.optional && <Pill tone="neutral">if applicable</Pill>}
           </div>
+          {step.deadline && (
+            <div className="border-critical/30 bg-critical-soft rounded-xl border p-3 text-[12.5px]">
+              <div className="text-critical font-semibold">
+                {t("blueprint.officialDeadline")}: {formatHuman(step.deadline.date, locale)} · {step.deadline.label}
+              </div>
+              <div className="text-muted-foreground mt-0.5">cycle {step.deadline.cycle_year}</div>
+            </div>
+          )}
           {scheduled && (
             <div className="border-border bg-muted/40 grid grid-cols-2 gap-3 rounded-xl border p-3 text-[12.5px]">
               <div>
