@@ -44,8 +44,11 @@ const INTENT_TO_CATEGORY: Partial<Record<GoalIntent, Workflow["category"][]>> = 
   visa: ["visa"],
   documents: ["documents"],
   deposit_dispute: ["housing"],
+  flight_claim: ["travel"],
   work: ["work", "visa"],
 };
+
+const SPECIFIC_INTENTS: ReadonlySet<GoalIntent> = new Set<GoalIntent>(["flight_claim", "deposit_dispute"]);
 
 const XRAY_ROUTES: Partial<Record<GoalIntent, RedFlagPackId>> = {
   contract_audit: "freelance",
@@ -81,7 +84,8 @@ export function scoreWorkflow(w: Workflow, goal: ParsedGoal): WorkflowMatch | nu
   }
   for (const intent of goal.intents) {
     if (INTENT_TO_CATEGORY[intent]?.includes(w.category)) {
-      score += 2;
+      // situation-specific intents (a delayed flight, a withheld deposit) identify the workflow on their own
+      score += SPECIFIC_INTENTS.has(intent) ? 4 : 2;
       reasons.push(`${intent.replace("_", " ")} → ${w.category}`);
     }
   }

@@ -138,6 +138,23 @@ describe("Chevening: closed cycles and official deadlines", () => {
   });
 });
 
+describe("EU flight compensation", () => {
+  it("routes a delayed-flight sentence to the EU passenger-rights workflow (ASAP)", () => {
+    const g = parseGoal("Student in Berlin → my flight from Frankfurt was delayed 5 hours, get compensation", TODAY);
+    expect(g.intents).toContain("flight_claim");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toEqual(["eu-air-passenger-compensation"]);
+    expect(bp.asap).toBe(true);
+    expect(bp.letters).toContain("eu-flight-compensation-claim");
+  });
+
+  it("flags flights into the EU on non-EU airlines as out of scope", () => {
+    const pack = corpus.preflight.find((p) => p.workflow_id === "eu-air-passenger-compensation")!;
+    const r = runPreflight(pack, { ...defaultProfile(pack), route: "into_eu_non_eu_airline" });
+    expect(r.triggered[0]!.id).toBe("out-of-scope-non-eu-airline");
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;

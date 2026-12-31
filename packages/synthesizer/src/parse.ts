@@ -189,6 +189,8 @@ export function parseGoal(raw: string, today: string): ParsedGoal {
     add(startAt, endAt, kw === "fully funded" || kw === "funded" ? "funding" : "intent", its.join(","));
   }
   const lower = text.toLowerCase();
+  // "my flight ... was delayed / cancelled / overbooked" is a passenger-rights claim
+  if (/\bflights?\b/.test(lower) && /\b(delay(ed)?|cancel+ed|cancellation|overbook(ed)?|bumped)\b/.test(lower)) intents.add("flight_claim");
   if (/\bfully[- ]funded\b|\bfull scholarship\b/.test(lower)) goal.funding = "full";
   else if (/\bpartial(ly)? funded\b|\bpartial scholarship\b/.test(lower)) goal.funding = "partial";
 

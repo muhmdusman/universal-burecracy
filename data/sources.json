@@ -260,5 +260,26 @@
     "format": "html",
     "jurisdiction": "PK",
     "language": "en"
+  },
+  {
+    "id": "eu-youreurope-air-passenger-rights",
+    "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+    "title": "Air passenger rights (Your Europe)",
+    "publisher": "European Union (Your Europe)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "eu-eurlex-reg-261-2004",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32004R0261",
+    "title": "Regulation (EC) No 261/2004 (consolidated legal text)",
+    "publisher": "EUR-Lex (Publications Office of the EU)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en",
+    "notes": "Reference only: EUR-Lex serves a JavaScript bot challenge (HTTP 202) to automated fetches, so it is recorded as bot_blocked_manual_check and backs no quotes."
   }
 ]

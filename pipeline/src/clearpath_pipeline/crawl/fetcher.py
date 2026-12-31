@@ -31,6 +31,24 @@ from ..config import (
     TIMEOUT_S,
 )
 
+_CHALLENGE_MARKERS = (
+    b"awswaf",
+    b"challenge-platform",
+    b"cf-chl",
+    b"just a moment",
+    b"captcha",
+    b"enable javascript and cookies",
+    b"verify you are human",
+)
+
+
+def looks_like_challenge(status: int, content: bytes) -> bool:
+    """Bot-protection interstitials: 202 responses, or tiny pages carrying known challenge markers."""
+    if status == 202:
+        return True
+    head = content[:6000].lower()
+    return len(content) < 20_000 and any(m in head for m in _CHALLENGE_MARKERS)
+
 
 @dataclass
 class Attempt:
@@ -51,7 +69,7 @@ class FetchResult:
 
     @property
     def ok(self) -> bool:
-        return 200 <= self.status < 300 and len(self.content) > 200
+        return 200 <= self.status < 300 and len(self.content) > 200 and not looks_like_challenge(self.status, self.content)
 
     @property
     def sha256(self) -> str | None:
@@ -125,10 +143,11 @@ async def fetch(url: str, mirrors: list[str] | None = None, allow_proxy: bool = 
                 except Exception as e:  # noqa: BLE001 - recorded, then next strategy
                     attempts.append(Attempt(method, 0, type(e).__name__))
                     continue
-                attempts.append(Attempt(method, r.status_code))
-                if 200 <= r.status_code < 300 and len(r.content) > 200:
+                challenged = looks_like_challenge(r.status_code, r.content)
+                attempts.append(Attempt(method, r.status_code, "challenge" if challenged else None))
+                if 200 <= r.status_code < 300 and len(r.content) > 200 and not challenged:
                     return FetchResult(url, str(r.url), r.status_code, r.content, r.headers.get("content-type", ""), method, attempts)
-                if r.status_code not in BLOCK_STATUSES:
+                if r.status_code not in BLOCK_STATUSES and not challenged:
                     break  # a real 404/410 etc.: browser UA will not help
             rendered = await _crawl4ai_get(target)
             if rendered:
@@ -145,7 +164,9 @@ async def fetch(url: str, mirrors: list[str] | None = None, allow_proxy: bool = 
                     return FetchResult(url, url, 200, r.content, "text/markdown; via=reader_proxy", "reader_proxy", attempts)
             except Exception as e:  # noqa: BLE001
                 attempts.append(Attempt("reader_proxy", 0, type(e).__name__))
-    final_status = next((a.status for a in reversed(attempts) if a.status), 0)
+    # report the most informative status: a block/challenge beats a later proxy failure
+    blocked = next((a.status for a in attempts if a.status in BLOCK_STATUSES or a.error == "challenge"), None)
+    final_status = blocked or next((a.status for a in reversed(attempts) if a.status), 0)
     return FetchResult(url, None, final_status, b"", "", attempts[-1].method if attempts else "none", attempts)
 
 

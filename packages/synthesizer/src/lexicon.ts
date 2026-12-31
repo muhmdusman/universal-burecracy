@@ -99,6 +99,7 @@ export type GoalIntent =
   | "bond_audit"
   | "insurance_appeal"
   | "medical_bill"
+  | "flight_claim"
   | "work";
 
 /** keyword -> intents (phrases are matched as whole words, longest first) */
@@ -170,6 +171,10 @@ export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
   ["claim denied", ["insurance_appeal"]],
   ["denied claim", ["insurance_appeal"]],
   ["medical bill", ["medical_bill"]],
+  ["denied boarding", ["flight_claim"]],
+  ["eu261", ["flight_claim"]],
+  ["air passenger rights", ["flight_claim"]],
+  ["missed connection", ["flight_claim"]],
   ["hospital bill", ["medical_bill"]],
   ["work visa", ["work", "visa"]],
   ["job", ["work"]],

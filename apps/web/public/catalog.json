@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-31T10:47:07Z",
-  "version": "121963a409f6",
+  "modified": "2026-12-31T10:52:13Z",
+  "version": "bd4404e9e36f",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 6,
-    "steps": 47,
+    "workflows": 7,
+    "steps": 53,
     "opportunities": 2,
-    "preflight_rules": 48,
+    "preflight_rules": 55,
     "contradictions": 3,
-    "letters": 6,
+    "letters": 7,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 26,
-    "sources_verified": 26,
-    "quotes_checked": 260
+    "sources": 28,
+    "sources_verified": 27,
+    "quotes_checked": 287
   },
   "dataset": [
     {
@@ -53,6 +53,16 @@
       "identifier": "erasmus-mundus-joint-masters",
       "mediaType": "application/json",
       "downloadURL": "https://clearpath.example/data/workflows/erasmus-mundus-joint-masters.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "EU"
+      ]
+    },
+    {
+      "title": "Claim EU flight delay, cancellation or denied-boarding compensation",
+      "identifier": "eu-air-passenger-compensation",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/eu-air-passenger-compensation.json",
       "modified": "2026-12-30",
       "spatial": [
         "EU"

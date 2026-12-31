@@ -37,4 +37,5 @@ METHOD_CONFIDENCE = {
     "reader_proxy": 0.8,
 }
 
-BLOCK_STATUSES = {401, 403, 406, 429, 451, 503}
+# 202 is what several WAFs (e.g. AWS WAF on EUR-Lex) return with a JavaScript challenge instead of content.
+BLOCK_STATUSES = {202, 401, 403, 406, 429, 451, 503}

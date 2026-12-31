@@ -6,18 +6,24 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 6 (47 steps) |
+| Verified workflows | 7 (53 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 26 / 26 |
-| Verbatim quotes verified | 263 / 263 |
+| Sources in ledger (verified / total) | 27 / 28 (EUR-Lex bot-blocked, backs no claims) |
+| Verbatim quotes verified | 290 / 290 |
 | Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 48 |
+| Pre-flight rules | 55 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
 | Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 12 · EU flight compensation + honest bot-blocking (2026-12-30)
+- EU air passenger rights workflow from Your Europe: scope (within/from the EU, into the EU on EU airlines), evidence, written claim, extraordinary-circumstances burden of proof, national authority, courts; €250/€300/€400/€600 facts; 7 pre-flight rules; claim letter with an evidence request.
+- Fetcher detects bot challenges (HTTP 202, WAF interstitials) instead of treating them as content; EUR-Lex is recorded as `bot_blocked_manual_check` and backs no quotes.
+- Contradiction miner reports only cross-source disagreements (same-page context such as London vs outside-London rates is no longer flagged); 7 new pipeline tests.
+- Parser: deterministic flight-claim intent ("my flight … was delayed/cancelled"); situation-specific intents weigh more in matching.
 
 ### Chunk 11 · Chevening + cycle-aware planning (2026-12-30)
 - Chevening workflow, opportunity and 11 pre-flight rules from five chevening.org pages (eligibility, work experience, 2027/28 timeline, scholarships, Pakistan page); chevening.org timed out intermittently and was recovered by retries, not skipped.

@@ -488,5 +488,107 @@
       }
     ],
     "disclaimer": "The Consular Services Portal questionnaire is the authoritative document list."
+  },
+  {
+    "id": "eu-flight-compensation-claim",
+    "title": "EU flight compensation claim",
+    "category": "travel",
+    "jurisdictions": [
+      "EU"
+    ],
+    "description": "Claim the fixed EU compensation for a long delay, late cancellation or denied boarding, and ask for proof if the airline cites extraordinary circumstances.",
+    "when_to_use": "After a flight covered by EU passenger rights arrived 3+ hours late, was cancelled with less than 14 days' notice, or you were denied boarding.",
+    "workflow_ids": [
+      "eu-air-passenger-compensation"
+    ],
+    "fields": [
+      {
+        "id": "name",
+        "label": "Passenger name(s)",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "email",
+        "label": "Your email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "id": "airline",
+        "label": "Operating airline",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "booking_ref",
+        "label": "Booking reference",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "flight_number",
+        "label": "Flight number",
+        "type": "text",
+        "required": true,
+        "placeholder": "e.g. LH 123"
+      },
+      {
+        "id": "flight_date",
+        "label": "Scheduled date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "route",
+        "label": "Route",
+        "type": "text",
+        "required": true,
+        "placeholder": "e.g. Frankfurt → Lisbon"
+      },
+      {
+        "id": "what",
+        "label": "What happened",
+        "type": "select",
+        "required": true,
+        "options": [
+          "delay",
+          "cancellation",
+          "denied boarding"
+        ]
+      },
+      {
+        "id": "delay_hours",
+        "label": "Delay at final destination (hours)",
+        "type": "number",
+        "required": false
+      },
+      {
+        "id": "amount",
+        "label": "Compensation claimed",
+        "type": "select",
+        "required": true,
+        "options": [
+          "€250 (1,500 km or less)",
+          "€400 (intra-EU over 1,500 km, or 1,500–3,500 km)",
+          "€300 (over 3,500 km, 3–4 h delay)",
+          "€600 (over 3,500 km)"
+        ]
+      },
+      {
+        "id": "bank",
+        "label": "Bank details for payment",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "body": "To: {{airline}} Customer Relations\nFrom: {{name}} ({{email}})\nDate: {{today}}\n\nClaim for compensation under EU air passenger rights\nBooking reference {{booking_ref}}, flight {{flight_number}} on {{flight_date}}, {{route}}\n\n{{#what=delay}}My flight reached its final destination {{delay_hours}} hours late. A delay of 3 hours or more at the final destination gives a right to compensation unless the delay was caused by extraordinary circumstances.\n{{/what}}{{#what=cancellation}}My flight was cancelled and I was informed less than 14 days before the scheduled departure, which gives a right to compensation.\n{{/what}}{{#what=denied boarding}}I was denied boarding against my will although I arrived on time for check-in with valid travel documents.\n{{/what}}\nI claim {{amount}} per passenger. Please pay to:\n{{bank}}\n\nIf you consider that extraordinary circumstances apply, please identify the event and send the supporting evidence (for example logbook extracts or incident reports). Without it I will refer the matter to the national enforcement body.\n\nKind regards,\n{{name}}",
+    "citations": [
+      {
+        "source_id": "eu-youreurope-air-passenger-rights",
+        "label": "Your Europe: Air passenger rights"
+      }
+    ],
+    "disclaimer": "EU rules only. Flights departing the UK follow UK rules. Information, not legal advice."
   }
 ]

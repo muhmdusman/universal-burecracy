@@ -87,6 +87,29 @@ def extract_facts(source_id: str, text: str) -> list[Fact]:
     return facts
 
 
+def cross_source_conflicts(by_attr: dict[tuple[str, str], list[Fact]]) -> list[dict]:
+    """Keep only attributes where two *different* sources state different values.
+
+    Differences inside one source (e.g. "London" vs "outside London" rates on the same page) are context,
+    not contradictions, so they are not reported.
+    """
+    out = []
+    for (attr, cur), items in sorted(by_attr.items()):
+        pairs = {(i.source_id, round(i.value, 2)) for i in items}
+        conflicting = any(s1 != s2 and v1 != v2 for s1, v1 in pairs for s2, v2 in pairs)
+        if conflicting:
+            out.append(
+                {
+                    "attribute": attr,
+                    "currency": cur,
+                    "values": sorted({v for _, v in pairs}),
+                    "sources": sorted({s for s, _ in pairs}),
+                    "facts": [asdict(i) for i in items][:12],
+                }
+            )
+    return out
+
+
 def mine() -> dict:
     facts: list[Fact] = []
     conversions: list[dict] = []
@@ -104,12 +127,7 @@ def mine() -> dict:
     by_attr: dict[tuple[str, str], list[Fact]] = defaultdict(list)
     for fa in facts:
         by_attr[(fa.attribute, fa.currency)].append(fa)
-    candidates = []
-    for (attr, cur), items in sorted(by_attr.items()):
-        values = sorted({round(i.value, 2) for i in items})
-        srcs = sorted({i.source_id for i in items})
-        if len(values) > 1:
-            candidates.append({"attribute": attr, "currency": cur, "values": values, "sources": srcs, "facts": [asdict(i) for i in items][:12]})
+    candidates = cross_source_conflicts(by_attr)
     rate_flags = []
     if len(conversions) > 1:
         rates = [c["rate"] for c in conversions]

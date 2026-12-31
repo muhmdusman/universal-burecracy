@@ -499,9 +499,10 @@
       "title": "Workflow + letter: EU261 flight delay/cancellation compensation",
       "tier": 3,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 60,
-      "retries": 0
+      "retries": 0,
+      "notes": "Your Europe workflow (6 steps, 6 facts), 7 pre-flight rules, claim letter; EUR-Lex recorded as bot_blocked_manual_check (202 challenge)"
     },
     {
       "id": "t3-freelance-redflags",

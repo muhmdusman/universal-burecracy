@@ -1,0 +1,304 @@
+{
+  "id": "preflight-eu-air-passenger-compensation",
+  "workflow_id": "eu-air-passenger-compensation",
+  "title": "EU flight compensation: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "route",
+      "label": "My flight",
+      "type": "enum",
+      "default": "within_eu",
+      "options": [
+        {
+          "value": "within_eu",
+          "label": "Within the EU"
+        },
+        {
+          "value": "from_eu",
+          "label": "Departing the EU"
+        },
+        {
+          "value": "into_eu_eu_airline",
+          "label": "Into the EU on an EU airline"
+        },
+        {
+          "value": "into_eu_non_eu_airline",
+          "label": "Into the EU on a non-EU airline"
+        },
+        {
+          "value": "outside_eu",
+          "label": "Outside the EU entirely"
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "label": "What happened",
+      "type": "enum",
+      "default": "delay",
+      "options": [
+        {
+          "value": "delay",
+          "label": "Arrived late"
+        },
+        {
+          "value": "cancelled",
+          "label": "Cancelled"
+        },
+        {
+          "value": "denied",
+          "label": "Denied boarding"
+        },
+        {
+          "value": "missed_connection",
+          "label": "Missed a connection"
+        }
+      ]
+    },
+    {
+      "id": "arrival_delay_hours",
+      "label": "Delay at the final destination",
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "step": 0.5,
+      "unit": "hours",
+      "default": 3.5
+    },
+    {
+      "id": "notice_days",
+      "label": "Days' notice of the cancellation",
+      "type": "number",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "days",
+      "default": 2
+    },
+    {
+      "id": "single_booking",
+      "label": "Both flights were on one reservation",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "checked_in_on_time",
+      "label": "I checked in on time with valid documents",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "airline_cited_extraordinary",
+      "label": "The airline says it was 'extraordinary circumstances'",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "already_compensated_abroad",
+      "label": "I already got benefits for this under a non-EU country's law",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "out-of-scope-non-eu-airline",
+      "title": "Flight into the EU on a non-EU airline: EU rules don't cover it",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "route",
+        "op": "in",
+        "value": [
+          "into_eu_non_eu_airline",
+          "outside_eu"
+        ]
+      },
+      "explanation": "EU rights cover flights arriving in the EU from outside only when an EU airline operates them.",
+      "remediation": [
+        "Check the departure country's own passenger-rights rules."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "If your flight arrives in the EU from outside the EU and is operated by an EU airline"
+        }
+      ]
+    },
+    {
+      "id": "short-delay",
+      "title": "Arrival delay under 3 hours: no delay compensation",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "all": [
+          {
+            "var": "what",
+            "op": "eq",
+            "value": "delay"
+          },
+          {
+            "var": "arrival_delay_hours",
+            "op": "lt",
+            "value": 3
+          }
+        ]
+      },
+      "explanation": "Compensation for delay starts at 3 hours at the final destination; assistance rights may still apply.",
+      "remediation": [
+        "Check the arrival time on the airline's records (door opening, not landing).",
+        "Claim meals or other assistance costs if they were not provided."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "If you reach your final destination with a delay of 3 hours or more you are entitled to compensation if the delay is not caused by extraordinary circumstances."
+        }
+      ]
+    },
+    {
+      "id": "notice-too-early",
+      "title": "Cancellation notified 14+ days ahead: no compensation",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "all": [
+          {
+            "var": "what",
+            "op": "eq",
+            "value": "cancelled"
+          },
+          {
+            "var": "notice_days",
+            "op": "gte",
+            "value": 14
+          }
+        ]
+      },
+      "explanation": "Compensation for cancellation applies when you were informed less than 14 days before departure; refund or re-routing rights remain.",
+      "remediation": [
+        "Choose reimbursement, re-routing or return; the airline must offer the choice."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "If you were informed of the cancellation less than 14 days prior to the scheduled departure date, you have a right to compensation."
+        },
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "If your flight is cancelled you have the right to choose between reimbursement, re-routing or return."
+        }
+      ]
+    },
+    {
+      "id": "separate-tickets",
+      "title": "Missed connection on separate bookings",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "all": [
+          {
+            "var": "what",
+            "op": "eq",
+            "value": "missed_connection"
+          },
+          {
+            "var": "single_booking",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "Compensation for a missed connection requires the flights to be booked as part of a single reservation.",
+      "remediation": [
+        "Claim from the first airline only if its own flight qualifies on its own (delay, cancellation)."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "your flights were booked as part of a single reservation and EU air passenger rights apply"
+        }
+      ]
+    },
+    {
+      "id": "late-check-in",
+      "title": "Denied boarding after late check-in or missing documents",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "all": [
+          {
+            "var": "what",
+            "op": "eq",
+            "value": "denied"
+          },
+          {
+            "var": "checked_in_on_time",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "Denied-boarding compensation assumes you arrived on time for check-in; missing travel documents are a valid ground to refuse boarding.",
+      "remediation": [
+        "Gather proof of your check-in time and documents if you believe the refusal was wrong."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "If you arrived on time for check-in, you should always receive compensation if you're denied boarding."
+        },
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "Or if you did not have the required travel documents."
+        }
+      ]
+    },
+    {
+      "id": "extraordinary",
+      "title": "Airline cites extraordinary circumstances: ask for proof",
+      "severity": "medium",
+      "weight": 15,
+      "when": {
+        "var": "airline_cited_extraordinary",
+        "op": "truthy"
+      },
+      "explanation": "The airline must prove extraordinary circumstances, for example with logbook extracts or incident reports.",
+      "remediation": [
+        "Reply asking for the specific event and the documents that prove it; escalate to the national authority if none are provided."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "The airline has to prove this by providing, for example, extracts from logbooks or incident reports."
+        }
+      ]
+    },
+    {
+      "id": "double-claim",
+      "title": "Already compensated under a non-EU law",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "already_compensated_abroad",
+        "op": "truthy"
+      },
+      "explanation": "EU rights apply only if you have not already received benefits for the journey under a non-EU country's law.",
+      "remediation": [
+        "Check what you already received before claiming again."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "eu-youreurope-air-passenger-rights",
+          "quote": "If you have not already received benefits (compensation, re-routing, assistance from the airline) for flight related problems for this journey under the relevant law of a non-EU country."
+        }
+      ]
+    }
+  ]
+}

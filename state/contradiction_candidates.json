@@ -233,48 +233,6 @@
           "context": "Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for children age 0-17 € 37,50 Dependents of EU citizens exempt Payment German Embas"
         }
       ]
-    },
-    {
-      "attribute": "visa_fee_schengen",
-      "currency": "EUR",
-      "values": [
-        45.0,
-        75.0,
-        90.0
-      ],
-      "sources": [
-        "de-pk-mission-visa-general"
-      ],
-      "facts": [
-        {
-          "source_id": "de-pk-mission-visa-general",
-          "attribute": "visa_fee_schengen",
-          "value": 90.0,
-          "currency": "EUR",
-          "context": "d their thumb impression, not one of the parents. Visa Fees Visa fees are due in PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit"
-        },
-        {
-          "source_id": "de-pk-mission-visa-general",
-          "attribute": "visa_fee_schengen",
-          "value": 45.0,
-          "currency": "EUR",
-          "context": "nts. Visa Fees Visa fees are due in PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\")"
-        },
-        {
-          "source_id": "de-pk-mission-visa-general",
-          "attribute": "visa_fee_schengen",
-          "value": 90.0,
-          "currency": "EUR",
-          "context": "PKR at the current exchange rate. Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for childre"
-        },
-        {
-          "source_id": "de-pk-mission-visa-general",
-          "attribute": "visa_fee_schengen",
-          "value": 75.0,
-          "currency": "EUR",
-          "context": "Schengen Visa (cat. \"C\") € 90.00 Schengen Visa (children age 6 to 12) € 45.00 Airport transit (cat. \"A\") € 90.00 Long-term Visa (cat. \"D\") € 75.00 Family reunion for children age 0-17 € 37,50 Dependents of E"
-        }
-      ]
     }
   ],
   "exchange_rate_flags": [
@@ -300,5 +258,5 @@
       ]
     }
   ],
-  "facts_extracted": 31
+  "facts_extracted": 36
 }

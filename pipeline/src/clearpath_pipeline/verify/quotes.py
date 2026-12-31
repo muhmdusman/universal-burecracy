@@ -78,7 +78,7 @@ async def _verify_source(src: Source, quotes: list[QuoteRef], offline: bool, sem
                 save_cache(src.id, res)
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     if not res.ok:
-        blocked = res.status in (401, 403, 406, 429, 451, 503)
+        blocked = res.status in (202, 401, 403, 406, 429, 451, 503)
         status = "bot_blocked_manual_check" if blocked else "unreachable"
         return LedgerEntry(
             source_id=src.id,

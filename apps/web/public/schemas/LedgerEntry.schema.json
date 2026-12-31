@@ -13,7 +13,10 @@
       "format": "uri"
     },
     "final_url": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "http_status": {
       "type": "integer",
@@ -52,7 +55,10 @@
       "maximum": 9007199254740991
     },
     "content_type": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "fetch_method": {
       "type": "string"
