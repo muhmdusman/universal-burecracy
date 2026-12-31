@@ -6,18 +6,23 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 7 (53 steps) |
+| Verified workflows | 8 (61 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 27 / 28 (EUR-Lex bot-blocked, backs no claims) |
-| Verbatim quotes verified | 290 / 290 |
+| Sources in ledger (verified / total) | 32 / 33 (EUR-Lex bot-blocked, backs no claims) |
+| Verbatim quotes verified | 328 / 328 |
 | Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 55 |
+| Pre-flight rules | 62 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
 | Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 13 · Canada study permit + link integrity (2026-12-30)
+- IRCC-verified workflow (eligibility, documents, financial support, how to apply, fee list): DLI letter of acceptance, PAL/TAL (CAQ in Quebec), CAN$23,448/year living funds for applications from 1 September 2026, six months of bank statements with income sources, online application (CAN$150), biometrics (CAN$85), medical exam and police certificate when required; 7 pre-flight rules. The statement window feeds the expiry engine (31 days, a stricter reading of "the month you apply or the month before").
+- `scripts/check-links.mjs`: every internal href/src in the export resolves (CI-gated); external URLs are classified ok/blocked/unreachable/broken.
+- CI runs once per branch with cancel-in-progress.
 
 ### Chunk 12 · EU flight compensation + honest bot-blocking (2026-12-30)
 - EU air passenger rights workflow from Your Europe: scope (within/from the EU, into the EU on EU airlines), evidence, written claim, extraordinary-circumstances burden of proof, national authority, courts; €250/€300/€400/€600 facts; 7 pre-flight rules; claim letter with an evidence request.

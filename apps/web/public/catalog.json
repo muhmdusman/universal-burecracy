@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-31T10:52:13Z",
-  "version": "bd4404e9e36f",
+  "modified": "2026-12-31T10:57:40Z",
+  "version": "51abf05ec510",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 7,
-    "steps": 53,
+    "workflows": 8,
+    "steps": 61,
     "opportunities": 2,
-    "preflight_rules": 55,
+    "preflight_rules": 62,
     "contradictions": 3,
     "letters": 7,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 28,
-    "sources_verified": 27,
-    "quotes_checked": 287
+    "sources": 33,
+    "sources_verified": 32,
+    "quotes_checked": 324
   },
   "dataset": [
     {
@@ -27,6 +27,16 @@
       "mediaType": "application/json",
       "downloadURL": "https://clearpath.example/data/corpus.json",
       "conformsTo": "https://clearpath.example/schemas/Corpus.schema.json"
+    },
+    {
+      "title": "Canada study permit (applying from outside Canada)",
+      "identifier": "ca-study-permit",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/ca-study-permit.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "CA"
+      ]
     },
     {
       "title": "Chevening Scholarship (UK, one-year master's)",

@@ -419,9 +419,10 @@
       "title": "Workflow: Canada study permit (IRCC)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 66,
-      "retries": 0
+      "retries": 0,
+      "notes": "IRCC (5 pages): DLI/LOA, PAL/CAQ, CAN$23,448 from 1 Sep 2026, 6-month statements, $150 + $85; 7 pre-flight rules"
     },
     {
       "id": "t2-de-blocked-account",

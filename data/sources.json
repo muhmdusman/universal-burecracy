@@ -281,5 +281,55 @@
     "jurisdiction": "EU",
     "language": "en",
     "notes": "Reference only: EUR-Lex serves a JavaScript bot challenge (HTTP 202) to automated fetches, so it is recorded as bot_blocked_manual_check and backs no quotes."
+  },
+  {
+    "id": "ca-ircc-study-eligibility",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility.html",
+    "title": "Study permit: who can apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-study-documents",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+    "title": "Study permit: get the right documents",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-study-financial",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+    "title": "Study permit: proof of financial support",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-study-apply",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html",
+    "title": "Study permit: how to apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-fees",
+    "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+    "title": "Fee list",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
   }
 ]

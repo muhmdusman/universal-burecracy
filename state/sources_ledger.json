@@ -1,6 +1,120 @@
 {
-  "generated_at": "2026-12-31T10:50:53Z",
+  "generated_at": "2026-12-31T10:57:21Z",
   "entries": [
+    {
+      "source_id": "ca-ircc-fees",
+      "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+      "final_url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+      "http_status": 200,
+      "sha256": "2a7a0887845d9a9b47b636eda69f85156a5ab56d4e4d75dd7ddf30647535a573",
+      "text_sha256": "09589c53dd280bc7e447e77a150cb2135da064e3f81bbed784b69d333dda259a",
+      "retrieved_at": "2026-12-31T10:57:15Z",
+      "bytes": 69318,
+      "content_type": "text/html; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 6,
+      "quotes_verified": 6,
+      "verified_quotes": [
+        "95c8f1bf47e0cd66",
+        "b75b9f96f982e640"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-study-apply",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html",
+      "http_status": 200,
+      "sha256": "9a4d3ce272536c40d7a2ae60cb20cd43c33d7889a63afdd2a9dba0c554ca17c5",
+      "text_sha256": "f7db75d5b1f62ec08653fc6e9fb6534f8e4e1f7c7922af13cb588909cb366777",
+      "retrieved_at": "2026-12-31T10:57:20Z",
+      "bytes": 216304,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 3,
+      "quotes_verified": 3,
+      "verified_quotes": [
+        "8068493350fd0177",
+        "97ce2f54cb97bd1b",
+        "c7a463705d022788"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-study-documents",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+      "http_status": 200,
+      "sha256": "ac27fcd47497dae00a3ca4be030489449fb0e6f67c2360eb57f6c87324b474c9",
+      "text_sha256": "785213530ea87d5877a92f52fa2c9626724d8b4e85e786c17ddd06d65ad3fcb6",
+      "retrieved_at": "2026-12-31T10:57:19Z",
+      "bytes": 41071,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 11,
+      "quotes_verified": 11,
+      "verified_quotes": [
+        "0cd41ce0bf9ea09f",
+        "54095e3d9a69e247",
+        "7173e66383ab9018",
+        "ac0083e44c8269f5",
+        "e24dd7c6f45e1d42",
+        "f897ec0538d5eb61",
+        "fa68f332fc05d3cb"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-study-eligibility",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility.html",
+      "http_status": 200,
+      "sha256": "c8eeda7b6b9a7c3d8cc2dde04c305e0ddac7582888d1d0e3fc712f4becbe5fe5",
+      "text_sha256": "0fb9e807387bb459282b117656f75aaf36e401d1bf86880cf981ebd8f64519a4",
+      "retrieved_at": "2026-12-31T10:57:17Z",
+      "bytes": 29613,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 2,
+      "quotes_verified": 2,
+      "verified_quotes": [
+        "428cbda1b949645b"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-study-financial",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "http_status": 200,
+      "sha256": "550ae05f13f9a318b72aae9a8b13774a6c251365f71c8e50f51ef8ca6c80ef35",
+      "text_sha256": "9844f1a0eefeba3141c8104d493d586da5a828afbffc00d0f0aa86165cc58058",
+      "retrieved_at": "2026-12-31T10:57:21Z",
+      "bytes": 37906,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 16,
+      "quotes_verified": 16,
+      "verified_quotes": [
+        "20a0a33204aed2fd",
+        "4316bab5ea205670",
+        "464ed373bedc6485",
+        "7ea125a4a08ad0c5",
+        "c1bbfa023781122b",
+        "c3969bc831b08451"
+      ],
+      "failures": []
+    },
     {
       "source_id": "chevening-eligibility",
       "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",

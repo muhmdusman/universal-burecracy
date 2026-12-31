@@ -155,6 +155,19 @@ describe("EU flight compensation", () => {
   });
 });
 
+describe("Canada study permit", () => {
+  it("plans PK→Toronto with the IRCC permit and the statement freshness window", () => {
+    const g = parseGoal("Pakistani CS graduate → master's in Toronto, start Sep 2027", TODAY);
+    expect(g.destination?.code).toBe("CA");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toEqual(expect.arrayContaining(["ca-study-permit", "pk-degree-documents-abroad"]));
+    expect(bp.schedule!.freshness.some((f) => f.docId === "ca-bank-statements" && f.maxAgeDays === 31)).toBe(true);
+    const cad = collectCosts(bp.workflows).totals.find((t) => t.currency === "CAD")!;
+    expect(cad.lockedMax).toBe(23448);
+    expect(cad.spentMax).toBe(235);
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;
