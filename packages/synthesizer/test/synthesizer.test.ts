@@ -168,6 +168,19 @@ describe("Canada study permit", () => {
   });
 });
 
+describe("US F-1", () => {
+  it("plans PK→Boston: I-20 before the SEVIS fee before the interview", () => {
+    const g = parseGoal("Pakistani CS graduate → master's in Boston, start Aug 2027", TODAY);
+    expect(g.destination?.code).toBe("US");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).toEqual(expect.arrayContaining(["us-f1-student-visa", "pk-degree-documents-abroad"]));
+    const order = bp.graph!.order;
+    expect(order.indexOf("us-f1-student-visa:i20")).toBeLessThan(order.indexOf("us-f1-student-visa:sevis-fee"));
+    expect(order.indexOf("us-f1-student-visa:sevis-fee")).toBeLessThan(order.indexOf("us-f1-student-visa:interview"));
+    expect(corpus.ledger["us-state-student-visa"]?.verification_status).toBe("bot_blocked_manual_check");
+  });
+});
+
 describe("pre-flight and costs", () => {
   it("flags the unsigned passport and short blocked account", () => {
     const pack = corpus.preflight.find((p) => p.workflow_id === "de-student-visa-pk")!;

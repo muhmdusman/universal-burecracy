@@ -6,18 +6,22 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 8 (61 steps) |
+| Verified workflows | 9 (68 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 32 / 33 (EUR-Lex bot-blocked, backs no claims) |
-| Verbatim quotes verified | 328 / 328 |
+| Sources in ledger (verified / total) | 37 / 39 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
+| Verbatim quotes verified | 352 / 352 |
 | Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 62 |
+| Pre-flight rules | 68 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
 | Tests | 47 unit (TS) + 8 Python + 13 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 14 · US F-1 corridor + proxy-aware block detection (2026-12-30)
+- F-1 workflow from DHS Study in the States (I-901, Form I-20, visa application, financial ability) and the ICE fee page: SEVP-certified admission, financial evidence before the I-20, signatures, $350 SEVIS fee and receipt, embassy application, interview with financial evidence, post-issuance checks; 6 pre-flight rules.
+- travel.state.gov blocks both direct fetches and the reader proxy (Cloudflare 403); the fetcher now reads the proxy's upstream status, so the source is recorded as `bot_blocked_manual_check` and the visa-fee cost is shown as "check manually".
 
 ### Chunk 13 · Canada study permit + link integrity (2026-12-30)
 - IRCC-verified workflow (eligibility, documents, financial support, how to apply, fee list): DLI letter of acceptance, PAL/TAL (CAQ in Quebec), CAN$23,448/year living funds for applications from 1 September 2026, six months of bank statements with income sources, online application (CAN$150), biometrics (CAN$85), medical exam and police certificate when required; 7 pre-flight rules. The statement window feeds the expiry engine (31 days, a stricter reading of "the month you apply or the month before").

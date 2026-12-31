@@ -16,3 +16,11 @@ def test_real_page_is_not_a_challenge():
 def test_fetch_result_ok_rejects_challenges():
     r = FetchResult("u", "u", 202, b"x" * 5000, "text/html", "httpx")
     assert not r.ok
+
+
+def test_reader_proxy_upstream_status_is_parsed():
+    from clearpath_pipeline.crawl.fetcher import proxied_upstream_status
+
+    body = b"Title: Attention Required! | Cloudflare\n\nWarning: Target URL returned error 403: Forbidden\nMarkdown Content:\n..."
+    assert proxied_upstream_status(body) == 403
+    assert proxied_upstream_status(b"Title: ok\nMarkdown Content:\nhello") is None

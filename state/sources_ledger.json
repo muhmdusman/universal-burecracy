@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:57:21Z",
+  "generated_at": "2026-12-31T11:00:41Z",
   "entries": [
     {
       "source_id": "ca-ircc-fees",
@@ -791,6 +791,94 @@
       "failures": []
     },
     {
+      "source_id": "us-dhs-financial",
+      "url": "https://studyinthestates.dhs.gov/students/prepare/financial-ability",
+      "final_url": "https://studyinthestates.dhs.gov/students/prepare/financial-ability",
+      "http_status": 200,
+      "sha256": "91e4e8b9f40c4732037aafdcd44fbb7b269737dd30cd8edbeaa85bb1f6327392",
+      "text_sha256": "016df6e355a49be8bc5292f8aac6cabda7d6cd6799c273a29f658aa356bae022",
+      "retrieved_at": "2026-12-31T11:00:17Z",
+      "bytes": 80414,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 5,
+      "quotes_verified": 5,
+      "verified_quotes": [
+        "249cfa8eb896b23a",
+        "4b6e6fddcdae5632",
+        "ab96c559d4c2f17a"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "us-dhs-i20",
+      "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "final_url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "http_status": 200,
+      "sha256": "dcd512d7d8f8df96e268fe31b842bcbe7e059fa131f8a20d701f9d25cee7336a",
+      "text_sha256": "3c321dd6f487dcd2b0c378884fa9aaf8de8b138f62b25fdf0da5e9c71f5a86a0",
+      "retrieved_at": "2026-12-31T11:00:14Z",
+      "bytes": 82496,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 6,
+      "quotes_verified": 6,
+      "verified_quotes": [
+        "0ccc66be211dc947",
+        "84c2f85631e801ad",
+        "d846b3e273a5239b"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "us-dhs-i901",
+      "url": "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee",
+      "final_url": "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee",
+      "http_status": 200,
+      "sha256": "761e58ff4d1be2bebb23aaf139ba4c543c6c53873928fbc953367ed760cbdd4f",
+      "text_sha256": "7157e787a394f26d62e8e056530385cde2874bc88fdd707851092eff65b8d514",
+      "retrieved_at": "2026-12-31T11:00:12Z",
+      "bytes": 82264,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 5,
+      "quotes_verified": 5,
+      "verified_quotes": [
+        "291ceebb2230b52a",
+        "7638f6b46e72d011",
+        "80c9659071bb8311"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "us-dhs-visa",
+      "url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
+      "final_url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
+      "http_status": 200,
+      "sha256": "d32449f181366a6715c2645985840aca75b0196c31fb8e1a7024e68a9cf6ee4d",
+      "text_sha256": "b3e4bcb58b48cd1fd64d8222a8855f90b0e092c8bc394dda2fcb562b3513a689",
+      "retrieved_at": "2026-12-31T11:00:15Z",
+      "bytes": 77514,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 3,
+      "quotes_verified": 3,
+      "verified_quotes": [
+        "046b71a88abc1dee",
+        "0f40d0456e5e1bf6",
+        "d32aec71e0e58c75"
+      ],
+      "failures": []
+    },
+    {
       "source_id": "us-healthcare-gov-internal-appeals",
       "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
       "final_url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
@@ -809,6 +897,45 @@
         "8218b36ed477406f",
         "888b6a34511fd4b2"
       ],
+      "failures": []
+    },
+    {
+      "source_id": "us-ice-i901-fees",
+      "url": "https://www.ice.gov/sevis/i901",
+      "final_url": "https://www.ice.gov/sevis/i901",
+      "http_status": 200,
+      "sha256": "409857b408a0cc680cfb15237d43db99b77fbe1a3f70086531e827cc95efe71b",
+      "text_sha256": "68307a2f7b7c310af52b57d3d14fdc0df11ade169686ec944518dd17551d6b3c",
+      "retrieved_at": "2026-12-31T11:00:12Z",
+      "bytes": 112371,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 5,
+      "quotes_verified": 5,
+      "verified_quotes": [
+        "7a5a75fe90a7b566",
+        "a2ef8068f4941858"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "us-state-student-visa",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "final_url": null,
+      "http_status": 403,
+      "sha256": null,
+      "text_sha256": null,
+      "retrieved_at": "2026-12-31T11:00:41Z",
+      "bytes": 0,
+      "content_type": null,
+      "fetch_method": "reader_proxy",
+      "verification_status": "bot_blocked_manual_check",
+      "confidence": 0.0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "verified_quotes": [],
       "failures": []
     }
   ]

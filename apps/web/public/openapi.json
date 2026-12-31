@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ClearPath static civic graph API",
-    "version": "51abf05ec510",
+    "version": "d46b18243c98",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -50,7 +50,8 @@
                 "eu-air-passenger-compensation",
                 "gb-eng-deposit-dispute",
                 "gb-student-visa",
-                "pk-degree-documents-abroad"
+                "pk-degree-documents-abroad",
+                "us-f1-student-visa"
               ]
             }
           }

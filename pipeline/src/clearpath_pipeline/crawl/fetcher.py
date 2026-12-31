@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import re
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -48,6 +49,15 @@ def looks_like_challenge(status: int, content: bytes) -> bool:
         return True
     head = content[:6000].lower()
     return len(content) < 20_000 and any(m in head for m in _CHALLENGE_MARKERS)
+
+
+_UPSTREAM = re.compile(rb"Target URL returned error (\d{3})")
+
+
+def proxied_upstream_status(content: bytes) -> int | None:
+    """The reader proxy answers 200 even when the target refused it; it reports the real status in a warning line."""
+    m = _UPSTREAM.search(content[:4000])
+    return int(m.group(1)) if m else None
 
 
 @dataclass
@@ -159,8 +169,10 @@ async def fetch(url: str, mirrors: list[str] | None = None, allow_proxy: bool = 
             try:
                 await _throttle.wait(READER_PROXY)
                 r = await client.get(READER_PROXY + url, headers={"User-Agent": POLITE_UA}, timeout=90)
-                attempts.append(Attempt("reader_proxy", r.status_code))
-                if r.status_code == 200 and len(r.content) > 500 and b"Markdown Content:" in r.content:
+                upstream = proxied_upstream_status(r.content)
+                blocked_upstream = upstream is not None and (upstream in BLOCK_STATUSES or looks_like_challenge(200, r.content))
+                attempts.append(Attempt("reader_proxy", upstream or r.status_code, "challenge" if blocked_upstream else None))
+                if r.status_code == 200 and not blocked_upstream and len(r.content) > 500 and b"Markdown Content:" in r.content:
                     return FetchResult(url, url, 200, r.content, "text/markdown; via=reader_proxy", "reader_proxy", attempts)
             except Exception as e:  # noqa: BLE001
                 attempts.append(Attempt("reader_proxy", 0, type(e).__name__))

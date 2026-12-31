@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:57:21Z",
+  "generated_at": "2026-12-31T11:00:41Z",
   "sources": {
     "ca-ircc-fees": {
       "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
@@ -357,6 +357,49 @@
         "redflags/medical_bill.json"
       ]
     },
+    "us-dhs-financial": {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/financial-ability",
+      "text_sha256": "016df6e355a49be8bc5292f8aac6cabda7d6cd6799c273a29f658aa356bae022",
+      "sha256": "91e4e8b9f40c4732037aafdcd44fbb7b269737dd30cd8edbeaa85bb1f6327392",
+      "verified_at": "2026-12-31T11:00:17Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-f1-student-visa.json",
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-dhs-i20": {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "text_sha256": "3c321dd6f487dcd2b0c378884fa9aaf8de8b138f62b25fdf0da5e9c71f5a86a0",
+      "sha256": "dcd512d7d8f8df96e268fe31b842bcbe7e059fa131f8a20d701f9d25cee7336a",
+      "verified_at": "2026-12-31T11:00:14Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-f1-student-visa.json",
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-dhs-i901": {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee",
+      "text_sha256": "7157e787a394f26d62e8e056530385cde2874bc88fdd707851092eff65b8d514",
+      "sha256": "761e58ff4d1be2bebb23aaf139ba4c543c6c53873928fbc953367ed760cbdd4f",
+      "verified_at": "2026-12-31T11:00:12Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-f1-student-visa.json",
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-dhs-visa": {
+      "url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
+      "text_sha256": "b3e4bcb58b48cd1fd64d8222a8855f90b0e092c8bc394dda2fcb562b3513a689",
+      "sha256": "d32449f181366a6715c2645985840aca75b0196c31fb8e1a7024e68a9cf6ee4d",
+      "verified_at": "2026-12-31T11:00:15Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
     "us-healthcare-gov-internal-appeals": {
       "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
       "text_sha256": "ec07e769d4bb7bb4afa9949f5cb66b0026295c07c2822a5c17a360e38116297d",
@@ -366,6 +409,24 @@
       "used_by": [
         "redflags/insurance_denial.json"
       ]
+    },
+    "us-ice-i901-fees": {
+      "url": "https://www.ice.gov/sevis/i901",
+      "text_sha256": "68307a2f7b7c310af52b57d3d14fdc0df11ade169686ec944518dd17551d6b3c",
+      "sha256": "409857b408a0cc680cfb15237d43db99b77fbe1a3f70086531e827cc95efe71b",
+      "verified_at": "2026-12-31T11:00:12Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-state-student-visa": {
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "text_sha256": null,
+      "sha256": null,
+      "verified_at": "2026-12-31T11:00:41Z",
+      "status": "bot_blocked_manual_check",
+      "used_by": []
     }
   }
 }

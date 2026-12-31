@@ -410,9 +410,10 @@
       "title": "Workflow: US F-1 student visa (DS-160, SEVIS I-901, interview)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 70,
-      "retries": 0
+      "retries": 0,
+      "notes": "DHS Study in the States (4 pages) + ICE fee page: SEVP school, financial ability, signed I-20, $350 SEVIS fee + receipt, embassy application, interview; travel.state.gov bot_blocked_manual_check (Cloudflare 403)"
     },
     {
       "id": "t2-ca-study-permit",
