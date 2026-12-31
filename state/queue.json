@@ -245,9 +245,10 @@
       "title": "Link-integrity checker over every source URL and internal link",
       "tier": 0,
       "kind": "qa",
-      "status": "pending",
+      "status": "verified",
       "priority": 75,
-      "retries": 0
+      "retries": 0,
+      "notes": "scripts/check-links.mjs: 1263 internal links OK (CI-gated); external check classifies ok/blocked/unreachable/broken"
     },
     {
       "id": "t1-chevening",
