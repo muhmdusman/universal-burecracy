@@ -201,14 +201,16 @@ export function parseGoal(raw: string, today: string): ParsedGoal {
   else if (/\bgraduate\b|\bgrad\b/.test(left)) goal.currentLevel = "graduate";
   else if (/\bdeveloper\b|\bengineer\b|\bdesigner\b|\bprofessional\b|\bfreelancer\b/.test(left)) goal.currentLevel = "professional";
 
+  // Staying on after a course: the person is already at the destination, so the corridor rules below do not apply.
+  const postStudy = intents.has("post_study");
   // A degree abroad implies documents + visa when origin and destination differ.
-  if ((intents.has("masters") || intents.has("phd") || intents.has("study_abroad")) && goal.origin && goal.destination && goal.origin.code !== goal.destination.code) {
+  if (!postStudy && (intents.has("masters") || intents.has("phd") || intents.has("study_abroad")) && goal.origin && goal.destination && goal.origin.code !== goal.destination.code) {
     intents.add("study_abroad");
     intents.add("visa");
     intents.add("documents");
   }
   // Working abroad also needs documents and a visa.
-  if (intents.has("work") && goal.origin && goal.destination && goal.origin.code !== goal.destination.code) {
+  if (!postStudy && intents.has("work") && goal.origin && goal.destination && goal.origin.code !== goal.destination.code) {
     intents.add("visa");
     intents.add("documents");
   }

@@ -887,7 +887,7 @@
       "title": "Workflow: UK Graduate visa after a Student visa",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 62,
       "retries": 0,
       "wave": 2,
@@ -916,7 +916,8 @@
           "via": "httpx",
           "checked": "2026-12-31"
         }
-      ]
+      ],
+      "notes": "Workflow + 10 pre-flight rules from five GOV.UK guide pages; 2-year vs 18-month length cliff on 1 Jan 2027; Chevening return commitment checked with the Chevening eligibility quote"
     },
     {
       "id": "t2-us-opt",

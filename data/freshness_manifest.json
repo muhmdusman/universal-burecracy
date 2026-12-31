@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:26:11Z",
+  "generated_at": "2026-12-31T11:36:34Z",
   "sources": {
     "ca-ircc-fees": {
       "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
@@ -57,11 +57,12 @@
     "chevening-eligibility": {
       "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
       "text_sha256": "32046351a7ff18fd07731b11244c4be1c63f77d9e3c5bdfe29595347a1a7a6fd",
-      "sha256": "e8bc78c5fd5a4a853c6ae091df91515062e760cef0113a299a4ca79770f66e78",
-      "verified_at": "2026-12-31T10:45:36Z",
+      "sha256": "4db897e087d47c936f899185119cfe2f064f238b4bc3ad01ee7835d61a24fcd9",
+      "verified_at": "2026-12-31T11:36:31Z",
       "status": "verified",
       "used_by": [
         "preflight/chevening-scholarship.json",
+        "preflight/gb-graduate-visa.json",
         "workflows/chevening-scholarship.json"
       ]
     },
@@ -304,6 +305,60 @@
       "used_by": [
         "preflight/eu-air-passenger-compensation.json",
         "workflows/eu-air-passenger-compensation.json"
+      ]
+    },
+    "gb-govuk-graduate-visa": {
+      "url": "https://www.gov.uk/graduate-visa",
+      "text_sha256": "117006b4d016f46a2b4694282c9f2ba7869a4abace5247ec58d5bf06c64dc4f5",
+      "sha256": "fe9021dae825f865450be084a990f32b0e96a2a3eaaf6e5f097519df8007788e",
+      "verified_at": "2026-12-31T11:36:27Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-apply": {
+      "url": "https://www.gov.uk/graduate-visa/apply",
+      "text_sha256": "95a81d35183221d15cff9f08e706f6fcc47e1d19925d1f38a069422205bad928",
+      "sha256": "525f6a78d655211a36a51ef8b4f2dcdc2a770ecc122b667fbeb4a7c76e47fe0e",
+      "verified_at": "2026-12-31T11:36:34Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-costs": {
+      "url": "https://www.gov.uk/graduate-visa/how-much-it-costs",
+      "text_sha256": "93949dbd2c5ce7251a00c1fc0b0b8a2832209374201ce0c5d4b28708ac6c2826",
+      "sha256": "e72508b4ab86e4ed13d09eb279c64938cf558e7b8fe3347a36cfdae192a2d255",
+      "verified_at": "2026-12-31T11:36:31Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-course": {
+      "url": "https://www.gov.uk/graduate-visa/course-you-studied",
+      "text_sha256": "c26665e7ef3a401dc50f1a9567d1dd33c39a84532b5f9a2d3f0145ff1a645840",
+      "sha256": "f266b0d6681abb0b8197a853387bd9b57a3b93c0585ca5ec92afe63525d31840",
+      "verified_at": "2026-12-31T11:36:29Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-documents": {
+      "url": "https://www.gov.uk/graduate-visa/documents-youll-need-to-apply",
+      "text_sha256": "83fa82a738727610348481fc3a27d11888b782ca0dc6151a3ff53924ea6681bf",
+      "sha256": "9134f30712671db56562c6842910dd759d209d17de36569b9465c400d1e7eb08",
+      "verified_at": "2026-12-31T11:36:32Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
       ]
     },
     "gb-govuk-ihs": {

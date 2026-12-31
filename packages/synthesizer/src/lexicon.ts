@@ -100,7 +100,9 @@ export type GoalIntent =
   | "insurance_appeal"
   | "medical_bill"
   | "flight_claim"
-  | "work";
+  | "work"
+  /** staying on after a course (Graduate visa, OPT, PGWP): a work goal even when the sentence mentions the degree */
+  | "post_study";
 
 /** keyword -> intents (phrases are matched as whole words, longest first) */
 export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
@@ -176,6 +178,13 @@ export const INTENT_KEYWORDS: [string, GoalIntent[]][] = [
   ["air passenger rights", ["flight_claim"]],
   ["missed connection", ["flight_claim"]],
   ["hospital bill", ["medical_bill"]],
+  ["graduate visa", ["work", "visa", "post_study"]],
+  ["graduate route", ["work", "visa", "post_study"]],
+  ["post-study", ["work", "post_study"]],
+  ["post study", ["work", "post_study"]],
+  ["after graduation", ["post_study"]],
+  ["after graduating", ["post_study"]],
+  ["stay and work", ["work", "post_study"]],
   ["work visa", ["work", "visa"]],
   ["blue card", ["work", "visa"]],
   ["blaue karte", ["work", "visa"]],

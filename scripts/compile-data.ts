@@ -251,6 +251,30 @@ const walk = (n: unknown) => {
 walk([workflows, opportunities, preflight, contradictions, letters, simulators, redflags]);
 for (const s of sources) if (!referenced.has(s.id)) warnings.push(`source ${s.id} is not referenced by any evidence`);
 
+// ------------------------------------------------------------------ last_verified
+// The published last_verified is the oldest snapshot behind a record's quotes: every quote in it was checked
+// against a snapshot fetched on or after that day. A file claiming a later day than its evidence supports fails.
+const snapshotDay = (id: string) => ledgerById.get(id)?.retrieved_at?.slice(0, 10);
+function derivedVerified(where: string, authored: string, evs: Evidence[]): string {
+  const day = evs
+    .map((e) => snapshotDay(e.source_id))
+    .filter((d): d is string => Boolean(d))
+    .sort()[0];
+  if (!day) return authored;
+  if (authored > day) err(`${where}: last_verified ${authored} is later than its oldest evidence snapshot (${day})`);
+  return day;
+}
+for (const w of workflows) {
+  const evs = [
+    ...w.steps.flatMap((s) => [...s.evidence, ...(s.duration_evidence ?? []), ...(s.deadline?.evidence ?? [])]),
+    ...w.facts.flatMap((f) => f.evidence),
+    ...w.costs.flatMap((c) => c.evidence),
+    ...(w.cycle?.status_evidence ?? []),
+  ];
+  w.last_verified = derivedVerified(`workflow ${w.id}`, w.last_verified, evs);
+}
+for (const p of preflight) p.last_verified = derivedVerified(`preflight ${p.id}`, p.last_verified, p.rules.flatMap((r) => r.evidence));
+for (const o of opportunities) o.last_verified = derivedVerified(`opportunity ${o.id}`, o.last_verified, [...o.evidence, ...o.coverage.flatMap((c) => c.evidence), ...o.deadline.evidence]);
 // ------------------------------------------------------------------ report
 for (const w of warnings) console.warn(`warn  ${w}`);
 if (errors.length) {

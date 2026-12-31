@@ -6,22 +6,54 @@
     "eli15": "If a German company has hired you and pays enough, you can apply for the EU Blue Card. You need the signed contract, your employer's form, a degree Germany recognises, HEC-attested degrees, health insurance for the trip and €75.",
     "standard": "The German missions in Pakistan list: a valid employment contract with a company in Germany, a university degree recognised in Germany (anabin printouts or a Statement of Comparability), degrees and final transcripts attested by HEC, the employer's declaration and job description, travel health insurance until German insurance starts, and the €75 fee in PKR. The salary must reach the yearly threshold set by the Federal Ministry of the Interior: €50,700 in 2026 and €53,100 in 2027, or €45,934.20 and €48,108.60 for recent graduates and shortage occupations. The missions' page still shows the 2025 figures."
   },
-  "jurisdictions": ["DE"],
-  "origins": ["PK"],
-  "destinations": ["DE"],
-  "intents": ["blue card", "eu blue card", "blaue karte", "job offer in germany", "employment contract", "skilled worker visa", "employment visa"],
+  "jurisdictions": [
+    "DE"
+  ],
+  "origins": [
+    "PK"
+  ],
+  "destinations": [
+    "DE"
+  ],
+  "intents": [
+    "blue card",
+    "eu blue card",
+    "blaue karte",
+    "job offer in germany",
+    "employment contract",
+    "skilled worker visa",
+    "employment visa"
+  ],
   "example_goal": "Pakistani software engineer with a job offer in Berlin → EU Blue Card",
-  "tags": ["germany", "pakistan", "work", "blue-card", "skilled-worker"],
-  "last_verified": "2026-12-30",
+  "tags": [
+    "germany",
+    "pakistan",
+    "work",
+    "blue-card",
+    "skilled-worker"
+  ],
+  "last_verified": "2026-12-31",
   "official_portal": {
     "name": "German Missions in Pakistan: EU Blue Card",
     "url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356"
   },
   "documents": [
-    { "id": "employment-contract", "name": "Signed employment contract with a company in Germany" },
-    { "id": "employer-declaration", "name": "Employer's Declaration form and detailed job description" },
-    { "id": "bc-recognition-proof", "name": "Degree recognition (anabin printouts or Statement of Comparability)" },
-    { "id": "bc-travel-insurance", "name": "Travel health insurance until German insurance begins" }
+    {
+      "id": "employment-contract",
+      "name": "Signed employment contract with a company in Germany"
+    },
+    {
+      "id": "employer-declaration",
+      "name": "Employer's Declaration form and detailed job description"
+    },
+    {
+      "id": "bc-recognition-proof",
+      "name": "Degree recognition (anabin printouts or Statement of Comparability)"
+    },
+    {
+      "id": "bc-travel-insurance",
+      "name": "Travel health insurance until German insurance begins"
+    }
   ],
   "steps": [
     {
@@ -34,14 +66,29 @@
         "standard": "A valid employment contract with a company in Germany, signed by both parties and with an up-to-date joining date, plus a detailed job description from the employer (for example the job offer)."
       },
       "depends_on": [],
-      "duration_days": { "min": 7, "typical": 21, "max": 60 },
+      "duration_days": {
+        "min": 7,
+        "typical": 21,
+        "max": 60
+      },
       "duration_basis": "estimate",
-      "produces": ["employment-contract"],
+      "produces": [
+        "employment-contract"
+      ],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card", "quote": "You have a valid employment contract with a company in Germany." },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Employment contract (signed by you and your employer, joining date must be up to date)" },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Detailed job description by your employer (e.g. job offer)" }
+        {
+          "source_id": "de-pk-mission-blue-card",
+          "quote": "You have a valid employment contract with a company in Germany."
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Employment contract (signed by you and your employer, joining date must be up to date)"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Detailed job description by your employer (e.g. job offer)"
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -56,16 +103,38 @@
         "eli15": "Your yearly gross salary must be high enough. For 2027 it is €53,100, or €48,108.60 if you graduated in the last three years or work in a shortage job like IT. The embassy page still shows older 2025 numbers.",
         "standard": "Gross annual salary thresholds are set each year by the Federal Ministry of the Interior: €50,700 (2026) and €53,100 (2027) as standard; €45,934.20 (2026) and €48,108.60 (2027) for degrees earned within the last three years or understaffed professions (e.g. IT, STEM). The missions' page lists the 2025 amounts (€48,300 / €43,759.80)."
       },
-      "depends_on": ["contract"],
-      "duration_days": { "min": 0, "typical": 1, "max": 3 },
+      "depends_on": [
+        "contract"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 3
+      },
       "duration_basis": "estimate",
       "produces": [],
-      "consumes": [{ "doc_id": "employment-contract" }],
+      "consumes": [
+        {
+          "doc_id": "employment-contract"
+        }
+      ],
       "evidence": [
-        { "source_id": "de-bmi-blue-card-salary-2027", "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2027 in Höhe von jährlich 53 100 Euro." },
-        { "source_id": "de-bmi-blue-card-salary-2026", "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2026 in Höhe von jährlich 50 700 Euro." },
-        { "source_id": "de-pk-mission-blue-card", "quote": "PLUS you have earned your university degree within the last three years" },
-        { "source_id": "de-pk-mission-blue-card", "quote": "PLUS you are going to be employed in an understaffed profession (e.g. IT, STEM)." }
+        {
+          "source_id": "de-bmi-blue-card-salary-2027",
+          "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2027 in Höhe von jährlich 53 100 Euro."
+        },
+        {
+          "source_id": "de-bmi-blue-card-salary-2026",
+          "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2026 in Höhe von jährlich 50 700 Euro."
+        },
+        {
+          "source_id": "de-pk-mission-blue-card",
+          "quote": "PLUS you have earned your university degree within the last three years"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card",
+          "quote": "PLUS you are going to be employed in an understaffed profession (e.g. IT, STEM)."
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -80,13 +149,24 @@
         "eli15": "Your employer fills in and signs a form about the job. Ask for it early, HR teams can be slow.",
         "standard": "The checklist requires the Employer's Declaration form, completed and signed by the employer."
       },
-      "depends_on": ["contract"],
-      "duration_days": { "min": 2, "typical": 10, "max": 30 },
+      "depends_on": [
+        "contract"
+      ],
+      "duration_days": {
+        "min": 2,
+        "typical": 10,
+        "max": 30
+      },
       "duration_basis": "estimate",
-      "produces": ["employer-declaration"],
+      "produces": [
+        "employer-declaration"
+      ],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Employer’s Declaration form (completed and signed by your employer)" }
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Employer’s Declaration form (completed and signed by your employer)"
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -101,15 +181,30 @@
         "eli15": "Your employer can ask German authorities to approve you in advance. It is not required.",
         "standard": "Not mandatory: a pre-approval by the Foreigners Authority (Section 81a Residence Act, accelerated procedure) or by the Federal Employment Agency (Section 36 Employment Ordinance) can be attached if one exists."
       },
-      "depends_on": ["contract"],
-      "duration_days": { "min": 7, "typical": 21, "max": 60 },
+      "depends_on": [
+        "contract"
+      ],
+      "duration_days": {
+        "min": 7,
+        "typical": 21,
+        "max": 60
+      },
       "duration_basis": "estimate",
       "produces": [],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Only if applicable (NOT mandatory): Pre-approval" },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "by the Foreigners Authority (Section 81a Residence Act)" },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "by the Federal Employment Agency (Section 36 Employment Ordinance)" }
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Only if applicable (NOT mandatory): Pre-approval"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "by the Foreigners Authority (Section 81a Residence Act)"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "by the Federal Employment Agency (Section 36 Employment Ordinance)"
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -125,14 +220,29 @@
         "standard": "A university degree recognised in Germany: two anabin database printouts (degree and awarding university) or a Statement of Comparability from the German Central Office for Foreign Education."
       },
       "depends_on": [],
-      "duration_days": { "min": 1, "typical": 14, "max": 90 },
+      "duration_days": {
+        "min": 1,
+        "typical": 14,
+        "max": 90
+      },
       "duration_basis": "estimate",
-      "produces": ["bc-recognition-proof"],
+      "produces": [
+        "bc-recognition-proof"
+      ],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card", "quote": "You hold a university degree that is recognized in Germany (either according to the anabin database or a Statement of Comparability)." },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "two anabin database printouts (concerning degree and rewarding university)" },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Statement of Comparabilty by the German Central Office for Foreign Education" }
+        {
+          "source_id": "de-pk-mission-blue-card",
+          "quote": "You hold a university degree that is recognized in Germany (either according to the anabin database or a Statement of Comparability)."
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "two anabin database printouts (concerning degree and rewarding university)"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Statement of Comparabilty by the German Central Office for Foreign Education"
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -147,13 +257,22 @@
         "eli15": "Both your degree and your final transcripts must carry HEC attestation.",
         "standard": "University degrees including final transcripts of record, both attested by the Higher Education Commission."
       },
-      "depends_on": ["pk-degree-documents-abroad:hec-certificate"],
-      "duration_days": { "min": 0, "typical": 1, "max": 3 },
+      "depends_on": [
+        "pk-degree-documents-abroad:hec-certificate"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 3
+      },
       "duration_basis": "estimate",
       "produces": [],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "University degrees including final transcripts of record (BOTH attested by the HEC)" }
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "University degrees including final transcripts of record (BOTH attested by the HEC)"
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -168,13 +287,22 @@
         "eli15": "Some jobs, like doctor, need a German licence before you can work. Most IT and engineering jobs do not.",
         "standard": "Only if applicable: a practice licence issued by the competent German authority for regulated professions."
       },
-      "depends_on": ["recognition"],
-      "duration_days": { "min": 30, "typical": 120, "max": 365 },
+      "depends_on": [
+        "recognition"
+      ],
+      "duration_days": {
+        "min": 30,
+        "typical": 120,
+        "max": 365
+      },
       "duration_basis": "estimate",
       "produces": [],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Only if applicable: Practice license by the competent German authority" }
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Only if applicable: Practice license by the competent German authority"
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -189,16 +317,29 @@
         "eli15": "Get health insurance that covers you from the day you fly until your German job insurance starts.",
         "standard": "Travel health insurance valid from the intended travel date until your regular German statutory or private health insurance begins."
       },
-      "depends_on": ["contract"],
-      "duration_days": { "min": 1, "typical": 2, "max": 7 },
+      "depends_on": [
+        "contract"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 2,
+        "max": 7
+      },
       "duration_basis": "estimate",
-      "produces": ["bc-travel-insurance"],
+      "produces": [
+        "bc-travel-insurance"
+      ],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Travel health insurance confirmation (valid from intended travel date until begin of your regular German statutory/private health insurance)" }
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Travel health insurance confirmation (valid from intended travel date until begin of your regular German statutory/private health insurance)"
+        }
       ],
       "tips": [],
-      "cost_ids": ["bc-travel-insurance"],
+      "cost_ids": [
+        "bc-travel-insurance"
+      ],
       "optional": false
     },
     {
@@ -210,19 +351,43 @@
         "eli15": "If you apply in Islamabad, do it on the Consular Services Portal. In Karachi, follow the mission's checklist and book an appointment.",
         "standard": "Applications at the Embassy in Islamabad are handled through the Consular Services Portal; the published checklist applies to applications at the Consulate-General in Karachi."
       },
-      "depends_on": ["salary-threshold", "employer-declaration", "recognition", "hec-attested-degrees", "insurance"],
-      "duration_days": { "min": 1, "typical": 7, "max": 30 },
+      "depends_on": [
+        "salary-threshold",
+        "employer-declaration",
+        "recognition",
+        "hec-attested-degrees",
+        "insurance"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 7,
+        "max": 30
+      },
       "duration_basis": "estimate",
       "produces": [],
       "consumes": [
-        { "doc_id": "employment-contract" },
-        { "doc_id": "employer-declaration" },
-        { "doc_id": "bc-recognition-proof" },
-        { "doc_id": "bc-travel-insurance" }
+        {
+          "doc_id": "employment-contract"
+        },
+        {
+          "doc_id": "employer-declaration"
+        },
+        {
+          "doc_id": "bc-recognition-proof"
+        },
+        {
+          "doc_id": "bc-travel-insurance"
+        }
       ],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card", "quote": "Applications at the German Embassy Islamabad are handled via the Consular Services Portal" },
-        { "source_id": "de-pk-mission-blue-card", "quote": "This guidance and leaflet only apply to applications at the German Consulate-General in Karachi." }
+        {
+          "source_id": "de-pk-mission-blue-card",
+          "quote": "Applications at the German Embassy Islamabad are handled via the Consular Services Portal"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card",
+          "quote": "This guidance and leaflet only apply to applications at the German Consulate-General in Karachi."
+        }
       ],
       "tips": [],
       "cost_ids": [],
@@ -237,17 +402,31 @@
         "eli15": "Bring every original and one full set of copies, and pay €75 in rupees.",
         "standard": "Documents are submitted in the original with one set of copies; the visa fee is €75, paid in PKR."
       },
-      "depends_on": ["apply"],
-      "duration_days": { "min": 1, "typical": 1, "max": 1 },
+      "depends_on": [
+        "apply"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 1,
+        "max": 1
+      },
       "duration_basis": "estimate",
       "produces": [],
       "consumes": [],
       "evidence": [
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Documents (in the original and one set of copies)" },
-        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR" }
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Documents (in the original and one set of copies)"
+        },
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR"
+        }
       ],
       "tips": [],
-      "cost_ids": ["bc-visa-fee"],
+      "cost_ids": [
+        "bc-visa-fee"
+      ],
       "optional": false
     }
   ],
@@ -260,7 +439,12 @@
       "unit": "EUR/year",
       "varies_by_cycle": true,
       "cycle_year": "2027",
-      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2027", "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2027 in Höhe von jährlich 53 100 Euro." }]
+      "evidence": [
+        {
+          "source_id": "de-bmi-blue-card-salary-2027",
+          "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2027 in Höhe von jährlich 53 100 Euro."
+        }
+      ]
     },
     {
       "id": "bc-salary-2027-reduced",
@@ -270,7 +454,12 @@
       "unit": "EUR/year",
       "varies_by_cycle": true,
       "cycle_year": "2027",
-      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2027", "quote": "für das Jahr 2027 in Höhe von jährlich 48 108,60 Euro." }]
+      "evidence": [
+        {
+          "source_id": "de-bmi-blue-card-salary-2027",
+          "quote": "für das Jahr 2027 in Höhe von jährlich 48 108,60 Euro."
+        }
+      ]
     },
     {
       "id": "bc-salary-2026",
@@ -280,7 +469,12 @@
       "unit": "EUR/year",
       "varies_by_cycle": true,
       "cycle_year": "2026",
-      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2026", "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2026 in Höhe von jährlich 50 700 Euro." }]
+      "evidence": [
+        {
+          "source_id": "de-bmi-blue-card-salary-2026",
+          "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2026 in Höhe von jährlich 50 700 Euro."
+        }
+      ]
     },
     {
       "id": "bc-salary-2026-reduced",
@@ -290,7 +484,12 @@
       "unit": "EUR/year",
       "varies_by_cycle": true,
       "cycle_year": "2026",
-      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2026", "quote": "für das Jahr 2026 in Höhe von jährlich 45 934,20 Euro." }]
+      "evidence": [
+        {
+          "source_id": "de-bmi-blue-card-salary-2026",
+          "quote": "für das Jahr 2026 in Höhe von jährlich 45 934,20 Euro."
+        }
+      ]
     },
     {
       "id": "bc-fee",
@@ -298,7 +497,12 @@
       "kind": "fee",
       "value": 75,
       "unit": "EUR (paid in PKR)",
-      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR" }]
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR"
+        }
+      ]
     }
   ],
   "costs": [
@@ -306,10 +510,19 @@
       "id": "bc-visa-fee",
       "label": "Visa fee",
       "category": "official_fee",
-      "amount": { "min": 75, "max": 75, "currency": "EUR" },
+      "amount": {
+        "min": 75,
+        "max": 75,
+        "currency": "EUR"
+      },
       "basis": "official",
       "per": "per_application",
-      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR" }]
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR"
+        }
+      ]
     },
     {
       "id": "bc-travel-insurance",
@@ -317,10 +530,19 @@
       "category": "insurance",
       "basis": "official",
       "note": "Required by the checklist; the price depends on the insurer and the gap before your job starts.",
-      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Travel health insurance confirmation (valid from intended travel date until begin of your regular German statutory/private health insurance)" }]
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-blue-card-checklist",
+          "quote": "Travel health insurance confirmation (valid from intended travel date until begin of your regular German statutory/private health insurance)"
+        }
+      ]
     }
   ],
-  "requires_workflows": ["pk-degree-documents-abroad"],
-  "alternatives": ["de-opportunity-card-pk"],
+  "requires_workflows": [
+    "pk-degree-documents-abroad"
+  ],
+  "alternatives": [
+    "de-opportunity-card-pk"
+  ],
   "disclaimer": "Covers the EU Blue Card as published by the German missions in Pakistan, with salary thresholds from the Federal Gazette. If the salary or degree rules are not met, the missions point to the non-Blue-Card skilled-worker route, which ClearPath does not cover yet. Make it in Germany could not be verified automatically."
 }

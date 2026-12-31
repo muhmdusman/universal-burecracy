@@ -453,5 +453,55 @@
     "format": "pdf",
     "jurisdiction": "DE",
     "language": "de"
+  },
+  {
+    "id": "gb-govuk-graduate-visa",
+    "url": "https://www.gov.uk/graduate-visa",
+    "title": "Graduate visa: overview",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-course",
+    "url": "https://www.gov.uk/graduate-visa/course-you-studied",
+    "title": "Graduate visa: the course you studied",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-costs",
+    "url": "https://www.gov.uk/graduate-visa/how-much-it-costs",
+    "title": "Graduate visa: how much it costs",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-documents",
+    "url": "https://www.gov.uk/graduate-visa/documents-youll-need-to-apply",
+    "title": "Graduate visa: documents you'll need to apply",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-apply",
+    "url": "https://www.gov.uk/graduate-visa/apply",
+    "title": "Graduate visa: apply",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
   }
 ]

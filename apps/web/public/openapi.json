@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ClearPath static civic graph API",
-    "version": "faf3dea68931",
+    "version": "61a7de127030",
     "license": {
       "name": "MIT",
       "identifier": "MIT"
@@ -51,6 +51,7 @@
                 "erasmus-mundus-joint-masters",
                 "eu-air-passenger-compensation",
                 "gb-eng-deposit-dispute",
+                "gb-graduate-visa",
                 "gb-student-visa",
                 "pk-degree-documents-abroad",
                 "us-f1-student-visa"

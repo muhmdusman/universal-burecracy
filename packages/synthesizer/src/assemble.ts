@@ -50,7 +50,10 @@ const INTENT_TO_CATEGORY: Partial<Record<GoalIntent, Workflow["category"][]>> = 
   deposit_dispute: ["housing"],
   flight_claim: ["travel"],
   work: ["work"],
+  post_study: ["work"],
 };
+
+const STUDY_CONTEXT: ReadonlySet<GoalIntent> = new Set<GoalIntent>(["masters", "phd", "study_abroad", "scholarship"]);
 
 const SPECIFIC_INTENTS: ReadonlySet<GoalIntent> = new Set<GoalIntent>(["flight_claim", "deposit_dispute"]);
 
@@ -73,6 +76,8 @@ const wordRe = (phrase: string) => new RegExp(`(?<![\\p{L}\\p{N}])${phrase.repla
 
 /** "study" vs "work" purpose: a student visa must never be planned for a job-seeker and vice versa. */
 function goalPurpose(goal: ParsedGoal): "study" | "work" | null {
+  // "stay and work after my master's": the degree is context, the goal is work
+  if (goal.intents.includes("post_study")) return "work";
   const study = goal.intents.some((i) => i === "study_abroad" || i === "masters" || i === "phd" || i === "scholarship");
   if (study) return "study";
   return goal.intents.includes("work") ? "work" : null;
@@ -108,7 +113,10 @@ export function scoreWorkflow(w: Workflow, goal: ParsedGoal): WorkflowMatch | nu
     score += 3 + Math.min(hits.length - 1, 3);
     reasons.push(`matches “${hits.slice(0, 3).join("”, “")}”`);
   }
+  const postStudy = goal.intents.includes("post_study");
   for (const intent of goal.intents) {
+    // in "stay and work after my MSc" the degree words are context, not a study goal
+    if (postStudy && STUDY_CONTEXT.has(intent)) continue;
     if (INTENT_TO_CATEGORY[intent]?.includes(w.category)) {
       // situation-specific intents (a delayed flight, a withheld deposit) identify the workflow on their own
       score += SPECIFIC_INTENTS.has(intent) ? 4 : 2;
@@ -190,6 +198,7 @@ export const LANE_ORDER = ["documents", "admission", "employment", "funding", "v
 
 /** Goals with an academic intake get the next October; everything else is planned as soon as possible. */
 export function isDeadlineGoal(goal: ParsedGoal): boolean {
+  if (goal.intents.includes("post_study")) return Boolean(goal.targetDate);
   return Boolean(goal.targetDate) || goal.intents.some((i) => i === "masters" || i === "phd" || i === "study_abroad" || i === "scholarship");
 }
 
@@ -325,6 +334,7 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
   const opportunities = corpus.opportunities.filter(
     (o) =>
       (goal.intents.includes("scholarship") || goal.intents.includes("masters") || goal.intents.includes("phd")) &&
+      !goal.intents.includes("post_study") &&
       jurisdictionMatches(o.eligible_origins, goal.origin?.code ?? "*") &&
       (!goal.destination || jurisdictionMatches(o.destinations, goal.destination.code)) &&
       (!goal.level || o.levels.includes(goal.level) || o.levels.includes("any")),

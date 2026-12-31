@@ -129,3 +129,13 @@ Each entry: **Context**, **Decision**, **Consequence**. Newest at the bottom.
 - **Decision:** `headlineCurrency` picks the currency most cost lines use in workflows run by the destination's authorities; the cost summary lists it first. No exchange rates are applied anywhere.
 - **Consequence:** The "cash needed" stat shows the destination currency; other currencies follow as separate totals.
 
+### ADR-026 · Post-study goals are work goals (2026-12-31)
+- **Context:** "Finishing my MSc, want the graduate route" carried masters and study intents, so the purpose filter treated it as a study goal and the corridor rules added a Student visa and degree attestation.
+- **Decision:** A `post_study` intent marks staying on after a course. It sets the goal's purpose to work, makes study intents context only when scoring, skips the corridor rules that add visa/documents, plans ASAP unless a date is given, and attaches no scholarships.
+- **Consequence:** Graduate-visa plans contain only the steps GOV.UK lists for people already in the UK.
+
+### ADR-027 · Verification dates come from the ledger (2026-12-31)
+- **Context:** `last_verified` was typed by hand, and a run that crossed midnight left new records a day off their real snapshot dates.
+- **Decision:** The compiler publishes `last_verified` as the oldest snapshot date behind each workflow, pre-flight pack and opportunity. An authored date later than that fails the build.
+- **Consequence:** The UI never claims more freshness than the snapshots support, and re-verification updates dates without editing data files.
+

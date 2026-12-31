@@ -147,7 +147,7 @@
     },
     {
       "id": "blocked-account",
-      "title": "Open and fund the blocked account (€11,904 for one year)",
+      "title": "Open and fund the blocked account (Sperrkonto): €11,904 for one year",
       "kind": "payment",
       "lane": "funding",
       "text": {

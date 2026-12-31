@@ -260,6 +260,38 @@ describe("EU Blue Card", () => {
   });
 });
 
+describe("UK Graduate visa", () => {
+  it("treats 'stay and work after my MSc' as a work goal: Graduate visa, no Student visa, no scholarships", () => {
+    const g = parseGoal("Pakistani student finishing an MSc at Manchester, want the graduate route", TODAY);
+    expect(g.intents).toContain("post_study");
+    const bp = assembleBlueprint(g, corpus, { today: TODAY });
+    const ids = bp.workflows.map((w) => w.id);
+    expect(ids).toContain("gb-graduate-visa");
+    expect(ids).not.toContain("gb-student-visa");
+    expect(ids).not.toContain("chevening-scholarship");
+    // GOV.UK lists a passport, the CAS reference and (if fully funded) a sponsor letter: no Pakistani degree attestation
+    expect(ids).not.toContain("pk-degree-documents-abroad");
+    expect(bp.opportunities).toEqual([]);
+    expect(bp.asap).toBe(true);
+    const gbp = collectCosts(bp.workflows, {}, { preferCurrency: bp.currency }).totals[0]!;
+    expect(gbp.currency).toBe("GBP");
+    expect([gbp.spentMin, gbp.spentMax]).toEqual([937 + 1552.5, 937 + 3105]);
+  });
+
+  it("keeps the Graduate visa out of a plan to start a UK master's", () => {
+    const ids = assembleBlueprint(parseGoal("Pakistani CS graduate → master's in London, start Sep 2027", TODAY), corpus, { today: TODAY }).workflows.map((w) => w.id);
+    expect(ids).toContain("gb-student-visa");
+    expect(ids).not.toContain("gb-graduate-visa");
+  });
+
+  it("flags the Chevening return commitment and the shorter 2027 visa", () => {
+    const pack = corpus.preflight.find((p) => p.workflow_id === "gb-graduate-visa")!;
+    const ids = runPreflight(pack, { ...defaultProfile(pack), completion_reported: true, chevening: true }).triggered.map((r) => r.id);
+    expect(ids).toEqual(expect.arrayContaining(["chevening-return", "shorter-from-2027"]));
+    expect(runPreflight(pack, { ...defaultProfile(pack), completion_reported: true, phd: true }).triggered).toEqual([]);
+  });
+});
+
 describe("example goals", () => {
   // Every workflow advertises an example sentence; that sentence must plan the workflow it belongs to.
   it.each(corpus.workflows.map((w) => [w.id, w.example_goal ?? ""] as const))("%s plans from its own example goal", (id, example) => {

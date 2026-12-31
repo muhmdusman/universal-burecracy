@@ -6,18 +6,25 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 11 (84 steps) |
+| Verified workflows | 12 (92 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 43 / 45 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
-| Verbatim quotes verified | 421 / 421 |
+| Sources in ledger (verified / total) | 48 / 50 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
+| Verbatim quotes verified | 465 / 465 |
 | Contradictions logged | 4 (official vs official) |
-| Pre-flight rules | 86 |
+| Pre-flight rules | 96 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
-| Tests | 80 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
+| Tests | 84 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 18 · UK Graduate visa, post-study goals, ledger-derived verification dates (2026-12-31)
+- Graduate visa workflow and 10 pre-flight rules from five GOV.UK pages: apply from inside the UK on a Student/Tier 4 visa, after the provider reports completion and before the visa expires; provider with a track record of compliance; 12 months of UK study; passport and CAS reference; sponsor letter for fully funded students; £937 fee and £1,552.50–£3,105 health surcharge; ID Check app or UKVCAS; no travel outside the Common Travel Area before the decision (usually 8 weeks); eVisa.
+- The visa lasts 2 years for applications on or before 31 December 2026 and 18 months from 1 January 2027 (3 years after a PhD); the pre-flight flags the shorter length and Chevening's commitment to return home for two years.
+- Parser: a `post_study` intent ("graduate route", "stay and work", "after graduation") makes the goal a work goal; degree words become context, so the plan contains the Graduate visa only, no Student visa, no scholarships and no degree attestation.
+- Compiler: the published `last_verified` is derived from the ledger (oldest snapshot behind the record's quotes); a file that claims a later date than its evidence fails the build.
+- Search: the German student visa's blocked-account step now carries the German term (Sperrkonto), which people search for.
 
 ### Chunk 17 · EU Blue Card from Pakistan, competing routes, optional branches (2026-12-30)
 - Blue Card workflow and 12 pre-flight rules from the German Missions in Pakistan (page + PDF checklist): signed contract with an up-to-date joining date, Employer's Declaration, job description, anabin/Statement of Comparability, HEC-attested degrees and transcripts, practice licence for regulated professions, travel health insurance until German insurance starts, optional pre-approval (§ 81a / § 36 BeschV), €75 fee.
