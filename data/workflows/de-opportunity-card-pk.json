@@ -379,5 +379,8 @@
   "requires_workflows": [
     "pk-degree-documents-abroad"
   ],
+  "alternatives": [
+    "de-blue-card-pk"
+  ],
   "disclaimer": "Covers the degree-recognition route as published by the German missions in Pakistan. Points-based eligibility and stay rules are explained on Make it in Germany, which could not be verified automatically."
 }

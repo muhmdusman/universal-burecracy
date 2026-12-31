@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:06:25Z",
+  "generated_at": "2026-12-31T11:26:11Z",
   "entries": [
     {
       "source_id": "ca-ircc-fees",
@@ -253,6 +253,106 @@
       "verified_quotes": [
         "1f1bb09e2ea30fcc",
         "e5357094f6f83a39"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "de-bmi-blue-card-salary-2026",
+      "url": "https://www.bundesanzeiger.de/pub/publication/REViP4bN6jVdpGxPaiQ/content/REViP4bN6jVdpGxPaiQ/BAnz%20AT%2018.12.2025%20B3.pdf",
+      "final_url": "https://www.bundesanzeiger.de/pub/publication/REViP4bN6jVdpGxPaiQ/content/REViP4bN6jVdpGxPaiQ/BAnz%20AT%2018.12.2025%20B3.pdf",
+      "http_status": 200,
+      "sha256": "8524b487983b3169780d7a6a43b0a252d2fc894f85873b79e461782788443359",
+      "text_sha256": "7f57bdf9e59191337b5868294e8dad7018a8f31c13138fd64bbf1d797ce6b111",
+      "retrieved_at": "2026-12-31T11:26:10Z",
+      "bytes": 255126,
+      "content_type": "application/pdf; parsed=pypdf",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 6,
+      "quotes_verified": 6,
+      "verified_quotes": [
+        "512ccff3ff6bfdfe",
+        "97f0e04a0fa4ed17"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "de-bmi-blue-card-salary-2027",
+      "url": "https://www.bundesanzeiger.de/pub/publication/A27XnceQ8Ml0GZYYyQ9/content/A27XnceQ8Ml0GZYYyQ9/BAnz%20AT%2022.12.2026%20B2.pdf",
+      "final_url": "https://www.bundesanzeiger.de/pub/publication/A27XnceQ8Ml0GZYYyQ9/content/A27XnceQ8Ml0GZYYyQ9/BAnz%20AT%2022.12.2026%20B2.pdf",
+      "http_status": 200,
+      "sha256": "27e8e7633461f3188594926529854a406a2168fef3a24edd19df9fa94eacc026",
+      "text_sha256": "008c12c003d4598ae630fb695b4b12398363975fd1b6bc610a88ca0215063dd3",
+      "retrieved_at": "2026-12-31T11:26:11Z",
+      "bytes": 251140,
+      "content_type": "application/pdf; parsed=pypdf",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 6,
+      "quotes_verified": 6,
+      "verified_quotes": [
+        "a15b36b91b2afac9",
+        "ef02fba6533f04de"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "de-pk-mission-blue-card",
+      "url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356",
+      "final_url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356",
+      "http_status": 200,
+      "sha256": "aa9f24fd2397f00d504c2687fedd64ec166cba3fedca8eaa56bf9e467200813c",
+      "text_sha256": "94d8a456d971879e004b8d581390abd412b88c8d969fb1e57cc92edf5bdf30db",
+      "retrieved_at": "2026-12-31T11:26:09Z",
+      "bytes": 47320,
+      "content_type": "text/html;charset=UTF-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 10,
+      "quotes_verified": 10,
+      "verified_quotes": [
+        "0dd9c4c0a79da8ff",
+        "68de6f96c8606a49",
+        "77c083f896e706e3",
+        "cd7b04bdbc0c80cb",
+        "d4fb3de4c0ae7d0c",
+        "e826628871d67cc9",
+        "f0497539d56b32a7"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "de-pk-mission-blue-card-checklist",
+      "url": "https://pakistan.diplo.de/resource/blob/2582880/797f5cdeb94793eaab61aa14ab185c47/eu-blue-card-pdf-data.pdf",
+      "final_url": "https://pakistan.diplo.de/resource/blob/2582880/797f5cdeb94793eaab61aa14ab185c47/eu-blue-card-pdf-data.pdf",
+      "http_status": 200,
+      "sha256": "380657ed3b920c23cf19beabc5bcf11307d45e1537203dd570250c355191de22",
+      "text_sha256": "39ac8537c3a5d5a9044394e0e7d32fee5ed755f42b06f3605a9fad2af0ce7f43",
+      "retrieved_at": "2026-12-31T11:26:11Z",
+      "bytes": 303045,
+      "content_type": "application/pdf; parsed=pypdf",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 23,
+      "quotes_verified": 23,
+      "verified_quotes": [
+        "093dfc4946be338c",
+        "114b39edd00f6707",
+        "131b8174f8986605",
+        "3173d12bdbed7541",
+        "378fcd986eb27ee4",
+        "62c9e88d7204077c",
+        "7556c0676e359e4c",
+        "8d174b2235857336",
+        "a66f792948bb540c",
+        "a91ca2e8846fd9e7",
+        "b7ed5caf9d7dfd95",
+        "c5f96188d2ebd14d",
+        "c9f0c5471bfd896b"
       ],
       "failures": []
     },

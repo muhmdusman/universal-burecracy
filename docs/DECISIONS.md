@@ -114,3 +114,18 @@ Each entry: **Context**, **Decision**, **Consequence**. Newest at the bottom.
 - **Decision:** `PLAYWRIGHT_NODEJS_PATH` points the Python driver at the system Node 24 and `CRAWL4_AI_BASE_DIRECTORY` moves Crawl4AI's state to a writable cache. Rendered pages pass through the same challenge detector as direct fetches.
 - **Consequence:** JavaScript-rendered official pages can be verified when they render; sites that serve challenges or empty shells (State Department, Make it in Germany) stay `bot_blocked_manual_check` instead of producing quotes from an interstitial.
 
+### ADR-023 · Competing routes are alternatives, not a bundle (2026-12-30)
+- **Context:** "Work in Germany" matched both the Opportunity Card and the Blue Card; the planner merged them into one plan with two visas.
+- **Decision:** Workflows declare symmetric `alternatives` (compiler-checked). The assembler keeps the route the user picked, else the best score, and returns the others as `otherRoutes`; declared alternatives of a kept route are offered even when the sentence did not match them. The choice is stored per plan on the device.
+- **Consequence:** One plan never schedules two competing visas, and the other route stays one click away.
+
+### ADR-024 · Optional dead ends never drive a plan (2026-12-30)
+- **Context:** Optional sinks ("only if applicable" practice licence, ADR escalation, small-claims court) set the ASAP finish date and, in the backward pass, pulled their prerequisites earlier.
+- **Decision:** Optional steps without dependents are still scheduled and drawn, but they are ignored for prerequisites' latest finish, minimum slack, start-by, feasibility, the critical path and the projected finish. Optional steps that feed other steps keep full weight.
+- **Consequence:** The Blue Card plan finishes when the visa appointment does; the licence step shows as late only if it applies.
+
+### ADR-025 · Headline currency is the destination's (2026-12-30)
+- **Context:** Totals were ordered by raw magnitude across currencies, so PKR 6,000 (about €19) outranked €75.
+- **Decision:** `headlineCurrency` picks the currency most cost lines use in workflows run by the destination's authorities; the cost summary lists it first. No exchange rates are applied anywhere.
+- **Consequence:** The "cash needed" stat shows the destination currency; other currencies follow as separate totals.
+

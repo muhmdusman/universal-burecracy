@@ -207,10 +207,56 @@ describe("Germany Opportunity Card", () => {
     expect(ids).not.toContain("de-opportunity-card-pk");
   });
 
+  it("offers the Blue Card as the other route instead of planning both visas", () => {
+    const bp = assembleBlueprint(parseGoal("Pakistani engineer → find a job in Germany with the Opportunity Card", TODAY), corpus, { today: TODAY });
+    expect(bp.workflows.map((w) => w.id)).not.toContain("de-blue-card-pk");
+    expect(bp.otherRoutes.map((o) => [o.workflow.id, o.insteadOf])).toEqual([["de-blue-card-pk", "de-opportunity-card-pk"]]);
+  });
+
   it("respects a removed prerequisite", () => {
     const g = parseGoal("Pakistani engineer → Opportunity Card for Germany", TODAY);
     const ids = assembleBlueprint(g, corpus, { today: TODAY, exclude: ["pk-degree-documents-abroad"] }).workflows.map((w) => w.id);
     expect(ids).toEqual(["de-opportunity-card-pk"]);
+  });
+});
+
+describe("EU Blue Card", () => {
+  const goal = () => parseGoal("Pakistani software engineer with a job offer in Berlin → EU Blue Card", TODAY);
+
+  it("plans the Blue Card with degree attestation and an employment lane", () => {
+    const bp = assembleBlueprint(goal(), corpus, { today: TODAY });
+    const ids = bp.workflows.map((w) => w.id);
+    expect(ids).toEqual(expect.arrayContaining(["de-blue-card-pk", "pk-degree-documents-abroad"]));
+    expect(ids).not.toContain("de-opportunity-card-pk");
+    expect(ids).not.toContain("de-student-visa-pk");
+    expect(bp.otherRoutes.map((o) => o.workflow.id)).toEqual(["de-opportunity-card-pk"]);
+    expect(bp.layout!.lanes.map((l) => l.id)).toContain("employment");
+    expect(bp.contradictions.map((c) => c.id)).toContain("de-blue-card-salary-mission-vs-gazette");
+    const order = bp.graph!.order;
+    expect(order.indexOf("de-blue-card-pk:contract")).toBeLessThan(order.indexOf("de-blue-card-pk:apply"));
+    // the destination's currency leads even though PKR 6,000 is the larger raw number
+    expect(bp.currency).toBe("EUR");
+    const totals = collectCosts(bp.workflows, {}, { preferCurrency: bp.currency }).totals;
+    expect(totals.map((t) => t.currency)).toEqual(["EUR", "PKR"]);
+    expect(totals[0]!.spentMax).toBe(75);
+    expect(totals[0]!.lockedMax).toBe(0);
+  });
+
+  it("switches routes when the user prefers the other one", () => {
+    const bp = assembleBlueprint(goal(), corpus, { today: TODAY, prefer: ["de-opportunity-card-pk"] });
+    expect(bp.workflows.map((w) => w.id)).toContain("de-opportunity-card-pk");
+    expect(bp.workflows.map((w) => w.id)).not.toContain("de-blue-card-pk");
+    expect(bp.otherRoutes.map((o) => o.workflow.id)).toEqual(["de-blue-card-pk"]);
+  });
+
+  it("checks the salary against the threshold for the application year", () => {
+    const pack = corpus.preflight.find((p) => p.workflow_id === "de-blue-card-pk")!;
+    const base = { ...defaultProfile(pack), employer_declaration: true, recognised: true, hec_both: true, insurance: true };
+    const ids = (profile: Record<string, string | number | boolean>) => runPreflight(pack, profile).triggered.map((r) => r.id);
+    expect(ids({ ...base, salary: 50000 })).toEqual(["salary-below-2027"]);
+    expect(ids({ ...base, salary: 50000, reduced_category: true })).toEqual([]);
+    expect(ids({ ...base, salary: 50000, apply_year: "2026" })).toEqual(["salary-below-2026"]);
+    expect(ids({ ...base, salary: 53100 })).toEqual([]);
   });
 });
 

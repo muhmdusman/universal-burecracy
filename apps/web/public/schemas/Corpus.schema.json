@@ -980,6 +980,16 @@
               "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
             }
           },
+          "alternatives": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 96,
+              "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+            }
+          },
           "disclaimer": {
             "type": "string"
           }
@@ -999,7 +1009,8 @@
           "steps",
           "facts",
           "costs",
-          "requires_workflows"
+          "requires_workflows",
+          "alternatives"
         ],
         "additionalProperties": false
       }

@@ -96,12 +96,16 @@ export function schedule(g: Graph, opts: ScheduleOptions): ScheduleResult {
   const dur = new Map<string, number>();
   for (const n of g.nodes.values()) dur.set(n.id, completed.has(n.id) ? 0 : plannedDuration(n, mode, buffer));
 
+  // Optional dead ends ("only if applicable" licences, escalations) are scheduled and shown, but they never
+  // constrain their prerequisites, decide when the plan is done, or make it infeasible.
+  const optionalSink = (id: string) => g.nodes.get(id)!.optional && (g.successors.get(id) ?? []).length === 0;
+
   // Backward pass (reverse topological): latest finish / latest start.
   const LF = new Map<string, number>();
   const LS = new Map<string, number>();
   for (let i = g.order.length - 1; i >= 0; i--) {
     const id = g.order[i]!;
-    const succ = g.successors.get(id) ?? [];
+    const succ = (g.successors.get(id) ?? []).filter((x) => !optionalSink(x));
     let lf = succ.length === 0 ? target : Math.min(...succ.map((s) => LS.get(s)!));
     const fixed = opts.fixedDeadlines?.[id];
     if (fixed) lf = Math.min(lf, toDay(fixed));
@@ -121,8 +125,9 @@ export function schedule(g: Graph, opts: ScheduleOptions): ScheduleResult {
   }
 
   const open = g.order.filter((id) => !completed.has(id));
+  const binding = open.filter((id) => !optionalSink(id));
   const slack = new Map(g.order.map((id) => [id, LS.get(id)! - ES.get(id)!]));
-  const minSlack = open.length ? Math.min(...open.map((id) => slack.get(id)!)) : 0;
+  const minSlack = binding.length ? Math.min(...binding.map((id) => slack.get(id)!)) : 0;
 
   const nodes = new Map<string, ScheduledNode>();
   for (const id of g.order) {
@@ -135,7 +140,7 @@ export function schedule(g: Graph, opts: ScheduleOptions): ScheduleResult {
       earliestStart: fromDay(ES.get(id)!),
       earliestFinish: fromDay(EF.get(id)!),
       slackDays: slack.get(id)!,
-      critical: !done && slack.get(id)! - minSlack < 0.5,
+      critical: !done && !optionalSink(id) && slack.get(id)! - minSlack < 0.5,
       late: !done && LS.get(id)! < today,
       done,
     });
@@ -165,8 +170,9 @@ export function schedule(g: Graph, opts: ScheduleOptions): ScheduleResult {
   }
 
   const sinkIds = g.order.filter((id) => (g.successors.get(id) ?? []).length === 0);
-  const projectedFinish = fromDay(Math.max(...sinkIds.map((id) => EF.get(id)!)));
-  const startBy = fromDay(open.length ? Math.min(...open.map((id) => LS.get(id)!)) : today);
+  const requiredSinks = sinkIds.filter((id) => !optionalSink(id));
+  const projectedFinish = fromDay(Math.max(...(requiredSinks.length ? requiredSinks : sinkIds).map((id) => EF.get(id)!)));
+  const startBy = fromDay(binding.length ? Math.min(...binding.map((id) => LS.get(id)!)) : today);
 
   // Parallel batches: group open steps by forward-pass earliest start.
   const byStart = new Map<number, string[]>();

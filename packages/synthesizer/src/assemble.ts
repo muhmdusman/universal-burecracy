@@ -22,6 +22,10 @@ export interface Blueprint {
   asap: boolean;
   /** When infeasible, the first faster planning mode that still makes the target. */
   alternative: { mode: PlanningMode; slackDays: number } | null;
+  /** Headline currency for costs: the one the destination's own workflows charge in. */
+  currency?: string;
+  /** Competing routes to the same outcome that were not planned (e.g. Blue Card vs job-seeker visa). */
+  otherRoutes: { workflow: Workflow; insteadOf: string; reasons: string[] }[];
   /** Workflows whose application cycle for the planned intake is closed (and what the plan did about it). */
   cycleNotices: { workflowId: string; title: string; cycleYear: string; shiftedTo?: string; evidence: Evidence[] }[];
   /** Official step deadlines and whether they bind this plan's intake. */
@@ -126,6 +130,16 @@ export function scoreWorkflow(w: Workflow, goal: ParsedGoal): WorkflowMatch | nu
   return score >= 4 ? { workflow: w, score, reasons: [...new Set(reasons)] } : null;
 }
 
+/** The currency most cost lines use in workflows run by the destination's authorities (no FX comparisons). */
+export function headlineCurrency(workflows: readonly Workflow[], destination: string | undefined): string | undefined {
+  const counts = new Map<string, number>();
+  for (const w of workflows) {
+    if (destination && !jurisdictionMatches(w.jurisdictions, destination)) continue;
+    for (const c of w.costs) if (c.amount) counts.set(c.amount.currency, (counts.get(c.amount.currency) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
 /** Remove destination-conditional steps and bridge their edges so the DAG stays connected. */
 export function pruneForDestination(w: Workflow, destination: string | undefined): { workflow: Workflow; pruned: string[] } {
   const drop = new Set(
@@ -167,7 +181,12 @@ export interface AssembleOptions {
   /** Force-include or exclude workflows (workspace toggles). */
   include?: string[];
   exclude?: string[];
+  /** Routes the user picked among declared alternatives; they win over better-scoring rivals. */
+  prefer?: string[];
 }
+
+/** Swim-lane order shared by the blueprint and the workflow pages. */
+export const LANE_ORDER = ["documents", "admission", "employment", "funding", "visa", "evidence", "dispute"];
 
 /** Goals with an academic intake get the next October; everything else is planned as soon as possible. */
 export function isDeadlineGoal(goal: ParsedGoal): boolean {
@@ -196,6 +215,30 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
       if (w) matches.push({ workflow: w, score: 0, reasons: ["added manually"] });
     }
   }
+  // Competing routes (job-seeker visa vs Blue Card): keep the one the user picked, else the best match, and
+  // offer the others. Declared alternatives of a kept route are offered even when the sentence did not match them.
+  const prefer = new Set([...(opts.prefer ?? []), ...(opts.include ?? [])]);
+  for (const id of opts.prefer ?? []) {
+    if (matches.some((m) => m.workflow.id === id) || opts.exclude?.includes(id)) continue;
+    const w = corpus.workflows.find((x) => x.id === id);
+    if (w && corridorFits(w, goal)) matches.push({ workflow: w, score: 0, reasons: ["route you chose"] });
+  }
+  const rivals = (a: Workflow, b: Workflow) => a.alternatives.includes(b.id) || b.alternatives.includes(a.id);
+  const otherRoutes: Blueprint["otherRoutes"] = [];
+  const kept: WorkflowMatch[] = [];
+  for (const m of [...matches].sort((a, b) => Number(prefer.has(b.workflow.id)) - Number(prefer.has(a.workflow.id)) || b.score - a.score)) {
+    const rival = kept.find((k) => rivals(k.workflow, m.workflow));
+    if (rival) otherRoutes.push({ workflow: m.workflow, insteadOf: rival.workflow.id, reasons: m.reasons });
+    else kept.push(m);
+  }
+  for (const k of kept) {
+    for (const id of k.workflow.alternatives) {
+      if (kept.some((x) => x.workflow.id === id) || otherRoutes.some((o) => o.workflow.id === id) || opts.exclude?.includes(id)) continue;
+      const w = corpus.workflows.find((x) => x.id === id);
+      if (w && corridorFits(w, goal)) otherRoutes.push({ workflow: w, insteadOf: k.workflow.id, reasons: [`alternative to ${k.workflow.title}`] });
+    }
+  }
+  matches = kept;
   // Prerequisite workflows (e.g. attesting degrees before a job-seeker visa) join the bundle even when the
   // sentence alone does not score them, as long as they fit the goal's corridor and the user did not remove them.
   for (let i = 0; i < matches.length; i++) {
@@ -214,7 +257,7 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
     return p.workflow;
   });
   // Order: documents -> scholarship/admission -> visa -> rest (affects stable layout only)
-  const rank: Record<string, number> = { documents: 0, scholarship: 1, admission: 2, finance: 3, visa: 4, housing: 5, work: 6 };
+  const rank: Record<string, number> = { documents: 0, scholarship: 1, admission: 2, finance: 3, work: 4, visa: 5, housing: 6 };
   const workflows = dropPrunedCrossEdges(pruned, new Set(prunedAll)).sort((a, b) => (rank[a.category] ?? 9) - (rank[b.category] ?? 9));
 
   const xrayIntent = goal.intents.find((i) => XRAY_ROUTES[i]);
@@ -258,7 +301,7 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
   let alternative: { mode: PlanningMode; slackDays: number } | null = null;
   if (workflows.length) {
     graph = buildGraph(workflows, { strict: true });
-    layout = layoutGraph(graph, { laneOrder: ["documents", "admission", "funding", "visa", "evidence", "dispute"] });
+    layout = layoutGraph(graph, { laneOrder: LANE_ORDER });
     sched = schedule(graph, { target, today: opts.today, mode, completed: opts.completed, fixedDeadlines: fixed(target) });
     if (asap) {
       // no deadline: the plan finishes when its longest required chain finishes
@@ -298,6 +341,8 @@ export function assembleBlueprint(goal: ParsedGoal, corpus: Pick<Corpus, "workfl
     targetIsDefault: !opts.target && !goal.targetDate,
     asap,
     alternative,
+    currency: headlineCurrency(workflows, goal.destination?.code) ?? headlineCurrency(workflows, undefined),
+    otherRoutes,
     deadlines: deadlinesFor(target),
     cycleNotices,
     preflight: corpus.preflight.filter((p) => ids.has(p.workflow_id)),

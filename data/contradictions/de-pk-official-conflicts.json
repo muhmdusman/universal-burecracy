@@ -3,7 +3,9 @@
     "id": "de-pk-blocked-amount-html-vs-pdf",
     "topic": "Blocked account amount: finance web page vs downloadable student checklist",
     "attribute": "blocked_account_amount_eur_per_year",
-    "workflow_ids": ["de-student-visa-pk"],
+    "workflow_ids": [
+      "de-student-visa-pk"
+    ],
     "severity": "critical",
     "sides": [
       {
@@ -33,7 +35,9 @@
     "id": "de-pk-fee-exchange-rates",
     "topic": "Implied EUR→PKR exchange rates for exact-cash consular fees",
     "attribute": "eur_pkr_rate_for_cash_fees",
-    "workflow_ids": ["de-student-visa-pk"],
+    "workflow_ids": [
+      "de-student-visa-pk"
+    ],
     "severity": "high",
     "sides": [
       {
@@ -63,7 +67,9 @@
     "id": "pk-hec-fee-new-vs-legacy-manual",
     "topic": "HEC attestation fee and process: new e-attestation page vs legacy portal manual",
     "attribute": "hec_attestation_fee_pkr_per_document",
-    "workflow_ids": ["pk-degree-documents-abroad"],
+    "workflow_ids": [
+      "pk-degree-documents-abroad"
+    ],
     "severity": "medium",
     "sides": [
       {
@@ -93,6 +99,44 @@
     "clarification_email": {
       "subject": "Current degree attestation fee and process",
       "body": "Dear HEC Attestation Section,\n\nThe Degree Attestation page states Rs. 3,000 per document through the online system, while the AttestationDetails manual on eservices.hec.gov.pk lists Rs 1,000 per original and in-person submission at regional centres.\n\nCould you confirm the fee and process that apply to my application today?\n\nKind regards,\n{{name}}\nCNIC: {{cnic}}"
+    }
+  },
+  {
+    "id": "de-blue-card-salary-mission-vs-gazette",
+    "topic": "Blue Card minimum salary: German missions' page (2025 figures) vs Federal Gazette (2026, 2027)",
+    "attribute": "blue_card_min_salary_eur_per_year",
+    "workflow_ids": [
+      "de-blue-card-pk"
+    ],
+    "severity": "high",
+    "sides": [
+      {
+        "source_id": "de-pk-mission-blue-card",
+        "quote": "Your yearly gross salary amounts to minimum €48,300 (as per 2025)",
+        "normalized_value": "48300 EUR/year (2025)",
+        "locator": "EU Blue Card page › main requirements"
+      },
+      {
+        "source_id": "de-bmi-blue-card-salary-2026",
+        "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2026 in Höhe von jährlich 50 700 Euro.",
+        "normalized_value": "50700 EUR/year (2026)",
+        "locator": "BAnz AT 18.12.2025 B3"
+      },
+      {
+        "source_id": "de-bmi-blue-card-salary-2027",
+        "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2027 in Höhe von jährlich 53 100 Euro.",
+        "normalized_value": "53100 EUR/year (2027)",
+        "locator": "BAnz AT 22.12.2026 B2"
+      }
+    ],
+    "analysis": "The missions' page is labelled \"as per 2025\". The Federal Ministry of the Interior resets the thresholds every year in the Federal Gazette: €50,700 for 2026 and €53,100 for 2027 (reduced: €45,934.20 and €48,108.60, against €43,759.80 on the page). A contract sized to the page's €48,300 is €4,800 short for an application in 2027.",
+    "stricter_path": "Use the Federal Gazette amount for the year you submit the application (2027: €53,100, or €48,108.60 for recent graduates and understaffed professions), and confirm with the mission if your contract is close to the line.",
+    "status": "explained",
+    "detected_at": "2026-12-30",
+    "last_checked": "2026-12-30",
+    "clarification_email": {
+      "subject": "EU Blue Card salary threshold for applications in 2027",
+      "body": "Dear Visa Section,\n\nYour EU Blue Card page lists a minimum gross salary of €48,300 (as per 2025), or €43,759.80 for recent graduates and understaffed professions. The Federal Ministry of the Interior's notice in the Federal Gazette (BAnz AT 22.12.2026 B2) sets €53,100 and €48,108.60 for 2027.\n\nCould you confirm which threshold applies to my application, which I plan to submit in {{month}} 2027? My contract states a gross annual salary of {{salary}} EUR.\n\nKind regards,\n{{name}}\nPassport no.: {{passport_number}}"
     }
   }
 ]

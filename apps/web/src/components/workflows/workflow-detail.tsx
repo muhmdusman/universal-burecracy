@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Corpus, Workflow } from "@clearpath/schemas";
 import { buildGraph, layoutGraph, schedule as runSchedule, todayIso, addDays } from "@clearpath/dag-engine";
-import { formatMoney } from "@clearpath/synthesizer";
+import { formatMoney, LANE_ORDER } from "@clearpath/synthesizer";
 import { Constellation } from "@/components/blueprint/constellation";
 import { ContradictionList } from "@/components/blueprint/contradictions";
 import { RegisterSwitch, RegisterText, useRegister } from "@/components/blueprint/register-switch";
@@ -33,7 +33,7 @@ export function WorkflowDetail({ workflowId, initial }: { workflowId: string; in
   const graphData = useMemo(() => {
     const g = buildGraph([w], { strict: true });
     const total = w.steps.reduce((n, s) => n + s.duration_days.max, 0);
-    return { g, layout: layoutGraph(g, { laneOrder: ["documents", "admission", "funding", "visa", "evidence", "dispute"] }), sched: runSchedule(g, { target: addDays(today, Math.max(60, total)), today }) };
+    return { g, layout: layoutGraph(g, { laneOrder: LANE_ORDER }), sched: runSchedule(g, { target: addDays(today, Math.max(60, total)), today }) };
   }, [w, today]);
 
   const segments = useMemo(

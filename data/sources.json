@@ -412,5 +412,46 @@
     "format": "pdf",
     "jurisdiction": "DE",
     "language": "en"
+  },
+  {
+    "id": "de-pk-mission-blue-card",
+    "url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356",
+    "title": "EU Blue Card",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en",
+    "notes": "Salary thresholds on this page are labelled 'as per 2025'; the Federal Ministry of the Interior's notices in the Federal Gazette set the 2026 and 2027 amounts."
+  },
+  {
+    "id": "de-pk-mission-blue-card-checklist",
+    "url": "https://pakistan.diplo.de/resource/blob/2582880/797f5cdeb94793eaab61aa14ab185c47/eu-blue-card-pdf-data.pdf",
+    "title": "Visa application preparation and checklist: EU Blue Card (Section 18g Residence Act), PDF 10/24",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-bmi-blue-card-salary-2026",
+    "url": "https://www.bundesanzeiger.de/pub/publication/REViP4bN6jVdpGxPaiQ/content/REViP4bN6jVdpGxPaiQ/BAnz%20AT%2018.12.2025%20B3.pdf",
+    "title": "Bekanntmachung zu § 18g AufenthG über die Mindestgehälter für die Blaue Karte EU (2026), BAnz AT 18.12.2025 B3",
+    "publisher": "Bundesministerium des Innern (Bundesanzeiger)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "de"
+  },
+  {
+    "id": "de-bmi-blue-card-salary-2027",
+    "url": "https://www.bundesanzeiger.de/pub/publication/A27XnceQ8Ml0GZYYyQ9/content/A27XnceQ8Ml0GZYYyQ9/BAnz%20AT%2022.12.2026%20B2.pdf",
+    "title": "Bekanntmachung zu § 18g AufenthG über die Mindestgehälter für die Blaue Karte EU (2027), BAnz AT 22.12.2026 B2",
+    "publisher": "Bundesministerium des Innern (Bundesanzeiger)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "de"
   }
 ]

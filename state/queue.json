@@ -989,7 +989,7 @@
       "title": "Workflow: Germany EU Blue Card from Pakistan (German Missions)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 63,
       "retries": 0,
       "wave": 2,
@@ -1006,7 +1006,8 @@
           "via": "httpx",
           "checked": "2026-12-31"
         }
-      ]
+      ],
+      "notes": "Workflow + 12 pre-flight rules from the German Missions page and PDF checklist; 2026/2027 salary thresholds from the BMI notices in the Federal Gazette (the missions page still shows 2025 figures, logged as a contradiction)"
     },
     {
       "id": "t2-de-vocational-jobseeker-pk",

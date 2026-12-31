@@ -126,7 +126,7 @@ export async function createServer() {
         critical_path: bp.schedule.criticalPath,
         collisions: bp.schedule.collisions,
         steps,
-        costs: collectCosts(bp.workflows).totals,
+        costs: collectCosts(bp.workflows, {}, { preferCurrency: bp.currency }).totals,
         contradictions: bp.contradictions.map((c) => ({ id: c.id, topic: c.topic, stricter_path: c.stricter_path })),
       });
     },

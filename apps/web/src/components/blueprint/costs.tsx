@@ -19,10 +19,10 @@ function AnimatedMoney({ value, currency }: { value: number; currency: string })
   return <motion.span className="tabular-nums">{text}</motion.span>;
 }
 
-export function CostPanel({ workflows, corpus, storageKey }: { workflows: Workflow[]; corpus: Corpus; storageKey: string }) {
+export function CostPanel({ workflows, corpus, storageKey, currency }: { workflows: Workflow[]; corpus: Corpus; storageKey: string; currency?: string }) {
   const { t, locale } = useI18n();
   const [qty, setQty] = useLocalState<Record<string, number>>(`${storageKey}.qty`, {});
-  const summary = useMemo(() => collectCosts(workflows, qty), [workflows, qty]);
+  const summary = useMemo(() => collectCosts(workflows, qty, { preferCurrency: currency }), [workflows, qty, currency]);
   const wfTitle = new Map(workflows.map((w) => [w.id, w.title]));
 
   if (!summary.lines.length) return <p className="text-muted-foreground text-[13.5px]">No published costs for this plan yet.</p>;

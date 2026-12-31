@@ -27,13 +27,13 @@ function useQrSvgs(urls: string[]) {
 }
 
 /** Printable, citation-first action kit: every step, date, document and cost, with QR codes to each official source. */
-export function ActionKit({ goal, graph, schedule, workflows, corpus, target, completed }: { goal: string; graph: Graph; schedule: ScheduleResult; workflows: Workflow[]; corpus: Corpus; target: string; completed: ReadonlySet<string> }) {
+export function ActionKit({ goal, graph, schedule, workflows, corpus, target, completed, currency }: { goal: string; graph: Graph; schedule: ScheduleResult; workflows: Workflow[]; corpus: Corpus; target: string; completed: ReadonlySet<string>; currency?: string }) {
   const { t, locale } = useI18n();
   const srcById = new Map(corpus.sources.map((s) => [s.id, s]));
   const usedSources = [...new Set(workflows.flatMap((w) => w.steps.flatMap((s) => s.evidence.map((e) => e.source_id))))].map((id) => srcById.get(id)!).filter(Boolean);
   const qrs = useQrSvgs(usedSources.map((s) => s.url));
   const rows = graph.order.map((id) => ({ id, n: graph.nodes.get(id)!, s: schedule.nodes.get(id)! })).sort((a, b) => (a.s.latestStart < b.s.latestStart ? -1 : 1));
-  const costs = collectCosts(workflows);
+  const costs = collectCosts(workflows, {}, { preferCurrency: currency });
   const wfById = new Map(workflows.map((w) => [w.id, w]));
 
   return (

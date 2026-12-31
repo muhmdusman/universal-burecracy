@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, CalendarClock, ClipboardList, Coins, GitBranch, Radar, ShieldAlert, Waypoints } from "lucide-react";
+import { ArrowUpRight, CalendarClock, ClipboardList, Coins, GitBranch, Radar, ShieldAlert, Shuffle, Waypoints } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Corpus } from "@clearpath/schemas";
@@ -36,16 +36,17 @@ export function useBlueprint(goalText: string, corpus: Corpus, today: string) {
   const [target, setTarget] = useLocalState<string | null>(`${key}.target`, null);
   const [mode, setMode] = useLocalState<PlanningMode>(`${key}.mode`, "safe");
   const [doneList, setDoneList] = useLocalState<string[]>(`${key}.done`, []);
+  const [prefer, setPrefer] = useLocalState<string[]>(`${key}.prefer`, []);
   const completed = useMemo(() => new Set(doneList), [doneList]);
   const goal = useMemo(() => parseGoal(goalText, today), [goalText, today]);
   const bp = useMemo<Blueprint | null>(() => {
     try {
-      return assembleBlueprint(goal, corpus, { today, mode, target: target ?? undefined, completed });
+      return assembleBlueprint(goal, corpus, { today, mode, target: target ?? undefined, completed, prefer });
     } catch (e) {
       console.error(e);
       return null;
     }
-  }, [goal, corpus, today, mode, target, completed]);
+  }, [goal, corpus, today, mode, target, completed, prefer]);
   const toggleDone = (id: string) => setDoneList((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
   // register the plan in the on-device index used by the offline vault
   useEffect(() => {
@@ -54,12 +55,12 @@ export function useBlueprint(goalText: string, corpus: Corpus, today: string) {
     const rest = index.filter((p) => p.key !== key);
     writeLocal("plans.index", [{ key, goal: goalText.trim(), updated: new Date().toISOString() }, ...rest].slice(0, 30));
   }, [key, goalText, bp?.workflows.length]);
-  return { key, bp, goal, target, setTarget, mode, setMode, completed, toggleDone, doneList };
+  return { key, bp, goal, target, setTarget, mode, setMode, completed, toggleDone, doneList, setPrefer };
 }
 
 export function BlueprintView({ goalText, corpus, today, variant = "hero", initialTab = "constellation" }: Props) {
   const { t, locale } = useI18n();
-  const { key, bp, setTarget, mode, setMode, completed, toggleDone, doneList } = useBlueprint(goalText, corpus, today);
+  const { key, bp, setTarget, mode, setMode, completed, toggleDone, doneList, setPrefer } = useBlueprint(goalText, corpus, today);
   const [tab, setTab] = useState<Tab>(initialTab);
   const stepTitles = useStepTitleMap();
   const [selected, setSelected] = useState<string | null>(null);
@@ -83,7 +84,7 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
   if (!bp || !bp.graph || !bp.layout || !bp.schedule) return null;
   const { graph, layout, schedule, workflows } = bp;
   const runway = diffDays(schedule.startBy, today);
-  const costs = collectCosts(workflows);
+  const costs = collectCosts(workflows, {}, { preferCurrency: bp.currency });
   const main = costs.totals[0];
   const planState: PlanState = { v: 1, goal: goalText, target: bp.target, mode, done: doneList };
 
@@ -160,6 +161,17 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
                     </Pill>
                   ))}
                   {bp.prunedSteps.length > 0 && <Pill tone="neutral">{bp.prunedSteps.length} step(s) skipped for {bp.goal.destination?.name}</Pill>}
+                  {bp.otherRoutes.map((o) => (
+                    <button
+                      key={o.workflow.id}
+                      type="button"
+                      onClick={() => setPrefer([o.workflow.id])}
+                      title={t("blueprint.switchRoute")}
+                      className="border-border bg-card hover:border-primary/40 hover:bg-sky-soft inline-flex items-center gap-1.5 rounded-full border border-dashed px-2 py-0.5 text-[11.5px] leading-4 font-medium"
+                    >
+                      <Shuffle size={11} aria-hidden /> {t("blueprint.otherRoute", { title: o.workflow.title })} <span className="text-primary">· {t("blueprint.switchRoute")}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             )}
@@ -173,9 +185,9 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
                 ))}
               </div>
             )}
-            {tab === "costs" && <CostPanel workflows={workflows} corpus={corpus} storageKey={key} />}
+            {tab === "costs" && <CostPanel workflows={workflows} corpus={corpus} storageKey={key} currency={bp.currency} />}
             {tab === "contradictions" && <ContradictionList items={bp.contradictions} corpus={corpus} />}
-            {tab === "kit" && <ActionKit goal={goalText} graph={graph} schedule={schedule} workflows={workflows} corpus={corpus} target={bp.target} completed={completed} />}
+            {tab === "kit" && <ActionKit goal={goalText} graph={graph} schedule={schedule} workflows={workflows} corpus={corpus} target={bp.target} completed={completed} currency={bp.currency} />}
           </motion.div>
         </AnimatePresence>
       </div>

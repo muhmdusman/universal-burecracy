@@ -334,6 +334,11 @@ export const Workflow = z.object({
   costs: z.array(CostItem).default([]),
   /** Other workflows this one builds on (e.g. visa depends on admission). */
   requires_workflows: z.array(Slug).default([]),
+  /**
+   * Mutually exclusive routes to the same outcome (e.g. job-seeker visa vs Blue Card). The planner keeps the
+   * best match and offers the others, so one plan never schedules two competing visas.
+   */
+  alternatives: z.array(Slug).default([]),
   disclaimer: z.string().optional(),
 });
 export type Workflow = z.infer<typeof Workflow>;

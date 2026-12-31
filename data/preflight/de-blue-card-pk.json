@@ -1,0 +1,176 @@
+{
+  "id": "preflight-de-blue-card-pk",
+  "workflow_id": "de-blue-card-pk",
+  "title": "EU Blue Card (Pakistan): pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    { "id": "contract_signed", "label": "I have an employment contract signed by me and the German employer", "type": "boolean", "default": true },
+    { "id": "joining_date_current", "label": "The joining date in the contract is still current", "type": "boolean", "default": true },
+    { "id": "employer_declaration", "label": "My employer completed and signed the Employer's Declaration form", "type": "boolean", "default": false },
+    {
+      "id": "apply_year",
+      "label": "Year I submit the visa application",
+      "type": "enum",
+      "options": [
+        { "value": "2026", "label": "2026" },
+        { "value": "2027", "label": "2027" }
+      ],
+      "default": "2027"
+    },
+    { "id": "salary", "label": "Gross annual salary in the contract", "type": "number", "min": 0, "max": 200000, "step": 100, "unit": "EUR", "default": 55000 },
+    {
+      "id": "reduced_category",
+      "label": "I earned my degree in the last three years, or the job is in an understaffed profession (e.g. IT, STEM)",
+      "type": "boolean",
+      "default": false
+    },
+    { "id": "recognised", "label": "My degree is recognised (anabin printouts or Statement of Comparability)", "type": "boolean", "default": false },
+    { "id": "hec_both", "label": "Both my degree and my final transcripts are HEC-attested", "type": "boolean", "default": false },
+    { "id": "regulated", "label": "The job is a regulated profession in Germany (e.g. doctor)", "type": "boolean", "default": false },
+    { "id": "licence", "label": "I hold the practice licence from the competent German authority", "type": "boolean", "default": false },
+    { "id": "insurance", "label": "Travel health insurance covers me from travel until German insurance starts", "type": "boolean", "default": false },
+    { "id": "copies", "label": "I have originals plus one full set of copies", "type": "boolean", "default": true }
+  ],
+  "rules": [
+    {
+      "id": "no-contract",
+      "title": "No signed employment contract",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "contract_signed", "op": "falsy" },
+      "explanation": "The Blue Card requires a valid employment contract with a company in Germany, signed by you and the employer.",
+      "remediation": ["Get the contract signed by both sides before applying.", "Without a job offer, compare the Opportunity Card route."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "de-pk-mission-blue-card", "quote": "You have a valid employment contract with a company in Germany." },
+        { "source_id": "de-pk-mission-blue-card-checklist", "quote": "Employment contract (signed by you and your employer, joining date must be up to date)" }
+      ]
+    },
+    {
+      "id": "stale-joining-date",
+      "title": "Joining date in the contract has passed",
+      "severity": "high",
+      "weight": 25,
+      "when": { "all": [{ "var": "contract_signed", "op": "truthy" }, { "var": "joining_date_current", "op": "falsy" }] },
+      "explanation": "The checklist asks for a contract whose joining date is up to date.",
+      "remediation": ["Ask the employer for an amended contract or a letter with a new start date."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Employment contract (signed by you and your employer, joining date must be up to date)" }]
+    },
+    {
+      "id": "no-employer-declaration",
+      "title": "Employer's Declaration missing",
+      "severity": "high",
+      "weight": 25,
+      "when": { "var": "employer_declaration", "op": "falsy" },
+      "explanation": "The checklist requires the Employer's Declaration form, completed and signed by the employer.",
+      "remediation": ["Send the form to HR with your joining date and ask for a signed scan plus the original."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Employer’s Declaration form (completed and signed by your employer)" }]
+    },
+    {
+      "id": "salary-below-2027",
+      "title": "Salary below the 2027 Blue Card threshold (€53,100)",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "all": [{ "var": "apply_year", "op": "eq", "value": "2027" }, { "var": "reduced_category", "op": "falsy" }, { "var": "salary", "op": "lt", "value": 53100 }] },
+      "explanation": "For 2027 the Federal Ministry of the Interior set the standard minimum gross salary at €53,100 a year. The missions' page still shows the 2025 figure.",
+      "remediation": ["Negotiate the gross salary up to at least €53,100.", "Check whether the reduced threshold applies (degree in the last three years, or an understaffed profession).", "Otherwise compare the non-Blue-Card skilled-worker route the missions mention."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2027", "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2027 in Höhe von jährlich 53 100 Euro." }]
+    },
+    {
+      "id": "salary-below-2027-reduced",
+      "title": "Salary below the 2027 reduced threshold (€48,108.60)",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "all": [{ "var": "apply_year", "op": "eq", "value": "2027" }, { "var": "reduced_category", "op": "truthy" }, { "var": "salary", "op": "lt", "value": 48108.6 }] },
+      "explanation": "Recent graduates and understaffed professions qualify from €48,108.60 a year in 2027.",
+      "remediation": ["Negotiate the gross salary up to at least €48,108.60."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "de-bmi-blue-card-salary-2027", "quote": "für das Jahr 2027 in Höhe von jährlich 48 108,60 Euro." },
+        { "source_id": "de-pk-mission-blue-card", "quote": "PLUS you have earned your university degree within the last three years" }
+      ]
+    },
+    {
+      "id": "salary-below-2026",
+      "title": "Salary below the 2026 Blue Card threshold (€50,700)",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "all": [{ "var": "apply_year", "op": "eq", "value": "2026" }, { "var": "reduced_category", "op": "falsy" }, { "var": "salary", "op": "lt", "value": 50700 }] },
+      "explanation": "For 2026 the standard minimum gross salary is €50,700 a year.",
+      "remediation": ["Negotiate the gross salary up to at least €50,700, or check the reduced threshold."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2026", "quote": "Daraus ergibt sich ein Mindestbruttogehalt für das Jahr 2026 in Höhe von jährlich 50 700 Euro." }]
+    },
+    {
+      "id": "salary-below-2026-reduced",
+      "title": "Salary below the 2026 reduced threshold (€45,934.20)",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "all": [{ "var": "apply_year", "op": "eq", "value": "2026" }, { "var": "reduced_category", "op": "truthy" }, { "var": "salary", "op": "lt", "value": 45934.2 }] },
+      "explanation": "Recent graduates and understaffed professions qualify from €45,934.20 a year in 2026.",
+      "remediation": ["Negotiate the gross salary up to at least €45,934.20."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-bmi-blue-card-salary-2026", "quote": "für das Jahr 2026 in Höhe von jährlich 45 934,20 Euro." }]
+    },
+    {
+      "id": "not-recognised",
+      "title": "No proof your degree is recognised",
+      "severity": "critical",
+      "weight": 40,
+      "when": { "var": "recognised", "op": "falsy" },
+      "explanation": "The degree must be recognised in Germany: anabin printouts for degree and university, or a Statement of Comparability.",
+      "remediation": ["Print the anabin entries for your degree and university.", "If they are not listed, apply to the German Central Office for Foreign Education for a Statement of Comparability."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "de-pk-mission-blue-card", "quote": "You hold a university degree that is recognized in Germany (either according to the anabin database or a Statement of Comparability)." }
+      ]
+    },
+    {
+      "id": "hec-missing",
+      "title": "Degree or transcripts not HEC-attested",
+      "severity": "high",
+      "weight": 30,
+      "when": { "var": "hec_both", "op": "falsy" },
+      "explanation": "Both the degree and the final transcripts must be attested by HEC.",
+      "remediation": ["Apply for HEC e-attestation for the degree and the transcripts (see the degree-documents workflow)."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "University degrees including final transcripts of record (BOTH attested by the HEC)" }]
+    },
+    {
+      "id": "licence-missing",
+      "title": "Regulated profession without a German practice licence",
+      "severity": "critical",
+      "weight": 40,
+      "when": { "all": [{ "var": "regulated", "op": "truthy" }, { "var": "licence", "op": "falsy" }] },
+      "explanation": "Regulated professions need a practice licence from the competent German authority.",
+      "remediation": ["Ask the employer which authority licenses the profession in their federal state and apply before the visa."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Only if applicable: Practice license by the competent German authority" }]
+    },
+    {
+      "id": "no-insurance",
+      "title": "No travel health insurance up to the job start",
+      "severity": "high",
+      "weight": 20,
+      "when": { "var": "insurance", "op": "falsy" },
+      "explanation": "Insurance must run from the travel date until your regular German statutory or private insurance begins.",
+      "remediation": ["Buy travel health insurance covering the gap between arrival and the first day of employment."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Travel health insurance confirmation (valid from intended travel date until begin of your regular German statutory/private health insurance)" }]
+    },
+    {
+      "id": "no-copies",
+      "title": "Missing the set of copies",
+      "severity": "medium",
+      "weight": 10,
+      "when": { "var": "copies", "op": "falsy" },
+      "explanation": "Documents are submitted in the original and with one set of copies.",
+      "remediation": ["Make one complete set of copies of every document before the appointment."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-blue-card-checklist", "quote": "Documents (in the original and one set of copies)" }]
+    }
+  ]
+}

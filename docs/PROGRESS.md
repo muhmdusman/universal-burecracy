@@ -6,18 +6,26 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 10 (74 steps) |
+| Verified workflows | 11 (84 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 39 / 41 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
-| Verbatim quotes verified | 376 / 376 |
-| Contradictions logged | 3 (official vs official) |
-| Pre-flight rules | 74 |
+| Sources in ledger (verified / total) | 43 / 45 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
+| Verbatim quotes verified | 421 / 421 |
+| Contradictions logged | 4 (official vs official) |
+| Pre-flight rules | 86 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
-| Tests | 74 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
+| Tests | 80 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 17 · EU Blue Card from Pakistan, competing routes, optional branches (2026-12-30)
+- Blue Card workflow and 12 pre-flight rules from the German Missions in Pakistan (page + PDF checklist): signed contract with an up-to-date joining date, Employer's Declaration, job description, anabin/Statement of Comparability, HEC-attested degrees and transcripts, practice licence for regulated professions, travel health insurance until German insurance starts, optional pre-approval (§ 81a / § 36 BeschV), €75 fee.
+- Salary thresholds come from the Federal Ministry of the Interior's notices in the Federal Gazette: €50,700 / €45,934.20 (2026) and €53,100 / €48,108.60 (2027). The missions' page still shows the 2025 figures (€48,300 / €43,759.80); logged as a contradiction with a clarification email. The pre-flight checks the salary against the year you apply.
+- Planner: workflows can declare `alternatives`. The Opportunity Card and the Blue Card are never planned together; the better match is planned and the other is offered as "Other route", one click to switch.
+- Scheduler: optional dead ends (licences, escalations, court) no longer set the ASAP finish date, pull their prerequisites earlier, or make a plan infeasible. The Blue Card plan finishes on 28 Feb 2027 instead of being driven by the optional licence step.
+- Costs: the headline currency is the destination's (EUR for Germany) instead of whichever raw number is larger (PKR 6,000 outranked €75).
+- New `employment` swim lane, shared lane order for blueprints and workflow pages.
 
 ### Chunk 16 · queue wave 2, example-goal gate, generated README summary (2026-12-30)
 - Queue reseeded with 43 tasks from a live search wave (study permits for NL, SE, FI, NO, IE, NZ, FR, JP; post-study work in the UK, US, Canada; EU Blue Card and recognition visas from Pakistan; India APS; IBCC attestation; UK261, SAR, CFPB disputes, EU withdrawal/guarantee/rail rights, Section 75). Every candidate URL was fetched directly, with a browser UA, through Crawl4AI and through the reader proxy; ICO, Migri, Irish Immigration Service and MoneyHelper pages are blocked on every route and are marked so.

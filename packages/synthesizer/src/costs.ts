@@ -21,7 +21,11 @@ export interface CostSummary {
   unquantified: CostLine[];
 }
 
-export function collectCosts(workflows: Workflow[], quantities: Record<string, number> = {}): CostSummary {
+/**
+ * Amounts in different currencies are never compared: `preferCurrency` (the destination's, see
+ * `Blueprint.currency`) comes first, the others follow.
+ */
+export function collectCosts(workflows: Workflow[], quantities: Record<string, number> = {}, opts: { preferCurrency?: string } = {}): CostSummary {
   const lines: CostLine[] = [];
   for (const w of workflows) {
     for (const c of w.costs) {
@@ -48,7 +52,7 @@ export function collectCosts(workflows: Workflow[], quantities: Record<string, n
   }
   return {
     lines,
-    totals: [...byCur.values()].sort((a, b) => b.spentMax + b.lockedMax - (a.spentMax + a.lockedMax)),
+    totals: [...byCur.values()].sort((a, b) => Number(b.currency === opts.preferCurrency) - Number(a.currency === opts.preferCurrency) || b.spentMax + b.lockedMax - (a.spentMax + a.lockedMax)),
     unquantified: lines.filter((l) => !l.amount),
   };
 }

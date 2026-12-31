@@ -78,6 +78,8 @@ export const en = {
   "blueprint.cycleClosedShifted": "{title}: {cycle} applications are closed for your corridor, so this plan targets the next intake ({date}).",
   "blueprint.cycleClosed": "{title}: {cycle} applications are closed for your corridor. Your chosen date falls in that cycle.",
   "blueprint.officialDeadline": "Official deadline",
+  "blueprint.otherRoute": "Other route: {title}",
+  "blueprint.switchRoute": "Plan this route instead",
   "timeline.target": "Target date",
   "timeline.mode": "Planning mode",
   "timeline.safe": "Safe (+50% buffer)",

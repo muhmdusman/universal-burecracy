@@ -41,6 +41,7 @@ function wf(id: string, steps: StepInput[], documents: Workflow["documents"] = [
     facts: [],
     costs: [],
     requires_workflows: [],
+    alternatives: [],
     steps: steps.map((s) => ({
       id: s.id,
       title: `Step ${s.id}`,
@@ -160,6 +161,20 @@ describe("schedule (backward critical path)", () => {
     const r = schedule(g, { target: "2027-10-01", today: "2027-01-01", completed: new Set(["a:passport"]) });
     expect(r.nodes.get("a:passport")!.done).toBe(true);
     expect(r.nodes.get("a:passport")!.critical).toBe(false);
+  });
+});
+
+describe("optional branches", () => {
+  it("never let an optional dead end set the finish date, the slack or the critical path", () => {
+    const w = wf("o", [{ id: "a", d: [10, 10, 10] }, { id: "b", deps: ["a"], d: [5, 5, 5] }, { id: "licence", deps: ["a"], d: [200, 200, 200] }]);
+    w.steps[2]!.optional = true;
+    const g = buildGraph([w]);
+    const s = schedule(g, { target: "2027-03-01", today: "2027-01-01", mode: "typical" });
+    expect(s.projectedFinish).toBe("2027-01-16");
+    expect(s.feasible).toBe(true);
+    expect(s.criticalPath).toEqual(["o:a", "o:b"]);
+    expect(s.nodes.get("o:licence")!.late).toBe(true);
+    expect(s.nodes.get("o:licence")!.critical).toBe(false);
   });
 });
 

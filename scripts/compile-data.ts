@@ -150,6 +150,13 @@ for (const w of workflows) {
     }
     for (const p of s.produces) if (!docIds.has(p)) warnings.push(`${where}: produces undeclared document ${p}`);
   }
+  for (const r of w.requires_workflows) if (!ids.has(r) || r === w.id) err(`workflow ${w.id}: requires unknown workflow ${r}`);
+  for (const a of w.alternatives) {
+    if (!ids.has(a) || a === w.id) err(`workflow ${w.id}: unknown alternative ${a}`);
+    // alternatives are symmetric, so neither side can be planned alongside the other
+    else if (!workflows.find((x) => x.id === a)!.alternatives.includes(w.id)) err(`workflow ${w.id}: alternative ${a} does not list ${w.id} back`);
+    if (w.requires_workflows.includes(a)) err(`workflow ${w.id}: ${a} cannot be both required and an alternative`);
+  }
   for (const f of w.facts) checkEvidence(f.evidence, `workflow ${w.id} › fact ${f.id}`, true);
   for (const c of w.costs) if (c.evidence.length) checkEvidence(c.evidence, `workflow ${w.id} › cost ${c.id}`, c.basis === "official");
   try {
