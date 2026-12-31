@@ -104,7 +104,11 @@ export function BlueprintView({ goalText, corpus, today, variant = "hero", initi
         <Stat label={bp.asap ? t("blueprint.stat.asap") : t("timeline.target")} value={formatHuman(bp.target, locale)} hint={bp.asap ? t("blueprint.stat.asapHint") : bp.targetIsDefault ? t("blueprint.stat.defaultIntake") : t("blueprint.stat.fromSentence")} />
         <Stat label={t("blueprint.stat.steps")} value={graph.nodes.size} hint={t("blueprint.stat.onCritical", { n: schedule.criticalPath.length })} />
         <Stat label={t("blueprint.stat.sources")} value={bp.sourceIds.length} hint={t("blueprint.stat.verbatim")} tone="verified" />
-        <Stat label={t("costs.upfront")} value={main ? formatMoney(main.spentMax + main.lockedMax, main.currency, locale) : "—"} hint={main && main.lockedMax ? t("blueprint.stat.parked", { amount: formatMoney(main.lockedMax, main.currency, locale) }) : costs.totals.length > 1 ? `+ ${costs.totals.length - 1}` : undefined} />
+        <Stat
+          label={t("costs.upfront")}
+          value={main ? formatMoney(main.spentMax + main.lockedMax, main.currency, locale) : costs.unquantified.length ? t("costs.varies") : "—"}
+          hint={main && main.lockedMax ? t("blueprint.stat.parked", { amount: formatMoney(main.lockedMax, main.currency, locale) }) : costs.totals.length > 1 ? `+ ${costs.totals.length - 1}` : !main && costs.unquantified.length ? t("costs.unpriced", { n: costs.unquantified.length }) : undefined}
+        />
         <Stat label={t("blueprint.stat.flags")} value={flags} hint={t("blueprint.stat.contradictions", { n: bp.contradictions.length })} tone={flags ? "caution" : "verified"} />
       </Card>
 

@@ -503,5 +503,105 @@
     "format": "html",
     "jurisdiction": "GB",
     "language": "en"
+  },
+  {
+    "id": "us-dhs-opt",
+    "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+    "title": "F-1 Optional Practical Training (OPT)",
+    "publisher": "Study in the States (U.S. Department of Homeland Security)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-uscis-i765",
+    "url": "https://www.uscis.gov/i-765",
+    "title": "I-765, Application for Employment Authorization",
+    "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-uscis-pm-practical-training",
+    "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+    "title": "USCIS Policy Manual, Volume 2, Part F, Chapter 5: Practical Training",
+    "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-cisomb-opt-tips",
+    "url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+    "title": "How F-1 Students Seeking Optional Practical Training Can Avoid Form I-765 Delays (revised January 2025)",
+    "publisher": "DHS Office of the Citizenship and Immigration Services Ombudsman",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-about",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+    "title": "Post-graduation work permit: About the PGWP",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-eligibility",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+    "title": "Post-graduation work permit: Who can apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-documents",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+    "title": "Post-graduation work permit: Get the right documents",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-apply",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+    "title": "Post-graduation work permit: How to apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-after",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/after-you-apply.html",
+    "title": "Post-graduation work permit: After you apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-help-pgwp-180",
+    "url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+    "title": "Help Centre: Can I apply for a post-graduation work permit before I get my diploma?",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
   }
 ]

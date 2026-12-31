@@ -1,14 +1,80 @@
 {
-  "generated_at": "2026-12-31T11:36:34Z",
+  "generated_at": "2026-12-31T11:49:16Z",
   "sources": {
     "ca-ircc-fees": {
       "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
       "text_sha256": "09589c53dd280bc7e447e77a150cb2135da064e3f81bbed784b69d333dda259a",
       "sha256": "2a7a0887845d9a9b47b636eda69f85156a5ab56d4e4d75dd7ddf30647535a573",
-      "verified_at": "2026-12-31T10:57:15Z",
+      "verified_at": "2026-12-31T11:48:28Z",
       "status": "verified",
       "used_by": [
+        "workflows/ca-pgwp.json",
         "workflows/ca-study-permit.json"
+      ]
+    },
+    "ca-ircc-help-pgwp-180": {
+      "url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+      "text_sha256": "f6aa6fdaacf7ea8010070ac551f7fea57f932c496eeded6dfeabf5f1e5d9c3d6",
+      "sha256": "3a4f504cf5d3c7317bd07a80921ab4f3715314a1e7406e6e9f42aab93ff39881",
+      "verified_at": "2026-12-31T11:48:30Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-about": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+      "text_sha256": "632122053a277987765f0df0a0144598b9a695527787a60db4f48caac99cbbce",
+      "sha256": "76cf920fc0e2963aae542bc28df3ff41c875114368e611869bb1c3915e7edae3",
+      "verified_at": "2026-12-31T11:48:30Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-after": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/after-you-apply.html",
+      "text_sha256": "d03c0d4592639af9ba94a2eed10e61d618a5cbafa1410dcb0cf7a6c6dc3da31c",
+      "sha256": "2601c007e4bb118f9eff608b401cc3ff82c368a0db70e2f5a0b2369a38bc27eb",
+      "verified_at": "2026-12-31T11:48:37Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-apply": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+      "text_sha256": "752355ab3b742492e6e4cff21e302054a06756aaad9e45784319d92c29f1c9f5",
+      "sha256": "fede568d500f8a16e5fa81f2ff3f8a57080712ac66bb4be02a03dac247f121d3",
+      "verified_at": "2026-12-31T11:49:16Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-documents": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+      "text_sha256": "1779be3a21c92175c8511e1d46191778994c611335bf32bec7995acc1fdbc5e1",
+      "sha256": "4cdf272f2c62725b3f585f27821f673b3454ef890a5681339784b17971441092",
+      "verified_at": "2026-12-31T11:48:33Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-eligibility": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+      "text_sha256": "85ef5c8e156175c9ca46be94c7e9370b65973ec03ebb5335bed08507e5e5fab7",
+      "sha256": "49edf0bec1637211f8c3ce0841614a57c88bd4aa69a31daffd55919be1d8ad74",
+      "verified_at": "2026-12-31T11:48:32Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
       ]
     },
     "ca-ircc-study-apply": {
@@ -470,6 +536,17 @@
         "contradictions/de-pk-official-conflicts.json"
       ]
     },
+    "us-cisomb-opt-tips": {
+      "url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+      "text_sha256": "2d0645fc1ab12a938e04160073c80f8215a80d213242fc95726e14efcdebeec2",
+      "sha256": "66b68ebdf15226e178324013c868b03254ea7146cf6cf5d7bfb04f341802e16d",
+      "verified_at": "2026-12-31T11:48:27Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    },
     "us-cms-medical-bill-rights": {
       "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
       "text_sha256": "f37dd12b244b8366a8d0e611588a5911c105379f267923174e684005efdccad7",
@@ -514,6 +591,17 @@
         "workflows/us-f1-student-visa.json"
       ]
     },
+    "us-dhs-opt": {
+      "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+      "text_sha256": "c18b765e68b6869cd6a32dc13976a0ad36a9410ab40e987a9dd9a38748b7eb78",
+      "sha256": "68b5116965bcdb328394d2369c7efe3fa2c51374173ce344e2f67ea5c175df27",
+      "verified_at": "2026-12-31T11:48:28Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    },
     "us-dhs-visa": {
       "url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
       "text_sha256": "b3e4bcb58b48cd1fd64d8222a8855f90b0e092c8bc394dda2fcb562b3513a689",
@@ -551,6 +639,28 @@
       "verified_at": "2026-12-31T11:00:41Z",
       "status": "bot_blocked_manual_check",
       "used_by": []
+    },
+    "us-uscis-i765": {
+      "url": "https://www.uscis.gov/i-765",
+      "text_sha256": "d492e0c3a7e4efe73427457f1f574a217ecbc341d3f5fb7f7eec41649cb5e8c5",
+      "sha256": "264a28211ffa7db4ef325a75d53c16bbf1525551c078cf6f140abad1dacf031c",
+      "verified_at": "2026-12-31T11:48:27Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    },
+    "us-uscis-pm-practical-training": {
+      "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+      "text_sha256": "ed206838a9153104cab78ec41ad90e76eb100e1961814be1f201e53eef41d808",
+      "sha256": "16078d1c19633efc5e968ceb9c00b47757ae95e55e85874a2afed4e0f7cf1715",
+      "verified_at": "2026-12-31T11:48:29Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
     }
   }
 }

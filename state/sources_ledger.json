@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:36:34Z",
+  "generated_at": "2026-12-31T11:49:16Z",
   "entries": [
     {
       "source_id": "ca-ircc-fees",
@@ -8,17 +8,158 @@
       "http_status": 200,
       "sha256": "2a7a0887845d9a9b47b636eda69f85156a5ab56d4e4d75dd7ddf30647535a573",
       "text_sha256": "09589c53dd280bc7e447e77a150cb2135da064e3f81bbed784b69d333dda259a",
-      "retrieved_at": "2026-12-31T10:57:15Z",
+      "retrieved_at": "2026-12-31T11:48:28Z",
       "bytes": 69318,
       "content_type": "text/html; parsed=lexbor",
       "fetch_method": "httpx",
       "verification_status": "verified",
       "confidence": 1.0,
-      "quotes_checked": 6,
-      "quotes_verified": 6,
+      "quotes_checked": 10,
+      "quotes_verified": 10,
       "verified_quotes": [
+        "8c5b6a4174ca96fc",
         "95c8f1bf47e0cd66",
-        "b75b9f96f982e640"
+        "b75b9f96f982e640",
+        "bb0e6a55cfc73e9b"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-help-pgwp-180",
+      "url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+      "final_url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+      "http_status": 200,
+      "sha256": "3a4f504cf5d3c7317bd07a80921ab4f3715314a1e7406e6e9f42aab93ff39881",
+      "text_sha256": "f6aa6fdaacf7ea8010070ac551f7fea57f932c496eeded6dfeabf5f1e5d9c3d6",
+      "retrieved_at": "2026-12-31T11:48:30Z",
+      "bytes": 352435,
+      "content_type": "text/html; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 3,
+      "quotes_verified": 3,
+      "verified_quotes": [
+        "0e73603d565c3155"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-pgwp-about",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+      "http_status": 200,
+      "sha256": "76cf920fc0e2963aae542bc28df3ff41c875114368e611869bb1c3915e7edae3",
+      "text_sha256": "632122053a277987765f0df0a0144598b9a695527787a60db4f48caac99cbbce",
+      "retrieved_at": "2026-12-31T11:48:30Z",
+      "bytes": 25271,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 7,
+      "quotes_verified": 7,
+      "verified_quotes": [
+        "216ea44dec574e28",
+        "5f9d94ae579741e5",
+        "8aa071ccf2cb0a3d",
+        "c1cda2bc310fefee"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-pgwp-after",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/after-you-apply.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/after-you-apply.html",
+      "http_status": 200,
+      "sha256": "2601c007e4bb118f9eff608b401cc3ff82c368a0db70e2f5a0b2369a38bc27eb",
+      "text_sha256": "d03c0d4592639af9ba94a2eed10e61d618a5cbafa1410dcb0cf7a6c6dc3da31c",
+      "retrieved_at": "2026-12-31T11:48:37Z",
+      "bytes": 27967,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 2,
+      "quotes_verified": 2,
+      "verified_quotes": [
+        "33207cfd21423354",
+        "6c9fb831939041dc"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-pgwp-apply",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+      "http_status": 200,
+      "sha256": "fede568d500f8a16e5fa81f2ff3f8a57080712ac66bb4be02a03dac247f121d3",
+      "text_sha256": "752355ab3b742492e6e4cff21e302054a06756aaad9e45784319d92c29f1c9f5",
+      "retrieved_at": "2026-12-31T11:49:16Z",
+      "bytes": 42725,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 9,
+      "quotes_verified": 9,
+      "verified_quotes": [
+        "224d2e3221fdf9f8",
+        "5d4fa9d954c600ef",
+        "667f50e2d6d84944",
+        "6d222b4a53a5ebbe",
+        "a465eec6176a8a55",
+        "ba20442ee6a6fb51",
+        "c1d329f381deaffd",
+        "e3939f5790000b41"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-pgwp-documents",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+      "http_status": 200,
+      "sha256": "4cdf272f2c62725b3f585f27821f673b3454ef890a5681339784b17971441092",
+      "text_sha256": "1779be3a21c92175c8511e1d46191778994c611335bf32bec7995acc1fdbc5e1",
+      "retrieved_at": "2026-12-31T11:48:33Z",
+      "bytes": 29215,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 8,
+      "quotes_verified": 8,
+      "verified_quotes": [
+        "08189b199daddc25",
+        "1398e4a831700e7a",
+        "58d18a8fd92d7e04",
+        "658a04b59e621437",
+        "bf820a1ccdcc2ba0",
+        "f85a5f9ade5c0e8b"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "ca-ircc-pgwp-eligibility",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+      "final_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+      "http_status": 200,
+      "sha256": "49edf0bec1637211f8c3ce0841614a57c88bd4aa69a31daffd55919be1d8ad74",
+      "text_sha256": "85ef5c8e156175c9ca46be94c7e9370b65973ec03ebb5335bed08507e5e5fab7",
+      "retrieved_at": "2026-12-31T11:48:32Z",
+      "bytes": 40735,
+      "content_type": "text/html;charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 8,
+      "quotes_verified": 8,
+      "verified_quotes": [
+        "14e9889ad8523720",
+        "2442a5a2d2c584e7",
+        "4b016bf622c63d46",
+        "ececb59f54f0e594"
       ],
       "failures": []
     },
@@ -1042,6 +1183,31 @@
       "failures": []
     },
     {
+      "source_id": "us-cisomb-opt-tips",
+      "url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+      "final_url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+      "http_status": 200,
+      "sha256": "66b68ebdf15226e178324013c868b03254ea7146cf6cf5d7bfb04f341802e16d",
+      "text_sha256": "2d0645fc1ab12a938e04160073c80f8215a80d213242fc95726e14efcdebeec2",
+      "retrieved_at": "2026-12-31T11:48:27Z",
+      "bytes": 174955,
+      "content_type": "application/pdf; parsed=pypdf",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 8,
+      "quotes_verified": 8,
+      "verified_quotes": [
+        "1ba5579015b6c7db",
+        "481562f589edc433",
+        "5f53c9597a1556ce",
+        "68acae3c6a5e8be3",
+        "dd5cbc6d356f7e3f",
+        "e02091b730e17911"
+      ],
+      "failures": []
+    },
+    {
       "source_id": "us-cms-medical-bill-rights",
       "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
       "final_url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
@@ -1129,6 +1295,40 @@
       "failures": []
     },
     {
+      "source_id": "us-dhs-opt",
+      "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+      "final_url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+      "http_status": 200,
+      "sha256": "68b5116965bcdb328394d2369c7efe3fa2c51374173ce344e2f67ea5c175df27",
+      "text_sha256": "c18b765e68b6869cd6a32dc13976a0ad36a9410ab40e987a9dd9a38748b7eb78",
+      "retrieved_at": "2026-12-31T11:48:28Z",
+      "bytes": 196964,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 20,
+      "quotes_verified": 20,
+      "verified_quotes": [
+        "0c43c4c40f08dcc5",
+        "100852944d80919f",
+        "3710f527cdf3eded",
+        "492b478dc483c5a2",
+        "4a1da8f991740ae9",
+        "4b0239c39542f988",
+        "4ffec28db15321b7",
+        "68156ed7d132023e",
+        "928ed44448c45482",
+        "a9fdd5def7bfbaf9",
+        "afb4b0fb22e8abc2",
+        "b68a147276b5042d",
+        "bb7617594b8813e8",
+        "d234c0d2abc6644a",
+        "df2a22c849cef3e6"
+      ],
+      "failures": []
+    },
+    {
       "source_id": "us-dhs-visa",
       "url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
       "final_url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
@@ -1208,6 +1408,51 @@
       "quotes_checked": 0,
       "quotes_verified": 0,
       "verified_quotes": [],
+      "failures": []
+    },
+    {
+      "source_id": "us-uscis-i765",
+      "url": "https://www.uscis.gov/i-765",
+      "final_url": "https://www.uscis.gov/i-765",
+      "http_status": 200,
+      "sha256": "264a28211ffa7db4ef325a75d53c16bbf1525551c078cf6f140abad1dacf031c",
+      "text_sha256": "d492e0c3a7e4efe73427457f1f574a217ecbc341d3f5fb7f7eec41649cb5e8c5",
+      "retrieved_at": "2026-12-31T11:48:27Z",
+      "bytes": 120733,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 8,
+      "quotes_verified": 8,
+      "verified_quotes": [
+        "691bf17cbee9d300",
+        "6b497a9020018eb8",
+        "6c084176288151f0",
+        "9c4fb5797ebc8309"
+      ],
+      "failures": []
+    },
+    {
+      "source_id": "us-uscis-pm-practical-training",
+      "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+      "final_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+      "http_status": 200,
+      "sha256": "16078d1c19633efc5e968ceb9c00b47757ae95e55e85874a2afed4e0f7cf1715",
+      "text_sha256": "ed206838a9153104cab78ec41ad90e76eb100e1961814be1f201e53eef41d808",
+      "retrieved_at": "2026-12-31T11:48:29Z",
+      "bytes": 200921,
+      "content_type": "text/html; charset=utf-8; parsed=lexbor",
+      "fetch_method": "httpx",
+      "verification_status": "verified",
+      "confidence": 1.0,
+      "quotes_checked": 5,
+      "quotes_verified": 5,
+      "verified_quotes": [
+        "4d7f6c1abe4db6bf",
+        "6542bca8c1585d7f",
+        "e8ade03012f6e1b2"
+      ],
       "failures": []
     }
   ]

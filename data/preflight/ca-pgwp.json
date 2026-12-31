@@ -1,0 +1,323 @@
+{
+  "id": "preflight-ca-pgwp",
+  "workflow_id": "ca-pgwp",
+  "title": "Canada PGWP: pre-flight check",
+  "last_verified": "2026-12-31",
+  "variables": [
+    {
+      "id": "dli_eligible",
+      "label": "My school and program are PGWP-eligible on the DLI list",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "program_8_months",
+      "label": "My program lasted at least 8 months (900 hours in Quebec)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "full_time",
+      "label": "I studied full-time in each semester (part-time only in the last one)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "days_since_completion",
+      "label": "Days since my school confirmed I completed the program",
+      "type": "number",
+      "min": 0,
+      "max": 400,
+      "step": 1,
+      "unit": "days",
+      "default": 20
+    },
+    {
+      "id": "study_permit_valid",
+      "label": "My study permit is still valid",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "program_type",
+      "label": "Program I completed",
+      "type": "enum",
+      "options": [
+        {
+          "value": "university",
+          "label": "University degree or other university program"
+        },
+        {
+          "value": "college",
+          "label": "College, polytechnic or other non-university program"
+        }
+      ],
+      "default": "university"
+    },
+    {
+      "id": "clb",
+      "label": "My lowest CLB/NCLC level across the four skills",
+      "type": "number",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "CLB",
+      "default": 7
+    },
+    {
+      "id": "test_recent",
+      "label": "My language test results are less than 2 years old",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "had_pgwp",
+      "label": "I already had a PGWP after an earlier program",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "passport_covers",
+      "label": "My passport is valid for the full PGWP length I expect",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "not-eligible-dli",
+      "title": "School or program not PGWP-eligible",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "dli_eligible",
+        "op": "falsy"
+      },
+      "explanation": "Graduating from a designated learning institution does not automatically make you eligible; the program must be PGWP-eligible.",
+      "remediation": [
+        "Check your school and program on the DLI list before paying the fee."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-about",
+          "quote": "Graduating from a designated learning institution (DLI) doesn’t automatically make you eligible for a PGWP."
+        }
+      ]
+    },
+    {
+      "id": "short-program",
+      "title": "Program shorter than 8 months",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "program_8_months",
+        "op": "falsy"
+      },
+      "explanation": "You need proof of full-time enrolment in a program of 8 months or longer.",
+      "remediation": [
+        "A PGWP is not available for shorter programs; check other work permit options."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-documents",
+          "quote": "proof that you were enrolled in full-time studies for a program that was 8 months or longer"
+        }
+      ]
+    },
+    {
+      "id": "not-full-time",
+      "title": "Not full-time in every semester",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "full_time",
+        "op": "falsy"
+      },
+      "explanation": "You must prove that you were enrolled in full-time studies.",
+      "remediation": [
+        "Get an official transcript and ask your school whether any part-time term was authorised (only the final semester may be part-time)."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-documents",
+          "quote": "When you apply for your PGWP, you must prove that you were enrolled in full-time studies."
+        }
+      ]
+    },
+    {
+      "id": "past-180",
+      "title": "More than 180 days since completion",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "days_since_completion",
+        "op": "gt",
+        "value": 180
+      },
+      "explanation": "The application must be made within 180 days after the school issues your final marks.",
+      "remediation": [
+        "The PGWP window has passed; get advice on other permits."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-help-pgwp-180",
+          "quote": "You have 180 days after your school issues your final marks to apply for a post-graduation work permit."
+        }
+      ]
+    },
+    {
+      "id": "permit-expired",
+      "title": "Study permit already expired",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "study_permit_valid",
+        "op": "falsy"
+      },
+      "explanation": "With an expired study permit you have up to 90 days to apply and restore your status as a student, you pay the restoration fee too, and you cannot work until the permit is approved.",
+      "remediation": [
+        "Apply within 90 days of expiry and pay the restoration fee online, attaching the receipt to the PGWP application."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-apply",
+          "quote": "If you don’t change your status to visitor and your study permit expires, you have up to 90 days after your study permit expires to apply for a PGWP"
+        },
+        {
+          "source_id": "ca-ircc-pgwp-apply",
+          "quote": "You can’t work until your work permit has been approved."
+        }
+      ]
+    },
+    {
+      "id": "language-university",
+      "title": "Language level below CLB 7 for a university program",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "all": [
+          {
+            "var": "program_type",
+            "op": "eq",
+            "value": "university"
+          },
+          {
+            "var": "clb",
+            "op": "lt",
+            "value": 7
+          }
+        ]
+      },
+      "explanation": "University graduates need CLB 7 (or NCLC 7) in all four language areas.",
+      "remediation": [
+        "Retake an approved test (CELPIP-General, IELTS General Training, PTE Core, TEF or TCF Canada) before applying."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-eligibility",
+          "quote": "with a minimum level of Canadian Language Benchmarks (CLB) 7 in English"
+        }
+      ]
+    },
+    {
+      "id": "language-college",
+      "title": "Language level below CLB 5 for a college program",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "all": [
+          {
+            "var": "program_type",
+            "op": "eq",
+            "value": "college"
+          },
+          {
+            "var": "clb",
+            "op": "lt",
+            "value": 5
+          }
+        ]
+      },
+      "explanation": "College, polytechnic and other non-university graduates need CLB 5 (or NCLC 5) in all four areas.",
+      "remediation": [
+        "Retake an approved test before applying."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-eligibility",
+          "quote": "with a minimum level of Canadian Language Benchmarks (CLB) 5 in English"
+        }
+      ]
+    },
+    {
+      "id": "old-test",
+      "title": "Language results older than 2 years",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "test_recent",
+        "op": "falsy"
+      },
+      "explanation": "Test results must be less than 2 years old when you submit the application.",
+      "remediation": [
+        "Book a new test early: results take time and the 180-day window keeps running."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-documents",
+          "quote": "Your test results must be less than 2 years old when you submit your application."
+        }
+      ]
+    },
+    {
+      "id": "second-pgwp",
+      "title": "You already had a PGWP",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "had_pgwp",
+        "op": "truthy"
+      },
+      "explanation": "A PGWP cannot be issued if you already had one after an earlier program of study.",
+      "remediation": [
+        "Look at other work permit routes; a second PGWP is not available."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-about",
+          "quote": "You can’t get a PGWP if you already had one after completing an earlier program of study."
+        }
+      ]
+    },
+    {
+      "id": "passport-short",
+      "title": "Passport expires before the PGWP would",
+      "severity": "medium",
+      "weight": 15,
+      "when": {
+        "var": "passport_covers",
+        "op": "falsy"
+      },
+      "explanation": "The work permit is only issued for the period your passport is valid; extending it later means a paper application.",
+      "remediation": [
+        "Renew your passport before applying if you can."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-pgwp-about",
+          "quote": "Your work permit will only be issued for the period your passport is valid."
+        }
+      ]
+    }
+  ]
+}

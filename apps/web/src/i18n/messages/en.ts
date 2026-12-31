@@ -79,6 +79,8 @@ export const en = {
   "blueprint.cycleClosed": "{title}: {cycle} applications are closed for your corridor. Your chosen date falls in that cycle.",
   "blueprint.officialDeadline": "Official deadline",
   "blueprint.otherRoute": "Other route: {title}",
+  "costs.varies": "varies",
+  "costs.unpriced": "{n} official cost(s) without a published amount",
   "blueprint.switchRoute": "Plan this route instead",
   "timeline.target": "Target date",
   "timeline.mode": "Planning mode",

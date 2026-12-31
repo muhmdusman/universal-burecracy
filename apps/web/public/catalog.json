@@ -4,22 +4,22 @@
   "title": "ClearPath civic graph",
   "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
   "license": "https://opensource.org/license/mit",
-  "modified": "2026-12-31T11:41:21Z",
-  "version": "61a7de127030",
+  "modified": "2026-12-31T11:50:25Z",
+  "version": "1d5f1053bae6",
   "homepage": "https://clearpath.example",
   "stats": {
-    "workflows": 12,
-    "steps": 92,
+    "workflows": 14,
+    "steps": 107,
     "opportunities": 2,
-    "preflight_rules": 96,
+    "preflight_rules": 116,
     "contradictions": 4,
     "letters": 7,
     "simulators": 1,
     "redflag_rules": 59,
     "translations": 2,
-    "sources": 50,
-    "sources_verified": 48,
-    "quotes_checked": 461
+    "sources": 60,
+    "sources_verified": 58,
+    "quotes_checked": 543
   },
   "dataset": [
     {
@@ -27,6 +27,16 @@
       "mediaType": "application/json",
       "downloadURL": "https://clearpath.example/data/corpus.json",
       "conformsTo": "https://clearpath.example/schemas/Corpus.schema.json"
+    },
+    {
+      "title": "Canada post-graduation work permit (PGWP)",
+      "identifier": "ca-pgwp",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/ca-pgwp.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "CA"
+      ]
     },
     {
       "title": "Canada study permit (applying from outside Canada)",
@@ -143,6 +153,16 @@
       "identifier": "us-f1-student-visa",
       "mediaType": "application/json",
       "downloadURL": "https://clearpath.example/data/workflows/us-f1-student-visa.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "US"
+      ]
+    },
+    {
+      "title": "US F-1 post-completion OPT (work after your degree)",
+      "identifier": "us-opt-f1",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/us-opt-f1.json",
       "modified": "2026-12-31",
       "spatial": [
         "US"

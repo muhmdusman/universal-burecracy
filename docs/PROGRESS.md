@@ -6,18 +6,24 @@ Running metrics and changelog. Updated on every pushed chunk.
 
 | Metric | Value |
 | --- | --- |
-| Verified workflows | 12 (92 steps) |
+| Verified workflows | 14 (107 steps) |
 | Verified opportunities | 2 |
-| Sources in ledger (verified / total) | 48 / 50 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
-| Verbatim quotes verified | 465 / 465 |
+| Sources in ledger (verified / total) | 58 / 60 (EUR-Lex and travel.state.gov bot-blocked; they back no claims) |
+| Verbatim quotes verified | 547 / 547 |
 | Contradictions logged | 4 (official vs official) |
-| Pre-flight rules | 96 |
+| Pre-flight rules | 116 |
 | Red-flag rules | 59 in 6 packs (12 law/official-guidance backed) |
 | Locales with UI strings | 10 / 10 (AI-translated, labelled); Urdu content packs for 2 workflows |
-| Tests | 84 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
+| Tests | 89 unit (TS, incl. one example-goal gate per workflow) + 16 Python + 21 Playwright E2E/axe |
 | Parse + plan latency | ~16 ms cold, <1 ms warm (parse 0.027 ms) |
 
 ## Changelog
+
+### Chunk 19 · Post-study work in the US (OPT) and Canada (PGWP) (2026-12-31)
+- OPT workflow and 10 pre-flight rules from Study in the States, the USCIS Form I-765 page and Policy Manual, and the CIS Ombudsman's tip sheet: eligibility (one academic year, related job, under 12 months of full-time CPT), DSO recommendation and signed I-20, Form I-765 within 30 days of the recommendation and between 90 days before and 60 days after the program end date, decision and EAD, start only on the EAD date, 10-day reporting, 90 days of unemployment at most, optional 24-month STEM extension. The 30-day clock is modelled as a freshness limit on the I-20; the I-765 fee is shown as "check manually" because USCIS publishes it only in an interactive tool.
+- PGWP workflow and 10 pre-flight rules from six IRCC pages and the fee list: PGWP-eligible DLI program of 8+ months studied full-time, 180 days from final marks, CLB 7 (university) or CLB 5 (college) results under 2 years old, CAN$155 + CAN$100, biometrics only if requested (CAN$85), working while waiting, passport-limited length, one PGWP per lifetime.
+- Parser: OPT is recognised from specific phrases ("apply for OPT", "post-completion OPT", "STEM OPT"), so "I opt for a master's" stays a study goal; "PGWP" and "post-graduation" mark post-study goals.
+- Blueprint: plans whose only costs have no published amount show "varies" instead of a dash.
 
 ### Chunk 18 · UK Graduate visa, post-study goals, ledger-derived verification dates (2026-12-31)
 - Graduate visa workflow and 10 pre-flight rules from five GOV.UK pages: apply from inside the UK on a Student/Tier 4 visa, after the provider reports completion and before the visa expires; provider with a track record of compliance; 12 months of UK study; passport and CAS reference; sponsor letter for fully funded students; £937 fee and £1,552.50–£3,105 health surcharge; ID Check app or UKVCAS; no travel outside the Common Travel Area before the decision (usually 8 weeks); eVisa.

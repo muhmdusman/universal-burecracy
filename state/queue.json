@@ -924,7 +924,7 @@
       "title": "Workflow: US F-1 Optional Practical Training (OPT)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 60,
       "retries": 0,
       "wave": 2,
@@ -947,14 +947,15 @@
           "via": "httpx",
           "checked": "2026-12-31"
         }
-      ]
+      ],
+      "notes": "Workflow + 10 pre-flight rules from Study in the States, USCIS (I-765 page, Policy Manual) and the CIS Ombudsman tip sheet; 30-day recommendation clock modelled as a document freshness limit; I-765 fee left unquantified (interactive fee schedule)"
     },
     {
       "id": "t2-ca-pgwp",
       "title": "Workflow: Canada post-graduation work permit (PGWP)",
       "tier": 2,
       "kind": "data",
-      "status": "pending",
+      "status": "verified",
       "priority": 60,
       "retries": 0,
       "wave": 2,
@@ -983,7 +984,8 @@
           "via": "httpx",
           "checked": "2026-12-31"
         }
-      ]
+      ],
+      "notes": "Workflow + 10 pre-flight rules from six IRCC pages and the fee list; CLB 7/5 language levels, 180-day window, CAN$155 + CAN$100 fees, conditional biometrics"
     },
     {
       "id": "t2-de-blue-card-pk",

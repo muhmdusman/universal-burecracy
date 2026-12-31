@@ -292,6 +292,43 @@ describe("UK Graduate visa", () => {
   });
 });
 
+describe("post-study work in the US and Canada", () => {
+  it("plans OPT for an F-1 graduate and nothing for a student who merely opts for a degree", () => {
+    const opt = assembleBlueprint(parseGoal("Pakistani student finishing a master's in New York, apply for OPT after graduation", TODAY), corpus, { today: TODAY });
+    const ids = opt.workflows.map((w) => w.id);
+    expect(ids).toContain("us-opt-f1");
+    expect(ids).not.toContain("us-f1-student-visa");
+    expect(ids).not.toContain("gb-graduate-visa");
+    // the DSO recommendation feeds the I-765 with a 30-day freshness limit
+    expect(opt.graph!.nodes.get("us-opt-f1:file-i765")!.consumes).toEqual([{ docId: "opt-i20", maxAgeDays: 30 }]);
+    const study = parseGoal("I opt for a master's in Boston, start Aug 2027", TODAY);
+    expect(study.intents).not.toContain("post_study");
+  });
+
+  it("plans the PGWP with CAN$255 and conditional biometrics", () => {
+    const bp = assembleBlueprint(parseGoal("Pakistani student graduating in Toronto → PGWP", TODAY), corpus, { today: TODAY });
+    const ids = bp.workflows.map((w) => w.id);
+    expect(ids).toContain("ca-pgwp");
+    expect(ids).not.toContain("ca-study-permit");
+    const cad = collectCosts(bp.workflows, {}, { preferCurrency: bp.currency }).totals[0]!;
+    expect([cad.currency, cad.spentMax, cad.conditionalMax]).toEqual(["CAD", 255, 85]);
+  });
+
+  it("checks the OPT clocks and the PGWP language levels", () => {
+    const opt = corpus.preflight.find((p) => p.workflow_id === "us-opt-f1")!;
+    const o = (v: Record<string, string | number | boolean>) => runPreflight(opt, { ...defaultProfile(opt), i20_signed: true, ...v }).triggered.map((r) => r.id);
+    expect(o({})).toEqual([]);
+    expect(o({ days_since_rec: 35 })).toEqual(["past-30-days"]);
+    expect(o({ days_to_end: 120 })).toEqual(["too-early"]);
+    expect(o({ days_to_end: -61 })).toEqual(["too-late"]);
+    const pg = corpus.preflight.find((p) => p.workflow_id === "ca-pgwp")!;
+    const c = (v: Record<string, string | number | boolean>) => runPreflight(pg, { ...defaultProfile(pg), ...v }).triggered.map((r) => r.id);
+    expect(c({ clb: 6 })).toEqual(["language-university"]);
+    expect(c({ program_type: "college", clb: 6 })).toEqual([]);
+    expect(c({ program_type: "college", clb: 4 })).toEqual(["language-college"]);
+  });
+});
+
 describe("example goals", () => {
   // Every workflow advertises an example sentence; that sentence must plan the workflow it belongs to.
   it.each(corpus.workflows.map((w) => [w.id, w.example_goal ?? ""] as const))("%s plans from its own example goal", (id, example) => {

@@ -72,7 +72,7 @@ export function CostPanel({ workflows, corpus, storageKey, currency }: { workflo
                   </span>
                 )}
                 <span className="w-28 text-end font-mono text-[13.5px] font-semibold tabular-nums">
-                  {l.amount ? formatMoney(l.amount.max * l.quantity, l.amount.currency, locale) : "varies"}
+                  {l.amount ? formatMoney(l.amount.max * l.quantity, l.amount.currency, locale) : t("costs.varies")}
                 </span>
               </summary>
               <div className="mt-3 space-y-2">
