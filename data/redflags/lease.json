@@ -1,0 +1,347 @@
+{
+  "id": "lease",
+  "title": "Residential leases",
+  "last_reviewed": "2026-12-30",
+  "description": "Tenancy agreements and rental contracts for flats, rooms and student housing.",
+  "detect": [
+    {
+      "re": "\\b(tenant|landlord|tenancy|lease|lessee|lessor)\\b"
+    },
+    {
+      "re": "\\brent\\b"
+    },
+    {
+      "re": "\\bpremises\\b"
+    },
+    {
+      "re": "\\bdeposit\\b"
+    }
+  ],
+  "rules": [
+    {
+      "id": "deposit-protection-missing",
+      "pack": "lease",
+      "title": "No mention of deposit protection",
+      "severity": "high",
+      "mode": "absence",
+      "patterns": [
+        {
+          "re": "\\b(tenancy\\s+)?deposit\\s+(protection|scheme)\\b"
+        },
+        {
+          "re": "\\bdeposit\\s+protection\\s+service\\b"
+        },
+        {
+          "re": "\\bmydeposits\\b"
+        },
+        {
+          "re": "\\btenancy\\s+deposit\\s+scheme\\b"
+        },
+        {
+          "re": "\\bTDS\\b"
+        },
+        {
+          "re": "\\bDPS\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [
+        {
+          "re": "\\bdeposit\\b"
+        }
+      ],
+      "window_chars": 240,
+      "explanation": "In England and Wales a deposit on an assured periodic tenancy must be put in a government-approved scheme within 30 days, and you must be told which one.",
+      "pushback": "Please confirm in writing which government-approved tenancy deposit scheme will hold my deposit, and send the required information within 30 days of receipt.",
+      "jurisdictions": [
+        "GB-ENG"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Your landlord or letting agent must put your deposit in the scheme within 30 days of getting it."
+        }
+      ]
+    },
+    {
+      "id": "non-refundable-deposit",
+      "pack": "lease",
+      "title": "Non-refundable deposit",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnon-?refundable\\b.{0,40}?\\bdeposit\\b"
+        },
+        {
+          "re": "\\bdeposit\\b.{0,40}?\\bnon-?refundable\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "A deposit is security, not a fee. 'Non-refundable' deposits are often unlawful or unfair depending on where you live.",
+      "pushback": "Please remove 'non-refundable': the deposit should be returned minus only documented, reasonable deductions for damage beyond fair wear and tear.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "deposit-return-timeline-missing",
+      "pack": "lease",
+      "title": "No deadline for returning the deposit",
+      "severity": "low",
+      "mode": "absence",
+      "patterns": [
+        {
+          "re": "\\b(return|refund|repay)\\w*\\b.{0,80}?\\bdeposit\\b.{0,80}?\\bwithin\\s+\\d+\\s+(calendar\\s+|business\\s+|working\\s+)?days"
+        },
+        {
+          "re": "\\bdeposit\\b.{0,80}?\\b(returned|refunded|repaid)\\b.{0,40}?\\bwithin\\s+\\d+"
+        }
+      ],
+      "unless": [],
+      "requires": [
+        {
+          "re": "\\bdeposit\\b"
+        }
+      ],
+      "window_chars": 240,
+      "explanation": "In England and Wales, once you agree how much you'll get back, the landlord must return it within 10 days.",
+      "pushback": "Please add: the deposit (minus agreed deductions) is returned within 10 days of agreeing the amount.",
+      "jurisdictions": [
+        "GB-ENG"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Your landlord must return your deposit within 10 days of you both agreeing how much you’ll get back."
+        }
+      ]
+    },
+    {
+      "id": "mandatory-cleaning",
+      "pack": "lease",
+      "title": "Automatic professional-cleaning charge",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(professional|mandatory|compulsory)\\s+(carpet\\s+)?cleaning\\b"
+        },
+        {
+          "re": "\\bdeduct\\w*\\b.{0,60}?\\bcleaning\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Blanket cleaning deductions charge you regardless of the state you leave the home in.",
+      "pushback": "Please replace the automatic cleaning charge with: 'Tenant returns the property in the same condition as at check-in, allowing for fair wear and tear.'",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "entry-without-notice",
+      "pack": "lease",
+      "title": "Landlord can enter without notice",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(enter|access|inspect)\\w*\\b.{0,60}?\\b(at\\s+any\\s+time|without\\s+(prior\\s+)?notice)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Unannounced entry undermines your right to quiet enjoyment of your home.",
+      "pushback": "Please add at least 24 hours' written notice for any entry except genuine emergencies.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "tenant-all-repairs",
+      "pack": "lease",
+      "title": "Tenant pays for all repairs",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\btenant\\b.{0,40}?\\b(shall|will|must|is\\s+responsible)\\b.{0,40}?\\b(all|any)\\s+repairs\\b"
+        },
+        {
+          "re": "\\brepairs?\\b.{0,40}?\\b(regardless\\s+of\\s+cause|of\\s+any\\s+kind|whatsoever)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Structural, heating, hot-water and safety repairs are normally the landlord's responsibility; shifting all repairs to you is a major red flag.",
+      "pushback": "Please limit my repair responsibility to damage caused by me or my guests beyond fair wear and tear.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "rent-increase-any-time",
+      "pack": "lease",
+      "title": "Rent can rise at any time",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(increase|raise|adjust)\\w*\\b.{0,40}?\\brent\\b.{0,60}?\\b(at\\s+any\\s+time|at\\s+(the\\s+)?landlord'?s\\s+(sole\\s+)?discretion|without\\s+notice)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Unilateral rent increases make the agreement's price meaningless.",
+      "pushback": "Please fix the rent for the term, with any later increase limited to once a year with at least one month's written notice.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "excessive-late-fee",
+      "pack": "lease",
+      "title": "Steep late-rent charges",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\blate\\s+(fee|charge|payment\\s+(fee|charge))\\b.{0,50}?\\b\\d{2,3}\\s?%"
+        },
+        {
+          "re": "\\b\\d{1,3}\\s?%\\s+(per\\s+)?(day|week)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Percentage-per-day late fees compound quickly.",
+      "pushback": "Please cap late-payment charges at a reasonable fixed amount or a modest annual interest rate.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "waiver-of-rights",
+      "pack": "lease",
+      "title": "You waive legal rights",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bwaive[sd]?\\b.{0,60}?\\b(any|all)\\s+(statutory\\s+|legal\\s+)?rights\\b"
+        },
+        {
+          "re": "\\b(tenant|you)\\s+(agrees?|accepts?)\\b.{0,40}?\\bnot\\s+to\\s+(sue|bring\\s+(any\\s+)?claim)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Contracts usually cannot remove statutory tenant protections; clauses that pretend to are a warning sign.",
+      "pushback": "Please delete the waiver: statutory rights cannot be signed away and the clause should not appear.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "early-termination-penalty",
+      "pack": "lease",
+      "title": "Penalty for leaving early",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(early\\s+termination|break\\s+(clause|fee)|terminat\\w*\\s+early)\\b.{0,80}?\\b(fee|penalty|forfeit\\w*|remaining\\s+rent)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Charging all remaining rent, or forfeiting the deposit, for early exit can far exceed the landlord's real loss.",
+      "pushback": "Please replace the penalty with: tenant pays rent until a replacement tenant moves in, plus reasonable re-letting costs.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "guarantor-unlimited",
+      "pack": "lease",
+      "title": "Unlimited guarantor liability",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bguarantor\\b.{0,100}?\\b(all|any)\\s+(sums|liabilities|amounts|obligations)\\b"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\b(limited\\s+to|capped\\s+at|not\\s+exceed)\\b"
+        }
+      ],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "An unlimited guarantee can make a parent or friend liable for other tenants' debts too.",
+      "pushback": "Please limit the guarantee to my share of the rent, capped at [X] months, for this tenancy only.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "holding-deposit",
+      "pack": "lease",
+      "title": "Holding deposit mentioned",
+      "severity": "info",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bholding\\s+deposit\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "A holding deposit does not have to be protected, but once you become a tenant it becomes a deposit that must be protected.",
+      "pushback": "Please confirm the holding deposit will be treated as part of the tenancy deposit and protected once the tenancy starts.",
+      "jurisdictions": [
+        "GB-ENG"
+      ],
+      "basis": "official_guidance",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Once you become a tenant, the holding deposit becomes a deposit, which they must protect."
+        }
+      ]
+    }
+  ],
+  "sample": "FICTIONAL SAMPLE: ASSURED PERIODIC TENANCY AGREEMENT (LONDON)\n\nThe Landlord lets the premises at Flat 4 to the Tenant. Rent is £1,200 per calendar month.\n\nDeposit: The Tenant pays a deposit of £1,200 on signing. The deposit is non-refundable if the Tenant leaves within the first six months.\n\nRepairs: The Tenant shall be responsible for all repairs to the premises regardless of cause.\n\nAccess: The Landlord may enter the premises at any time to inspect.\n\nCleaning: A mandatory professional cleaning charge of £250 will be deducted from the deposit at the end of the tenancy.\n\nRent review: The Landlord may increase the rent at the landlord's sole discretion.\n\nLate payment: A late fee of 10% per day applies to overdue rent.\n\nThe Tenant agrees to waive any statutory rights to the extent permitted.\n\nEarly termination: If the Tenant terminates early, the full remaining rent is payable as a penalty."
+}

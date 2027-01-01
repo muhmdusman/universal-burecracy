@@ -1,0 +1,1670 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-31",
+  "policy": {
+    "reseed_when_pending_below": 25,
+    "reseed_batch_size": 40
+  },
+  "cursors": {
+    "tier1": 2,
+    "tier2": 2,
+    "tier3": 2,
+    "tier4": 2
+  },
+  "tasks": [
+    {
+      "id": "c1-scaffold",
+      "title": "Monorepo scaffold, MIT license, state files, design tokens, Watermelon components",
+      "tier": 0,
+      "kind": "infra",
+      "status": "verified",
+      "priority": 100,
+      "retries": 0
+    },
+    {
+      "id": "c1-dag-engine",
+      "title": "DAG engine: topo bundling, cycle detection, backward CPM, expiry collisions, layout, ICS + tests",
+      "tier": 0,
+      "kind": "engine",
+      "status": "verified",
+      "priority": 100,
+      "retries": 0
+    },
+    {
+      "id": "c2-pipeline",
+      "title": "Python pipeline: discovery seeds, crawl (httpx + Crawl4AI fallback), parse (Docling + fallbacks), verify quotes, ledger",
+      "tier": 0,
+      "kind": "pipeline",
+      "status": "verified",
+      "priority": 98,
+      "retries": 0
+    },
+    {
+      "id": "c2-wf-erasmus",
+      "title": "Workflow: Erasmus Mundus Joint Masters scholarship (EMJM) with verified quotes",
+      "tier": 1,
+      "kind": "data",
+      "status": "verified",
+      "priority": 97,
+      "retries": 0
+    },
+    {
+      "id": "c2-wf-de-student-visa",
+      "title": "Workflow: Germany national student visa from Pakistan (German Missions in Pakistan)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 97,
+      "retries": 0
+    },
+    {
+      "id": "c2-wf-pk-attestation",
+      "title": "Workflow: Pakistan degree attestation chain (HEC -> MOFA apostille)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 97,
+      "retries": 0
+    },
+    {
+      "id": "c2-compile",
+      "title": "Data compiler: Zod validation, corpus.json, shards, catalog.json, llms.txt, openapi.json, freshness manifest",
+      "tier": 0,
+      "kind": "compile",
+      "status": "verified",
+      "priority": 96,
+      "retries": 0
+    },
+    {
+      "id": "f1-synthesizer",
+      "title": "Feature 1: deterministic Life-Goal Synthesizer hero (parser + blueprint assembly)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 95,
+      "retries": 0
+    },
+    {
+      "id": "f2-constellation",
+      "title": "Feature 2: pan/zoom Bureaucracy Constellation DAG explorer",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 95,
+      "retries": 0
+    },
+    {
+      "id": "f3-timeline",
+      "title": "Feature 3: backward critical-path timeline + expiry warnings + .ics export",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 94,
+      "retries": 0
+    },
+    {
+      "id": "f4-preflight",
+      "title": "Feature 4: rejection pre-flight simulator with rule packs",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 93,
+      "retries": 0
+    },
+    {
+      "id": "f6-xray",
+      "title": "Feature 6: zero-upload Document X-Ray (Web Worker + pdf.js) with 6 rule packs",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 93,
+      "retries": 0
+    },
+    {
+      "id": "f8-costs",
+      "title": "Feature 8: hidden cost engine (JS calculator + DuckDB-Wasm SQL over Parquet)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 90,
+      "retries": 0,
+      "notes": "DuckDB-Wasm SQL explorer over Parquet (self-hosted + jsDelivr fallback), presets; blueprint cost panel"
+    },
+    {
+      "id": "f7-contradictions",
+      "title": "Feature 7: contradiction radar (side-by-side verbatim, hashes, clarification email)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "in_progress",
+      "priority": 90,
+      "retries": 0,
+      "notes": "Radar page + side-by-side cards shipped; more mining waves pending"
+    },
+    {
+      "id": "f9-search",
+      "title": "Feature 9: Cmd+K triple-layer search (actions + Orama fuzzy/concept vectors + Pagefind)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 88,
+      "retries": 0,
+      "notes": "Quick actions + Orama fuzzy + int8 concept vectors (RRF) + Pagefind; 3 E2E tests"
+    },
+    {
+      "id": "f10-letters",
+      "title": "Feature 10: letter studio (react-hook-form + zod, signature pad, print, citation QR)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 88,
+      "retries": 0,
+      "notes": "6 templates (GB deposit, GB late payment, US insurance appeal, US bill dispute, DE late-arrival request, DE cover letter); rhf+zod, signature, print, QR"
+    },
+    {
+      "id": "f5-simulators",
+      "title": "Feature 5: portal flight simulators (annotated non-submitting mock forms)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 86,
+      "retries": 0,
+      "notes": "German Consular Services Portal (study): 6 screens, 14 traps, 11 official-quote backed"
+    },
+    {
+      "id": "f11-registers",
+      "title": "Feature 11: three-register switch (ELI15 / Standard / Verbatim) + translated packs",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 85,
+      "retries": 0,
+      "notes": "3-register switch shipped; translated packs pending"
+    },
+    {
+      "id": "f12-audio",
+      "title": "Feature 12: audio walkthrough (Web Speech API + waveform scrubber)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 80,
+      "retries": 0,
+      "notes": "Waveform-scrub adaptation: steps as bar clusters, drag/keyboard scrub, Web Speech narration in the active register"
+    },
+    {
+      "id": "f13-vault",
+      "title": "Feature 13: offline vault (service worker, local persistence, QR beam sync)",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 82,
+      "retries": 0,
+      "notes": "SW (network-first pages, cache-first engines, SWR data), corridor packs via MessageChannel, plan registry, QR beam incl. progress, install prompt, erase-all; offline E2E"
+    },
+    {
+      "id": "f14-open-graph",
+      "title": "Feature 14: llms.txt, openapi.json, catalog.json, Parquet downloads, MCP server, freshness workflow",
+      "tier": 0,
+      "kind": "feature",
+      "status": "verified",
+      "priority": 84,
+      "retries": 0,
+      "notes": "llms.txt, openapi.json, catalog.json, JSON Schemas, Parquet, MCP server (6 tools, stdio-tested), weekly freshness workflow + issue script, CI workflow"
+    },
+    {
+      "id": "i18n-ui",
+      "title": "Translate UI strings into ur, ar, es, fr, tr, de, zh, pt, hi",
+      "tier": 0,
+      "kind": "i18n",
+      "status": "verified",
+      "priority": 78,
+      "retries": 0,
+      "notes": "153-168 UI keys in ur, ar, es, fr, tr, de, zh, pt, hi (AI-translated, labelled); RTL font stack fixed"
+    },
+    {
+      "id": "i18n-content",
+      "title": "Translate ELI15/Standard registers for every workflow into 9 locales",
+      "tier": 0,
+      "kind": "i18n",
+      "status": "in_progress",
+      "priority": 70,
+      "retries": 0,
+      "notes": "Urdu registers for the two Pakistan corridor workflows shipped; remaining locales/workflows pending"
+    },
+    {
+      "id": "qa-e2e",
+      "title": "Playwright E2E + axe audits + screenshots (1440/768/390, light/dark/RTL)",
+      "tier": 0,
+      "kind": "qa",
+      "status": "in_progress",
+      "priority": 80,
+      "retries": 0,
+      "notes": "13 Playwright tests (synthesizer, X-Ray incl. PDF upload + zero external requests, keyboard tabs, axe on 6 pages) pass; visual suite via scripts/screenshots.mjs"
+    },
+    {
+      "id": "qa-links",
+      "title": "Link-integrity checker over every source URL and internal link",
+      "tier": 0,
+      "kind": "qa",
+      "status": "verified",
+      "priority": 75,
+      "retries": 0,
+      "notes": "scripts/check-links.mjs: 1263 internal links OK (CI-gated); external check classifies ok/blocked/unreachable/broken"
+    },
+    {
+      "id": "t1-chevening",
+      "title": "Opportunity: Chevening Scholarships (UK)",
+      "tier": 1,
+      "kind": "data",
+      "status": "verified",
+      "priority": 70,
+      "retries": 0,
+      "notes": "Workflow + opportunity + 11 pre-flight rules from 5 chevening.org pages (2027/28 cycle); closed-for-PK status, 8 Jul 2027 offer deadline; flaky host recovered via retries"
+    },
+    {
+      "id": "t1-daad-epos",
+      "title": "Opportunity: DAAD EPOS / Development-related postgraduate courses",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 72,
+      "retries": 0
+    },
+    {
+      "id": "t1-fulbright-pk",
+      "title": "Opportunity: Fulbright (USEFP Pakistan)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 65,
+      "retries": 0
+    },
+    {
+      "id": "t1-mext",
+      "title": "Opportunity: MEXT Japanese Government Scholarship",
+      "tier": 1,
+      "kind": "data",
+      "status": "verified",
+      "priority": 62,
+      "retries": 0,
+      "seed_sources": [
+        {
+          "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+          "reachable": "ok",
+          "via": "crawl4ai",
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "Opportunity + workflow + 9 pre-flight rules from the Embassy of Japan in Pakistan (Crawl4AI), Study in Japan and the 2027 MEXT guidelines; 2027 round closed (26 May 2026), plan shifts to the 2028 intake"
+    },
+    {
+      "id": "t1-gks",
+      "title": "Opportunity: Global Korea Scholarship (GKS)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 62,
+      "retries": 0
+    },
+    {
+      "id": "t1-stipendium-hungaricum",
+      "title": "Opportunity: Stipendium Hungaricum",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t1-turkiye-burslari",
+      "title": "Opportunity: Turkiye Burslari",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t1-commonwealth",
+      "title": "Opportunity: Commonwealth Master's Scholarships",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 58,
+      "retries": 0,
+      "seed_sources": [
+        {
+          "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t1-gates-cambridge",
+      "title": "Opportunity: Gates Cambridge",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0
+    },
+    {
+      "id": "t1-eiffel",
+      "title": "Opportunity: Eiffel Excellence Scholarship (France)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0
+    },
+    {
+      "id": "t1-swiss-excellence",
+      "title": "Opportunity: Swiss Government Excellence Scholarships",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 52,
+      "retries": 0
+    },
+    {
+      "id": "t1-australia-awards",
+      "title": "Opportunity: Australia Awards Scholarships",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0
+    },
+    {
+      "id": "t1-csc",
+      "title": "Opportunity: Chinese Government Scholarship (CSC)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0
+    },
+    {
+      "id": "t1-knight-hennessy",
+      "title": "Opportunity: Knight-Hennessy Scholars",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0
+    },
+    {
+      "id": "t1-rhodes",
+      "title": "Opportunity: Rhodes Scholarship",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0
+    },
+    {
+      "id": "t1-vanier",
+      "title": "Opportunity: Vanier CGS (Canada)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 40,
+      "retries": 0
+    },
+    {
+      "id": "t2-uk-student-visa",
+      "title": "Workflow: UK Student visa (gov.uk) incl. financial evidence 28-day rule",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 74,
+      "retries": 0,
+      "notes": "GOV.UK student visa, TB test, IHS; 28-day/31-day funds rule and 6-month TB validity drive real expiry collisions; opens_days_before_target"
+    },
+    {
+      "id": "t2-us-f1",
+      "title": "Workflow: US F-1 student visa (DS-160, SEVIS I-901, interview)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 70,
+      "retries": 0,
+      "notes": "DHS Study in the States (4 pages) + ICE fee page: SEVP school, financial ability, signed I-20, $350 SEVIS fee + receipt, embassy application, interview; travel.state.gov bot_blocked_manual_check (Cloudflare 403)"
+    },
+    {
+      "id": "t2-ca-study-permit",
+      "title": "Workflow: Canada study permit (IRCC)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 66,
+      "retries": 0,
+      "notes": "IRCC (5 pages): DLI/LOA, PAL/CAQ, CAN$23,448 from 1 Sep 2026, 6-month statements, $150 + $85; 7 pre-flight rules"
+    },
+    {
+      "id": "t2-de-blocked-account",
+      "title": "Workflow: Germany blocked account (Sperrkonto) opening",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 72,
+      "retries": 0,
+      "seed_sources": [
+        {
+          "url": "https://www.auswaertiges-amt.de/en/visa-service/visabestimmungen-node/sperrkonto-seite",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-de-opportunity-card",
+      "title": "Workflow: Germany Opportunity Card (Chancenkarte)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 60,
+      "retries": 0,
+      "notes": "Workflow + 6 pre-flight rules from the German Missions in Pakistan page and PDF checklist (anabin/Statement of Comparability, HEC-attested degrees, English and/or German certificates, EUR 1,027/month + EUR 500 return, EUR 75 fee); make-it-in-germany.com is a JS shell that Crawl4AI could not render, so points and language levels are not claimed"
+    },
+    {
+      "id": "t2-de-anmeldung",
+      "title": "Workflow: Germany arrival: Anmeldung, residence permit, health insurance",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 64,
+      "retries": 0
+    },
+    {
+      "id": "t2-schengen-tourist",
+      "title": "Workflow: Schengen short-stay visa",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0,
+      "seed_sources": [
+        {
+          "url": "https://pakistan.diplo.de/pk-en/service/visa-shortterm-1673126",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-au-student",
+      "title": "Workflow: Australia Student visa (subclass 500)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0,
+      "seed_sources": [
+        {
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://immi.homeaffairs.gov.au/Visa-subsite/files/changes-to-student-visa-applications-factsheet.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-kr-d2",
+      "title": "Workflow: South Korea D-2 student visa",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0
+    },
+    {
+      "id": "t2-tr-residence",
+      "title": "Workflow: Turkiye student residence permit",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 40,
+      "retries": 0
+    },
+    {
+      "id": "t3-uk-deposit",
+      "title": "Workflow + letter: England tenancy deposit dispute (TDP schemes, gov.uk)",
+      "tier": 3,
+      "kind": "data",
+      "status": "verified",
+      "priority": 76,
+      "retries": 0
+    },
+    {
+      "id": "t3-eu261",
+      "title": "Workflow + letter: EU261 flight delay/cancellation compensation",
+      "tier": 3,
+      "kind": "data",
+      "status": "verified",
+      "priority": 60,
+      "retries": 0,
+      "notes": "Your Europe workflow (6 steps, 6 facts), 7 pre-flight rules, claim letter; EUR-Lex recorded as bot_blocked_manual_check (202 challenge)"
+    },
+    {
+      "id": "t3-freelance-redflags",
+      "title": "Red-flag pack: freelance/remote contractor contracts",
+      "tier": 3,
+      "kind": "rules",
+      "status": "verified",
+      "priority": 78,
+      "retries": 0
+    },
+    {
+      "id": "t3-lease-redflags",
+      "title": "Red-flag pack: residential leases",
+      "tier": 3,
+      "kind": "rules",
+      "status": "verified",
+      "priority": 78,
+      "retries": 0
+    },
+    {
+      "id": "t3-job-offer-redflags",
+      "title": "Red-flag pack: job offers, equity, non-competes",
+      "tier": 3,
+      "kind": "rules",
+      "status": "verified",
+      "priority": 70,
+      "retries": 0
+    },
+    {
+      "id": "t3-bond-redflags",
+      "title": "Red-flag pack: scholarship return-of-service bonds",
+      "tier": 3,
+      "kind": "rules",
+      "status": "verified",
+      "priority": 68,
+      "retries": 0
+    },
+    {
+      "id": "t3-insurance-redflags",
+      "title": "Red-flag pack: health insurance denials",
+      "tier": 3,
+      "kind": "rules",
+      "status": "verified",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t3-medical-bill-redflags",
+      "title": "Red-flag pack: medical bills (duplicate charges, unbundling)",
+      "tier": 3,
+      "kind": "rules",
+      "status": "verified",
+      "priority": 58,
+      "retries": 0
+    },
+    {
+      "id": "t3-us-dot-refunds",
+      "title": "Workflow + letter: US DOT airline refund rule",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0,
+      "seed_sources": [
+        {
+          "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds",
+          "reachable": "ok",
+          "via": "crawl4ai",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.6",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.federalregister.gov/documents/2026/07/07/2026-13675/airline-refunds-and-other-consumer-protections",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-nomad-visas",
+      "title": "Long tail: digital nomad visa comparisons",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 30,
+      "retries": 0
+    },
+    {
+      "id": "t4-more-locales",
+      "title": "Long tail: add more locales (bn, id, fa, ru, sw)",
+      "tier": 4,
+      "kind": "i18n",
+      "status": "pending",
+      "priority": 25,
+      "retries": 0
+    },
+    {
+      "id": "audit-contradictions",
+      "title": "Adversarial contradiction sweep across HTML vs PDF sources",
+      "tier": 0,
+      "kind": "audit",
+      "status": "verified",
+      "priority": 74,
+      "retries": 0
+    },
+    {
+      "id": "audit-reverify",
+      "title": "Re-verify all quotes against fresh snapshots; refresh ledger hashes",
+      "tier": 0,
+      "kind": "audit",
+      "status": "pending",
+      "priority": 60,
+      "retries": 0
+    },
+    {
+      "id": "t2-uk-student-visa-collisions",
+      "title": "UK Student visa: 28-day funds rule + 31-day statement age (real expiry-collision data)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 79,
+      "retries": 0,
+      "notes": "GOV.UK student visa, TB test, IHS; 28-day/31-day funds rule and 6-month TB validity drive real expiry collisions; opens_days_before_target"
+    },
+    {
+      "id": "t2-nl-student-residence",
+      "title": "Workflow: Netherlands student residence permit (IND, recognised sponsor)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 58,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ind.nl/en/income-requirements-study",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ind.nl/en/required-amounts-income-requirements",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-se-study-permit",
+      "title": "Workflow: Sweden residence permit for higher education (Migrationsverket)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 52,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-fi-study-permit",
+      "title": "Workflow: Finland residence permit for studies (Migri)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 30,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://migri.fi/en/income-requirement-for-students",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "every seed source is bot-blocked on all fetch routes; find another official source or record bot_blocked_manual_check"
+    },
+    {
+      "id": "t2-no-study-permit",
+      "title": "Workflow: Norway study permit (UDI)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.udi.no/en/want-to-apply/studies/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-ie-study-visa",
+      "title": "Workflow: Ireland long-term study visa + Stamp 2 (ISD)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 56,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/what-are-my-study-visa-options/how-to-apply-for-long-term-study-visa/",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.irishimmigration.ie/reminder-on-student-finance-requirements-from-30-june-2025/",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://assets.ireland.ie/documents/V2__Study_visa_checklist_English__16052025.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-nz-student-visa",
+      "title": "Workflow: New Zealand Fee Paying Student Visa (INZ)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 48,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-fr-vls-ts",
+      "title": "Workflow: France long-stay student visa (VLS-TS) from Pakistan + online validation",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 57,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231?lang=en",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.pakistan.campusfrance.org/apply-to-long-stay-french-student-visa",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.campusfrance.org/en/how-to-validate-your-long-stay-visa-visa-long-sejour-upon-your-arrival-in-france",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-jp-student-visa",
+      "title": "Workflow: Japan student visa via Certificate of Eligibility (MOFA + Embassy in Pakistan)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.mofa.go.jp/j_info/visit/visa/long/visa6.html",
+          "reachable": "ok",
+          "via": "crawl4ai",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.pk.emb-japan.go.jp/itpr_ja/VisaInfo.html",
+          "reachable": "ok",
+          "via": "crawl4ai",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-gb-graduate-visa",
+      "title": "Workflow: UK Graduate visa after a Student visa",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 62,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.gov.uk/graduate-visa",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/graduate-visa/eligibility",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/graduate-visa/how-much-it-costs",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/graduate-visa/apply",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "Workflow + 10 pre-flight rules from five GOV.UK guide pages; 2-year vs 18-month length cliff on 1 Jan 2027; Chevening return commitment checked with the Chevening eligibility quote"
+    },
+    {
+      "id": "t2-us-opt",
+      "title": "Workflow: US F-1 Optional Practical Training (OPT)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 60,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "Workflow + 10 pre-flight rules from Study in the States, USCIS (I-765 page, Policy Manual) and the CIS Ombudsman tip sheet; 30-day recommendation clock modelled as a document freshness limit; I-765 fee left unquantified (interactive fee schedule)"
+    },
+    {
+      "id": "t2-ca-pgwp",
+      "title": "Workflow: Canada post-graduation work permit (PGWP)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 60,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "Workflow + 10 pre-flight rules from six IRCC pages and the fee list; CLB 7/5 language levels, 180-day window, CAN$155 + CAN$100 fees, conditional biometrics"
+    },
+    {
+      "id": "t2-de-blue-card-pk",
+      "title": "Workflow: Germany EU Blue Card from Pakistan (German Missions)",
+      "tier": 2,
+      "kind": "data",
+      "status": "verified",
+      "priority": 63,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://pakistan.diplo.de/pk-en/service/4-work-jobseeker-1676106",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "Workflow + 12 pre-flight rules from the German Missions page and PDF checklist; 2026/2027 salary thresholds from the BMI notices in the Federal Gazette (the missions page still shows 2025 figures, logged as a contradiction)"
+    },
+    {
+      "id": "t2-de-vocational-jobseeker-pk",
+      "title": "Workflow: Germany job-seeking for skilled workers with vocational qualification (PK)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 46,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://pakistan.diplo.de/resource/blob/2632956/8994097d3b811868a140431fc0ee353a/skilled-workers-with-vocational-qualification-data.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-de-recognition-measure-pk",
+      "title": "Workflow: Germany visa for a recognition measure (A2 German, HEC-attested diploma)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 47,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://pakistan.diplo.de/resource/blob/2635190/5016b8447b6eaefd6fdee29401c1f711/recognition-measure-for-a-foreign-qualification-1--data.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-in-aps-germany",
+      "title": "Workflow: India APS certificate before a German student visa",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 61,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://aps-india.de/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://aps-india.de/aps-process/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://aps-india.de/faqs/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://aps-india.de/wp-content/uploads/2026/11/Leaflet_BA-Graduates_English-1.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-pk-ibcc-attestation",
+      "title": "Workflow: IBCC attestation and equivalence of school certificates (PK)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 59,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://ibcc.edu.pk/attestation/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ibcc.edu.pk/attestation/rules-for-attestation/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ibcc.edu.pk/equivalence-application-process/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://attestation.ibcc.edu.pk/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-pk-police-certificate",
+      "title": "Workflow: Pakistani police character certificate for visa files (by province, from abroad)",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 44,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.pakconsulate.ca/police-character-certificate",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.pakistan.org.au/police-character-certificate/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://npb.gov.pk/cpcc/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t2-de-sperrkonto-unblocking",
+      "title": "Evidence: unblocking a German blocked account after refusal or departure",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 42,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://colombo.diplo.de/lk-en/service/2702770-2702770",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://kathmandu.diplo.de/np-en/sperrkonto-388600",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-uk261-flight-claim",
+      "title": "Workflow + letter: UK261 flight delay/cancellation claim (CAA)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 58,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.caa.co.uk/passengers/resolving-travel-problems/delays-and-cancellations/delays",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.caa.co.uk/passengers/resolving-travel-problems/delays-and-cancellations/making-a-claim",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/making-a-claim/am-i-entitled-to-compensation/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-uk-sar",
+      "title": "Workflow + letter: UK subject access request (ICO)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 55,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.gov.uk/data-protection/find-out-what-data-an-organisation-has-about-you",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request/what-to-expect-after-making-a-subject-access-request/",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-us-credit-report-dispute",
+      "title": "Workflow + letter: US credit report error dispute (CFPB)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 54,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/documents/999/092016_cfpb__CreditReportingSampleLetter.pdf",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-us-debt-validation",
+      "title": "Workflow + letter: US debt collection dispute within 30 days (CFPB)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 53,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/what-information-does-a-debt-collector-have-to-give-me-about-the-debt-en-331/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-still-collect-a-debt-after-ive-disputed-it-en-338/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-eu-withdrawal",
+      "title": "Workflow + letter: EU 14-day right of withdrawal for online purchases",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 56,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-eu-guarantee",
+      "title": "Workflow + letter: EU legal guarantee for faulty goods",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 52,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_en.htm",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-eu-rail-rights",
+      "title": "Workflow + letter: EU rail passenger rights (delay compensation)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 50,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_en.htm",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-uk-section75",
+      "title": "Workflow + letter: UK Section 75 and chargeback claims",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 51,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.moneyhelper.org.uk/en/everyday-money/credit/how-youre-protected-when-you-pay-by-card",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/goods-services-bought-credit",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-uk-small-claims",
+      "title": "Workflow: UK money claim online (small claims) as the dispute fallback",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 47,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.gov.uk/make-court-claim-for-money",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.gov.uk/make-court-claim-for-money/court-fees",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-uk-refunds-cra",
+      "title": "Rules: UK Consumer Rights Act returns and refunds (GOV.UK)",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 46,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.gov.uk/accepting-returns-and-giving-refunds",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t1-si-global-professionals",
+      "title": "Opportunity: Swedish Institute Scholarships for Global Professionals (eligible-country check)",
+      "tier": 1,
+      "kind": "data",
+      "status": "pending",
+      "priority": 48,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-es-telework-visa",
+      "title": "Long tail: Spain international telework (digital nomad) visa",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 35,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.inclusion.gob.es/documents/d/unidadgrandesempresas/digital-nomad-faqs-english",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        },
+        {
+          "url": "https://www.exteriores.gob.es/Embajadas/dublin/en/ServiciosConsulares/Paginas/Consular/Digital-Nomad-Visa.aspx",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-se-look-for-work",
+      "title": "Long tail: Sweden permit to look for work or start a business",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 32,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-se-post-study-work",
+      "title": "Long tail: Sweden permit to seek work after studies",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 33,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-fr-job-search-aps",
+      "title": "Long tail: France job-search / company-creation permit after a French degree",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 31,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-gb-skilled-worker",
+      "title": "Long tail: UK Skilled Worker visa",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 34,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.gov.uk/skilled-worker-visa",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-gb-standard-visitor",
+      "title": "Long tail: UK Standard Visitor visa",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 30,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.gov.uk/standard-visitor",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-ca-visitor-visa",
+      "title": "Long tail: Canada visitor visa (TRV)",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 30,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t4-schengen-common-rules",
+      "title": "Long tail: Schengen visa common rules (EU Home Affairs)",
+      "tier": 4,
+      "kind": "data",
+      "status": "pending",
+      "priority": 36,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "qa-readme-corpus",
+      "title": "Docs: refresh README corpus summary and PR body from compiled metrics",
+      "tier": 0,
+      "kind": "docs",
+      "status": "verified",
+      "priority": 66,
+      "retries": 0,
+      "wave": 2,
+      "notes": "README corpus block generated by compile-data.ts between markers; PR body refreshed"
+    },
+    {
+      "id": "i18n-ar-packs",
+      "title": "i18n: Arabic content packs for the Opportunity Card and German student visa",
+      "tier": 0,
+      "kind": "i18n",
+      "status": "pending",
+      "priority": 45,
+      "retries": 0,
+      "wave": 2
+    },
+    {
+      "id": "qa-workflow-coverage-test",
+      "title": "QA: every workflow's example_goal must plan that workflow (gate test)",
+      "tier": 0,
+      "kind": "test",
+      "status": "verified",
+      "priority": 64,
+      "retries": 0,
+      "wave": 2,
+      "notes": "it.each over every workflow; caught pk-degree-documents-abroad not planning from \"get my degree attested\" (verb forms added to intents)"
+    },
+    {
+      "id": "t2-ie-irp-registration",
+      "title": "Workflow: Ireland IRP registration and Stamp 2 conditions after arrival",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 23,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.irishimmigration.ie/registering-your-immigration-permission/information-on-registering/immigration-permission-stamps/",
+          "reachable": "bot_blocked",
+          "via": null,
+          "checked": "2026-12-31"
+        }
+      ],
+      "notes": "every seed source is bot-blocked on all fetch routes; find another official source or record bot_blocked_manual_check"
+    },
+    {
+      "id": "t2-nz-funds-transfer-scheme",
+      "title": "Evidence: New Zealand Funds Transfer Scheme for maintenance funds",
+      "tier": 2,
+      "kind": "data",
+      "status": "pending",
+      "priority": 40,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://www.immigration.govt.nz/study/study-visas/funds-transfer-scheme/",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "t3-ca-debt-collectors",
+      "title": "Rules: California debt collector protections (state AG) on top of the federal rule",
+      "tier": 3,
+      "kind": "data",
+      "status": "pending",
+      "priority": 41,
+      "retries": 0,
+      "wave": 2,
+      "seed_sources": [
+        {
+          "url": "https://oag.ca.gov/consumers/general/debt-collectors",
+          "reachable": "ok",
+          "via": "httpx",
+          "checked": "2026-12-31"
+        }
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "wave": 2,
+      "date": "2026-12-31",
+      "method": "live web search + HTTP probe of every candidate URL (direct, browser UA, Crawl4AI, reader proxy)",
+      "tasks_added": 43
+    }
+  ]
+}

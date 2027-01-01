@@ -1,0 +1,109 @@
+{
+  "id": "preflight-erasmus-mundus-joint-masters",
+  "workflow_id": "erasmus-mundus-joint-masters",
+  "title": "Erasmus Mundus Joint Masters: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "degree_status",
+      "label": "My bachelor's degree",
+      "type": "enum",
+      "default": "final_year",
+      "options": [
+        { "value": "completed", "label": "Completed" },
+        { "value": "final_year", "label": "In final year" },
+        { "value": "earlier_year", "label": "Not yet in final year" },
+        { "value": "none_equivalent", "label": "No degree, but recognised equivalent learning" }
+      ]
+    },
+    { "id": "graduates_before_start", "label": "I will graduate before the programme starts", "type": "boolean", "default": true },
+    { "id": "programme_offers_scholarship", "label": "My shortlisted programme still offers EMJM scholarships this cycle", "type": "boolean", "default": true },
+    { "id": "application_month", "label": "Month I plan to submit", "type": "enum", "default": "dec", "options": [
+      { "value": "sep", "label": "September" }, { "value": "oct", "label": "October" }, { "value": "nov", "label": "November" },
+      { "value": "dec", "label": "December" }, { "value": "jan", "label": "January" }, { "value": "feb", "label": "February" },
+      { "value": "mar", "label": "March or later" }
+    ] },
+    { "id": "programmes_applied", "label": "Number of programmes I apply to", "type": "number", "min": 1, "max": 3, "step": 1, "default": 1 },
+    { "id": "lives_in_mobility_country", "label": "I currently live in one of the programme's study countries", "type": "boolean", "default": false },
+    { "id": "high_demand_nationality", "label": "My nationality is heavily represented among applicants", "type": "boolean", "default": false }
+  ],
+  "rules": [
+    {
+      "id": "not-final-year",
+      "title": "Not eligible yet: you need a first degree or be in final year",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "var": "degree_status", "op": "eq", "value": "earlier_year" },
+      "explanation": "Applicants must hold a bachelor's degree or be in the last year of bachelor studies.",
+      "remediation": ["Apply in the cycle that opens during your final year."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-erasmus-emjm-students", "quote": "have a bachelor’s degree (first degree), or be in your last year of bachelor studies" }]
+    },
+    {
+      "id": "graduation-after-start",
+      "title": "Graduation after the programme start date",
+      "severity": "critical",
+      "weight": 40,
+      "when": { "var": "graduates_before_start", "op": "falsy" },
+      "explanation": "Final-year applicants must graduate before the master's programme starts.",
+      "remediation": ["Ask your university for the exact result date in writing; if it is after the start date, target the next intake."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-erasmus-emjm-students", "quote": "graduate before the master’s programme starts" }]
+    },
+    {
+      "id": "equivalence-needs-recognition",
+      "title": "Equivalent learning must be officially recognised",
+      "severity": "medium",
+      "weight": 15,
+      "when": { "var": "degree_status", "op": "eq", "value": "none_equivalent" },
+      "explanation": "A bachelor's-equivalent level of learning is accepted only if officially recognised under the degree-awarding country's legislation and practice.",
+      "remediation": ["Ask the consortium which recognition document they accept before applying."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-erasmus-emjm-students", "quote": "This must be officially recognised, according to national legislation and practices, in the degree awarding country." }]
+    },
+    {
+      "id": "no-scholarship-programme",
+      "title": "Programme may not offer scholarships",
+      "severity": "high",
+      "weight": 25,
+      "when": { "var": "programme_offers_scholarship", "op": "falsy" },
+      "explanation": "Some catalogue programmes no longer offer EMJM scholarships, for example when funding is ending.",
+      "remediation": ["Confirm on the programme website that EMJM scholarships are available for your intake before investing in the application."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-eacea-emjm-catalogue", "quote": "While many programs offer Erasmus Mundus scholarships, some do not, as they may be reaching the end of their funding period" }]
+    },
+    {
+      "id": "late-application",
+      "title": "Planned submission falls outside the usual window",
+      "severity": "high",
+      "weight": 25,
+      "when": { "var": "application_month", "op": "in", "value": ["feb", "mar", "sep"] },
+      "explanation": "In most cases applications are submitted between October and January for courses starting the following academic year.",
+      "remediation": ["Check your programme's own deadline now; plan to submit by January."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-erasmus-emjm-students", "quote": "In most cases, you should submit your application between October and January for courses starting the following academic year." }]
+    },
+    {
+      "id": "mobility-residence-conflict",
+      "title": "Your current country cannot be a mandatory mobility country",
+      "severity": "medium",
+      "weight": 10,
+      "when": { "var": "lives_in_mobility_country", "op": "truthy" },
+      "explanation": "The two mandatory study periods must be in countries different from your country of residence at enrolment, which can change which mobility track you get.",
+      "remediation": ["Ask the consortium which mobility track applies to residents of your country."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-erasmus-programme-guide-emjm", "quote": "These two countries must be different from the country of residence of the student at enrolment stage." }]
+    },
+    {
+      "id": "nationality-cap",
+      "title": "Nationality cap: no more than 10% of scholarships per nationality",
+      "severity": "medium",
+      "weight": 15,
+      "when": { "var": "high_demand_nationality", "op": "truthy" },
+      "explanation": "Consortia must keep geographical balance: no more than 10% of scholarships to one nationality. If many strong applicants share your nationality, you compete for a capped share.",
+      "remediation": ["Apply to several programmes (the cap applies per programme).", "Strengthen the parts of the application each consortium scores highest."],
+      "basis": "official",
+      "evidence": [{ "source_id": "eu-erasmus-programme-guide-emjm", "quote": "no more than 10% of the total number of scholarships awarded during project implementation should be awarded to candidates from the same nationality" }]
+    }
+  ]
+}

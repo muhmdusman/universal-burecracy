@@ -1,0 +1,349 @@
+{
+  "id": "preflight-chevening-scholarship",
+  "workflow_id": "chevening-scholarship",
+  "title": "Chevening: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "eligible_citizen",
+      "label": "I'm a citizen of a Chevening-eligible country",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "british",
+      "label": "I hold British or dual British citizenship",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "uk_resident",
+      "label": "I live in the UK right now",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "work_hours",
+      "label": "Post-degree work experience",
+      "type": "number",
+      "min": 0,
+      "max": 8000,
+      "step": 100,
+      "unit": "hours",
+      "default": 2800
+    },
+    {
+      "id": "years_since_degree",
+      "label": "Years between finishing my bachelor's and the application deadline",
+      "type": "number",
+      "min": 0,
+      "max": 15,
+      "step": 0.5,
+      "unit": "years",
+      "default": 3
+    },
+    {
+      "id": "conflict",
+      "label": "I (or an immediate relative) worked for a UK government department, the British Council or a partner UK university in the last two years",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "prior_uk_scholarship",
+      "label": "I previously studied in the UK on a UK government-funded scholarship",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "will_return",
+      "label": "I will return to my country of award for two years afterwards",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "courses",
+      "label": "Eligible UK courses I'm applying to",
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "courses",
+      "default": 3
+    },
+    {
+      "id": "offer",
+      "label": "Best UK university offer so far",
+      "type": "enum",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "No offer yet"
+        },
+        {
+          "value": "conditional",
+          "label": "Conditional"
+        },
+        {
+          "value": "unconditional",
+          "label": "Unconditional"
+        }
+      ]
+    },
+    {
+      "id": "certificate_by_interview",
+      "label": "I'll have my degree certificate by the interview",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "not-eligible-country",
+      "title": "Citizenship not Chevening-eligible",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "eligible_citizen",
+        "op": "falsy"
+      },
+      "explanation": "You must be a citizen of a Chevening-eligible country or territory; ineligible applications are rejected.",
+      "remediation": [
+        "Check the list of Chevening countries; if yours is not on it, look at other UK scholarships."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Be a citizen of a Chevening-eligible country or territory."
+        },
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Ineligible applications will be rejected."
+        }
+      ]
+    },
+    {
+      "id": "british",
+      "title": "British or dual British citizens can't apply",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "british",
+        "op": "truthy"
+      },
+      "explanation": "Holders of British or dual British citizenship are not eligible, with narrow exceptions for British Overseas Territories and BN(O) applicants from Hong Kong.",
+      "remediation": [
+        "Check whether one of the narrow exceptions applies to you."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Hold British or dual British citizenship (unless you are a citizen of a British Overseas Territory or hold BN(O) and are applying from Hong Kong)."
+        }
+      ]
+    },
+    {
+      "id": "uk-resident",
+      "title": "UK residents can't apply",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "uk_resident",
+        "op": "truthy"
+      },
+      "explanation": "You are not eligible if you are resident in the UK at the time of application.",
+      "remediation": [
+        "Apply in a cycle when you are living outside the UK."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Are resident in the UK at the time of application (excluding the British Overseas Territories)."
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "title": "Less than 2,800 hours of post-degree work",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "work_hours",
+        "op": "lt",
+        "value": 2800
+      },
+      "explanation": "At least two years' work experience after the undergraduate degree (2,800 hours) is required; without it the application is rejected.",
+      "remediation": [
+        "Add every eligible job, internship or volunteering period (up to fifteen) and recount.",
+        "If you are still short, apply in a later cycle."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Have at least two years' work experience, acquired after completing your undergraduate degree, equivalent to 2,800 hours."
+        },
+        {
+          "source_id": "chevening-work-experience",
+          "quote": "If you do not have the required level of work experience, your application will be rejected."
+        }
+      ]
+    },
+    {
+      "id": "degree-too-recent",
+      "title": "Degree finished less than two years before the deadline",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "var": "years_since_degree",
+        "op": "lt",
+        "value": 2
+      },
+      "explanation": "Undergraduate studies must have finished at least two years before the application deadline.",
+      "remediation": [
+        "Target the cycle whose deadline is at least two years after you finished your degree."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "You must have finished your undergraduate studies at least two years before our application deadline, even if you have not yet received your certificate."
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "title": "Recent UK government, British Council or partner-university employment",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "conflict",
+        "op": "truthy"
+      },
+      "explanation": "Current or recent (within two years) employees and their immediate relatives of a government department, the British Council or a partner UK university are not eligible.",
+      "remediation": [
+        "Check the exact two-year window from the opening of applications."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Are an employee, an immediate relative* of an employee, or a former employee (within the last two years, from the opening of Chevening applications)"
+        }
+      ]
+    },
+    {
+      "id": "prior-scholarship",
+      "title": "Previously studied in the UK on a UK government scholarship",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "prior_uk_scholarship",
+        "op": "truthy"
+      },
+      "explanation": "Applicants who previously studied in the UK on a UK government-funded scholarship are not eligible.",
+      "remediation": [
+        "Look for scholarships funded by universities or other governments."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Have previously studied in the UK on a UK government-funded scholarship"
+        }
+      ]
+    },
+    {
+      "id": "no-return",
+      "title": "Not able to return home for two years",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "will_return",
+        "op": "falsy"
+      },
+      "explanation": "Chevening requires a commitment to return to the country of award for at least two years after the scholarship ends.",
+      "remediation": [
+        "Only apply if you can commit to the two-year return."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Commit to returning to your home country (country of award) for at least two years after your scholarship ends."
+        }
+      ]
+    },
+    {
+      "id": "courses",
+      "title": "Fewer than three course choices",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "courses",
+        "op": "lt",
+        "value": 3
+      },
+      "explanation": "You must apply to three different and eligible UK university courses.",
+      "remediation": [
+        "Shortlist three eligible one-year taught master's courses at different UK universities."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Apply to three different and eligible UK university courses."
+        }
+      ]
+    },
+    {
+      "id": "no-unconditional",
+      "title": "No unconditional offer yet",
+      "severity": "high",
+      "weight": 20,
+      "when": {
+        "var": "offer",
+        "op": "in",
+        "value": [
+          "none",
+          "conditional"
+        ]
+      },
+      "explanation": "At least one unconditional offer must reach Chevening by the timeline deadline (17:00 BST, 8 July 2027 for 2027/28), or the award cannot go ahead.",
+      "remediation": [
+        "Ask each university exactly which conditions remain and clear them early (transcripts, English test, references)."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-timeline",
+          "quote": "The deadline to receive and submit at least one unconditional UK university offer is 17:00 BST (UK time) on 8 July 2027."
+        }
+      ]
+    },
+    {
+      "id": "certificate",
+      "title": "No degree certificate by the interview",
+      "severity": "high",
+      "weight": 20,
+      "when": {
+        "var": "certificate_by_interview",
+        "op": "falsy"
+      },
+      "explanation": "You can apply before receiving your certificate, but you need it by the time of your interview.",
+      "remediation": [
+        "Request the certificate (and HEC attestation if needed) from your university now."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "However, you will need to have your certificate by the time of your interview."
+        }
+      ]
+    }
+  ]
+}

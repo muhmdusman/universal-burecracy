@@ -1,0 +1,86 @@
+{
+  "id": "preflight-pk-degree-documents-abroad",
+  "workflow_id": "pk-degree-documents-abroad",
+  "title": "Pakistani degree attestation: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    { "id": "details_identical", "label": "Name, father's name and date of birth are identical on CNIC and all documents", "type": "boolean", "default": true },
+    { "id": "has_alterations", "label": "Any document has overwriting, erasures or alterations", "type": "boolean", "default": false },
+    { "id": "foreign_degree", "label": "My degree is from a foreign university", "type": "boolean", "default": false },
+    { "id": "medical_or_nursing", "label": "My degree is in medicine or nursing", "type": "boolean", "default": false },
+    { "id": "uploaded_registration", "label": "I uploaded my PMDC/PNMC registration", "type": "boolean", "default": false },
+    { "id": "destination_objects", "label": "My destination is Germany, Austria, Czechia, Denmark, Finland, Greece, the Netherlands or Poland", "type": "boolean", "default": true },
+    { "id": "unsure_which_documents", "label": "I'm not sure which documents the receiving institution needs attested", "type": "boolean", "default": false }
+  ],
+  "rules": [
+    {
+      "id": "details-mismatch",
+      "title": "CNIC and documents don't match: attestation will not start",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "var": "details_identical", "op": "falsy" },
+      "explanation": "HEC requires personal details on the CNIC and all educational documents to be identical; otherwise the attestation process is not initiated.",
+      "remediation": ["Get the university to correct the document, or update NADRA records, before applying."],
+      "basis": "official",
+      "evidence": [{ "source_id": "pk-hec-degree-attestation", "quote": "Applicants must ensure, prior to submitting the application, that their personal details on the CNIC and all educational documents are identical." }]
+    },
+    {
+      "id": "altered-documents",
+      "title": "Altered documents are not attested",
+      "severity": "critical",
+      "weight": 40,
+      "when": { "var": "has_alterations", "op": "truthy" },
+      "explanation": "Documents with overwriting, erasures or alterations will not be attested.",
+      "remediation": ["Request clean, non-altered documents from the awarding university first."],
+      "basis": "official",
+      "evidence": [{ "source_id": "pk-hec-degree-attestation", "quote": "Documents with overwriting, erasures, or alterations will not be attested." }]
+    },
+    {
+      "id": "foreign-degree",
+      "title": "HEC does not attest foreign degrees",
+      "severity": "high",
+      "weight": 25,
+      "when": { "var": "foreign_degree", "op": "truthy" },
+      "explanation": "Degrees from foreign universities are not attested by HEC; HEC issues and attests equivalence letters instead.",
+      "remediation": ["Apply for an HEC equivalence letter first, then attest that letter."],
+      "basis": "official",
+      "evidence": [{ "source_id": "pk-hec-degree-attestation", "quote": "Degrees awarded by foreign Universities/DAIs are not attested by HEC." }]
+    },
+    {
+      "id": "medical-registration",
+      "title": "Medical/nursing degree without council registration upload",
+      "severity": "high",
+      "weight": 20,
+      "when": { "all": [{ "var": "medical_or_nursing", "op": "truthy" }, { "var": "uploaded_registration", "op": "falsy" }] },
+      "explanation": "Medical and nursing applicants must upload their professional registration (e.g. PMDC/PNMC) under other documents.",
+      "remediation": ["Upload the registration card/certificate with the application."],
+      "basis": "official",
+      "evidence": [{ "source_id": "pk-hec-degree-attestation", "quote": "If your degree is in the field of Medical or Nursing, then please upload your professional registration card/certificate of the relevant professional body/council" }]
+    },
+    {
+      "id": "apostille-objecting-state",
+      "title": "Apostille won't help for this destination",
+      "severity": "high",
+      "weight": 20,
+      "when": { "var": "destination_objects", "op": "truthy" },
+      "explanation": "These states objected to Pakistan's accession to the Apostille Convention, so a Pakistani apostille does not replace legalisation there.",
+      "remediation": ["For German universities: certified copies at the German missions (no HEC cross-attestation required).", "For other uses: ask the receiving authority which legalisation route it accepts."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "hcch-apostille-pakistan-objections", "quote": "the Federal Republic of Germany raises an objection to the accession of the Islamic Republic of Pakistan" },
+        { "source_id": "hcch-apostille-status", "quote": "A**: Objection" }
+      ]
+    },
+    {
+      "id": "fee-non-refundable",
+      "title": "Wrong document selection costs you the fee",
+      "severity": "medium",
+      "weight": 10,
+      "when": { "var": "unsure_which_documents", "op": "truthy" },
+      "explanation": "The fee is Rs 3,000 per document and incorrect selections are not refunded, adjusted or transferred.",
+      "remediation": ["Get the receiving institution's list in writing before you select documents."],
+      "basis": "official",
+      "evidence": [{ "source_id": "pk-hec-degree-attestation", "quote": "In case of any incorrect selection, the fee will neither be refunded, adjusted, nor transferred." }]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "insurance_denial",
+  "title": "Health insurance denials (US)",
+  "last_reviewed": "2026-12-30",
+  "description": "Explanation-of-benefits and denial letters from US health plans.",
+  "detect": [
+    {
+      "re": "\\b(claim|explanation\\s+of\\s+benefits|EOB)\\b"
+    },
+    {
+      "re": "\\b(denied|denial|not\\s+covered|adverse\\s+benefit)\\b"
+    },
+    {
+      "re": "\\b(member|insurer|health\\s+plan|policy)\\b"
+    },
+    {
+      "re": "\\bappeal\\w*\\b"
+    }
+  ],
+  "rules": [
+    {
+      "id": "appeal-deadline",
+      "pack": "insurance_denial",
+      "title": "Clock is running: 180 days to file an internal appeal",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(denied|denial|deny|not\\s+covered|adverse\\s+benefit\\s+determination)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "You generally have 180 days (6 months) from the denial notice to file an internal appeal; diarise it now.",
+      "pushback": "I am requesting an internal appeal of the denial dated [date] for claim [number]. Please send me the complete claim file and the plan provision and clinical criteria relied on.",
+      "jurisdictions": [
+        "US"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "us-healthcare-gov-internal-appeals",
+          "quote": "You must file your internal appeal within 180 days (6 months) of receiving notice that your claim was denied."
+        }
+      ]
+    },
+    {
+      "id": "medical-necessity",
+      "pack": "insurance_denial",
+      "title": "Denied as 'not medically necessary'",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnot\\s+medically\\s+necessary\\b"
+        },
+        {
+          "re": "\\black\\s+of\\s+medical\\s+necessity\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Medical-necessity denials are often reversed with a letter from your clinician addressing the plan's criteria point by point.",
+      "pushback": "Please provide the specific clinical criteria used. I enclose a letter of medical necessity from my treating physician addressing each criterion.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "experimental",
+      "pack": "insurance_denial",
+      "title": "Denied as experimental or investigational",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(experimental|investigational)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Ask which evidence standard the plan used and supply published guidelines or studies supporting the treatment.",
+      "pushback": "Please identify the evidence standard applied and the reviewer's specialty; I enclose clinical guidelines supporting this treatment.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "out-of-network-emergency",
+      "pack": "insurance_denial",
+      "title": "Out-of-network emergency care",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bout-?of-?network\\b.{0,120}?\\bemergenc\\w*|\\bemergenc\\w*\\b.{0,120}?\\bout-?of-?network\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "The No Surprises Act protects you from unexpected out-of-network bills for emergency room visits.",
+      "pushback": "This was emergency care. Under the No Surprises Act I should only pay in-network cost sharing; please reprocess the claim accordingly.",
+      "jurisdictions": [
+        "US"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "us-cms-medical-bill-rights",
+          "quote": "The No Surprises Act protects you from unexpected out-of-network medical bills for emergency room visits."
+        }
+      ]
+    },
+    {
+      "id": "prior-authorization",
+      "pack": "insurance_denial",
+      "title": "Prior authorisation issue",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(prior\\s+authori[sz]ation|pre-?authori[sz]ation|precertification|pre-?certification)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Check whether the provider requested authorisation and whether the service was urgent; retroactive authorisation is sometimes possible.",
+      "pushback": "Please confirm whether a prior-authorisation request was received from my provider and on what date; I request retroactive review.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "urgent-external-review",
+      "pack": "insurance_denial",
+      "title": "Urgent situation: external review can run in parallel",
+      "severity": "info",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(urgent|expedited|life-?threatening)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "If your situation is urgent you can ask for an external review at the same time as the internal appeal.",
+      "pushback": "Given the urgency, I request an expedited internal appeal and, simultaneously, an expedited external review.",
+      "jurisdictions": [
+        "US"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "us-healthcare-gov-internal-appeals",
+          "quote": "If you have an urgent health situation, you can ask for an external review at the same time as your internal appeal."
+        }
+      ]
+    },
+    {
+      "id": "reason-codes-missing",
+      "pack": "insurance_denial",
+      "title": "No specific reason code or plan provision cited",
+      "severity": "medium",
+      "mode": "absence",
+      "patterns": [
+        {
+          "re": "\\b(reason|remark|denial)\\s+code\\b"
+        },
+        {
+          "re": "\\bCARC\\b"
+        },
+        {
+          "re": "\\bRARC\\b"
+        },
+        {
+          "re": "\\bsection\\s+\\d+"
+        },
+        {
+          "re": "\\bplan\\s+provision\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [
+        {
+          "re": "\\b(denied|denial|not\\s+covered)\\b"
+        }
+      ],
+      "window_chars": 240,
+      "explanation": "Without the exact reason and plan provision you cannot target the appeal.",
+      "pushback": "Please provide the specific denial reason code and the plan provision relied on for this decision.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    }
+  ],
+  "sample": "FICTIONAL SAMPLE: EXPLANATION OF BENEFITS\n\nMember: J. Doe. Claim number 00012345. Date of service: 03/14.\n\nYour claim for an emergency room visit at an out-of-network hospital has been denied. The service was not medically necessary.\n\nThe imaging performed is considered investigational. No prior authorization was received.\n\nYou may be responsible for the full billed amount."
+}

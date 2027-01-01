@@ -1,0 +1,222 @@
+{
+  "@context": "https://www.w3.org/ns/dcat.jsonld",
+  "@type": "Catalog",
+  "title": "ClearPath civic graph",
+  "description": "Verified, evidence-backed workflows for visas, scholarships, document chains and everyday legal survival. Every claim links to an official source with a verbatim quote and snapshot hash.",
+  "license": "https://opensource.org/license/mit",
+  "modified": "2026-12-31T11:57:16Z",
+  "version": "caf6e919d138",
+  "homepage": "https://clearpath.example",
+  "stats": {
+    "workflows": 15,
+    "steps": 118,
+    "opportunities": 3,
+    "preflight_rules": 125,
+    "contradictions": 4,
+    "letters": 7,
+    "simulators": 1,
+    "redflag_rules": 59,
+    "translations": 2,
+    "sources": 63,
+    "sources_verified": 61,
+    "quotes_checked": 585
+  },
+  "dataset": [
+    {
+      "title": "Corpus (all artifacts)",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/corpus.json",
+      "conformsTo": "https://clearpath.example/schemas/Corpus.schema.json"
+    },
+    {
+      "title": "Canada post-graduation work permit (PGWP)",
+      "identifier": "ca-pgwp",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/ca-pgwp.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "CA"
+      ]
+    },
+    {
+      "title": "Canada study permit (applying from outside Canada)",
+      "identifier": "ca-study-permit",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/ca-study-permit.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "CA"
+      ]
+    },
+    {
+      "title": "Chevening Scholarship (UK, one-year master's)",
+      "identifier": "chevening-scholarship",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/chevening-scholarship.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "GB"
+      ]
+    },
+    {
+      "title": "EU Blue Card for Germany from Pakistan (job offer in hand)",
+      "identifier": "de-blue-card-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/de-blue-card-pk.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "DE"
+      ]
+    },
+    {
+      "title": "Germany Opportunity Card (job-seeking) from Pakistan",
+      "identifier": "de-opportunity-card-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/de-opportunity-card-pk.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "DE"
+      ]
+    },
+    {
+      "title": "German student visa from Pakistan",
+      "identifier": "de-student-visa-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/de-student-visa-pk.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "DE"
+      ]
+    },
+    {
+      "title": "Erasmus Mundus Joint Masters scholarship",
+      "identifier": "erasmus-mundus-joint-masters",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/erasmus-mundus-joint-masters.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "EU"
+      ]
+    },
+    {
+      "title": "Claim EU flight delay, cancellation or denied-boarding compensation",
+      "identifier": "eu-air-passenger-compensation",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/eu-air-passenger-compensation.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "EU"
+      ]
+    },
+    {
+      "title": "Get your tenancy deposit back (England & Wales)",
+      "identifier": "gb-eng-deposit-dispute",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/gb-eng-deposit-dispute.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "GB-ENG"
+      ]
+    },
+    {
+      "title": "UK Graduate visa (stay and work after your degree)",
+      "identifier": "gb-graduate-visa",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/gb-graduate-visa.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "GB"
+      ]
+    },
+    {
+      "title": "UK Student visa (applying from outside the UK)",
+      "identifier": "gb-student-visa",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/gb-student-visa.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "GB"
+      ]
+    },
+    {
+      "title": "MEXT Research Scholarship (Japan) via the Embassy of Japan in Pakistan",
+      "identifier": "mext-research-pk",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/mext-research-pk.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "JP"
+      ]
+    },
+    {
+      "title": "Get Pakistani degrees ready for use abroad",
+      "identifier": "pk-degree-documents-abroad",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/pk-degree-documents-abroad.json",
+      "modified": "2026-12-30",
+      "spatial": [
+        "PK"
+      ]
+    },
+    {
+      "title": "US F-1 student visa (I-20, SEVIS fee, visa interview)",
+      "identifier": "us-f1-student-visa",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/us-f1-student-visa.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "US"
+      ]
+    },
+    {
+      "title": "US F-1 post-completion OPT (work after your degree)",
+      "identifier": "us-opt-f1",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/workflows/us-opt-f1.json",
+      "modified": "2026-12-31",
+      "spatial": [
+        "US"
+      ]
+    },
+    {
+      "title": "workflows table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/workflows.parquet"
+    },
+    {
+      "title": "steps table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/steps.parquet"
+    },
+    {
+      "title": "costs table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/costs.parquet"
+    },
+    {
+      "title": "facts table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/facts.parquet"
+    },
+    {
+      "title": "sources table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/sources.parquet"
+    },
+    {
+      "title": "opportunities table",
+      "mediaType": "application/vnd.apache.parquet",
+      "downloadURL": "https://clearpath.example/data/parquet/opportunities.parquet"
+    },
+    {
+      "title": "Red-flag clause rules",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/redflags.json"
+    },
+    {
+      "title": "Freshness manifest (source text hashes)",
+      "mediaType": "application/json",
+      "downloadURL": "https://clearpath.example/data/freshness_manifest.json"
+    }
+  ]
+}

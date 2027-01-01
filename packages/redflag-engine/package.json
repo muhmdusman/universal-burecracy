@@ -1,0 +1,17 @@
+{
+  "name": "@clearpath/redflag-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic, zero-upload clause and pattern scanner for contracts, leases, bonds, offers and bills.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@clearpath/schemas": "workspace:*"
+  }
+}

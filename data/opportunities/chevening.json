@@ -1,0 +1,68 @@
+[
+  {
+    "id": "chevening-scholarship",
+    "name": "Chevening Scholarships",
+    "provider": "UK Foreign, Commonwealth & Development Office (Chevening)",
+    "kind": "scholarship",
+    "destinations": [
+      "GB"
+    ],
+    "eligible_origins": [
+      "*"
+    ],
+    "levels": [
+      "master"
+    ],
+    "funding": "full",
+    "summary": {
+      "eli15": "The UK government's fully funded scholarship for a one-year master's, for people with work experience who will go home and lead.",
+      "standard": "Fully funded one-year master's degrees in the UK for emerging leaders with at least two years' post-degree work experience who commit to returning home for two years."
+    },
+    "coverage": [
+      {
+        "label": "Funding",
+        "value": "Fully funded",
+        "evidence": [
+          {
+            "source_id": "chevening-scholarships",
+            "quote": "Study in the UK on a fully-funded scholarship with Chevening."
+          }
+        ]
+      },
+      {
+        "label": "Programme",
+        "value": "One-year master's in the UK",
+        "evidence": [
+          {
+            "source_id": "chevening-scholarships",
+            "quote": "Chevening Scholarships enable outstanding emerging leaders from all over the world to pursue one-year master’s degrees in the UK."
+          }
+        ]
+      }
+    ],
+    "deadline": {
+      "varies_by_cycle": true,
+      "cycle_year": "2027/28",
+      "note": "2027/28 applications are closed for Pakistan; deadlines for the next cycle appear on each country page.",
+      "evidence": [
+        {
+          "source_id": "chevening-pakistan",
+          "quote": "Chevening Scholarships are now closed."
+        },
+        {
+          "source_id": "chevening-timeline",
+          "quote": "Please refer to your country page for the deadline. You will not be able to access the online application system after this date."
+        }
+      ]
+    },
+    "url": "https://www.chevening.org/scholarships/",
+    "workflow_id": "chevening-scholarship",
+    "evidence": [
+      {
+        "source_id": "chevening-scholarships",
+        "quote": "Study in the UK on a fully-funded scholarship with Chevening."
+      }
+    ],
+    "last_verified": "2026-12-30"
+  }
+]

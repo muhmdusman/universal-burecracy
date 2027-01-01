@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ur",
+        "ar",
+        "es",
+        "fr",
+        "tr",
+        "de",
+        "zh",
+        "pt",
+        "hi"
+      ]
+    },
+    "machine_translated": {
+      "type": "boolean"
+    },
+    "reviewed": {
+      "default": false,
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "eli15": {
+          "type": "string",
+          "minLength": 8
+        },
+        "standard": {
+          "type": "string",
+          "minLength": 8
+        }
+      },
+      "required": [
+        "eli15",
+        "standard"
+      ],
+      "additionalProperties": false
+    },
+    "steps": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "eli15": {
+            "type": "string"
+          },
+          "standard": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "eli15",
+          "standard"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "workflow_id",
+    "locale",
+    "machine_translated",
+    "reviewed",
+    "title",
+    "summary",
+    "steps"
+  ],
+  "additionalProperties": false
+}

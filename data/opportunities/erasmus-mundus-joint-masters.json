@@ -1,0 +1,32 @@
+[
+  {
+    "id": "erasmus-mundus-joint-masters",
+    "name": "Erasmus Mundus Joint Masters scholarships",
+    "provider": "European Commission / EACEA (awarded by each programme consortium)",
+    "kind": "scholarship",
+    "destinations": ["EU"],
+    "eligible_origins": ["*"],
+    "levels": ["master"],
+    "funding": "full",
+    "summary": {
+      "eli15": "Full scholarships for the best students worldwide to do a master's in at least two European countries.",
+      "standard": "Joint master's programmes run by consortia of at least three institutions in three countries; top-ranked applicants receive full scholarships (no tuition for scholarship holders, plus a monthly contribution toward travel, visa, installation and subsistence)."
+    },
+    "coverage": [
+      { "label": "Tuition and mandatory costs", "value": "Not charged to scholarship holders", "evidence": [{ "source_id": "eu-erasmus-programme-guide-emjm", "quote": "projects cannot charge tuition fees or other mandatory costs related to student participation in the course to Erasmus Mundus scholarship holders." }] },
+      { "label": "Monthly contribution", "value": "€1,400 per month", "evidence": [{ "source_id": "eu-erasmus-programme-guide-emjm", "quote": "1 400 Euros/month x DS" }] },
+      { "label": "What it covers", "value": "Travel, visa, installation and subsistence", "evidence": [{ "source_id": "eu-erasmus-programme-guide-emjm", "quote": "The scholarship will be a contribution to the costs incurred by the beneficiary students and shall cover travel, visa, installation and subsistence costs." }] },
+      { "label": "Application fee", "value": "None", "evidence": [{ "source_id": "eu-erasmus-programme-guide-emjm", "quote": "Selected projects cannot charge student application fees." }] }
+    ],
+    "deadline": {
+      "varies_by_cycle": true,
+      "cycle_year": "2027/28",
+      "note": "Set by each programme; most between October and January for the following academic year.",
+      "evidence": [{ "source_id": "eu-eacea-emjm-catalogue", "quote": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year." }]
+    },
+    "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+    "workflow_id": "erasmus-mundus-joint-masters",
+    "evidence": [{ "source_id": "eu-erasmus-emjm-students", "quote": "Masters may also offer full scholarships to the best-ranked students worldwide." }],
+    "last_verified": "2026-12-30"
+  }
+]

@@ -1,0 +1,253 @@
+{
+  "id": "preflight-mext-research-pk",
+  "workflow_id": "mext-research-pk",
+  "title": "MEXT Research Scholarship (Pakistan): pre-flight check",
+  "last_verified": "2026-12-31",
+  "variables": [
+    {
+      "id": "born_after_cutoff",
+      "label": "I was born on or after 2 April 1992 (2027 limit; check the new guidelines)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "willing_japanese",
+      "label": "I am willing to learn Japanese",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "university_attested",
+      "label": "My university attested my degree (or hope certificate) and transcripts",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "recommendation",
+      "label": "I have an original recommendation letter from my dean or academic advisor",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "health_by_doctor",
+      "label": "A medical doctor completed my Certificate of Health",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "stapled",
+      "label": "My application is stapled",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "sending_to_mext",
+      "label": "I plan to send documents directly to MEXT in Japan",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "provisional_letters",
+      "label": "Letters of provisional acceptance I plan to obtain",
+      "type": "number",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "letters",
+      "default": 1
+    }
+  ],
+  "rules": [
+    {
+      "id": "age-limit",
+      "title": "Outside the age limit of the 2027 guidelines",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "born_after_cutoff",
+        "op": "falsy"
+      },
+      "explanation": "Under the 2027 guidelines applicants must, in principle, have been born on or after 2 April 1992.",
+      "remediation": [
+        "Check the age limit in the next guidelines; exceptions are narrow and decided by MEXT."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Applicants, in principle, must have been born on or after April 2, 1992."
+        }
+      ]
+    },
+    {
+      "id": "no-japanese",
+      "title": "Not willing to learn Japanese",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "willing_japanese",
+        "op": "falsy"
+      },
+      "explanation": "Applicants must be willing to learn Japanese.",
+      "remediation": [
+        "Start a Japanese course before applying; the interview may test it."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Applicants must be willing to learn Japanese."
+        }
+      ]
+    },
+    {
+      "id": "not-attested",
+      "title": "Degree and transcripts not attested by your university",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "university_attested",
+        "op": "falsy"
+      },
+      "explanation": "The embassy requires attested copies, and attestation by the respective university is mandatory.",
+      "remediation": [
+        "Ask your university's examinations or registrar office to attest the copies before posting."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-pk-embassy-mext-research",
+          "quote": "(Attestation by the respective University is mandatory)."
+        }
+      ]
+    },
+    {
+      "id": "no-recommendation",
+      "title": "Recommendation letter missing",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "recommendation",
+        "op": "falsy"
+      },
+      "explanation": "One original letter from the president/dean or the academic advisor is required.",
+      "remediation": [
+        "Request the letter early; it must be an original."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-pk-embassy-mext-research",
+          "quote": "Recommendation Letter from the president/dean or the academic advisor at the current or last university attended."
+        }
+      ]
+    },
+    {
+      "id": "health-form",
+      "title": "Health certificate not completed by a doctor",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "health_by_doctor",
+        "op": "falsy"
+      },
+      "explanation": "The Certificate of Health must be filled in by a professional medical doctor.",
+      "remediation": [
+        "Book a doctor's appointment and bring the official form."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-studyinjapan-mext-research",
+          "quote": "Note: Certificate of Health must be filled in by a professional medical doctor."
+        }
+      ]
+    },
+    {
+      "id": "stapled-set",
+      "title": "Application is stapled",
+      "severity": "medium",
+      "weight": 10,
+      "when": {
+        "var": "stapled",
+        "op": "truthy"
+      },
+      "explanation": "The embassy asks for an unstapled application held with a paper clip, on A4 paper.",
+      "remediation": [
+        "Remove the staples and use a paper clip."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-pk-embassy-mext-research",
+          "quote": "Application should be unstapled (assemble only with paper clip) and printed on A4 size paper."
+        }
+      ]
+    },
+    {
+      "id": "direct-to-mext",
+      "title": "Sending documents straight to MEXT",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "sending_to_mext",
+        "op": "truthy"
+      },
+      "explanation": "Embassy-recommendation applications go to the Japanese mission in your country, never directly to MEXT.",
+      "remediation": [
+        "Post the set to the Embassy in Islamabad or the Consulate-General in Karachi."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-studyinjapan-mext-research",
+          "quote": "DO NOT send any application documents directly to MEXT (Ministry of Education, Culture, Sports, Science and Technology) in Japan."
+        }
+      ]
+    },
+    {
+      "id": "too-many-letters",
+      "title": "More than two letters of provisional acceptance",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "provisional_letters",
+        "op": "gt",
+        "value": 2
+      },
+      "explanation": "Applicants may obtain at most two letters of provisional acceptance.",
+      "remediation": [
+        "Contact at most two universities at a time and stop at two letters."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Do not obtain more than two letters of provisional acceptance."
+        }
+      ]
+    },
+    {
+      "id": "no-letter",
+      "title": "No letter of provisional acceptance planned",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "provisional_letters",
+        "op": "lt",
+        "value": 1
+      },
+      "explanation": "A provisional acceptance strongly influences the final selection, and applicants without one may be rejected.",
+      "remediation": [
+        "After passing the first screening, contact your target supervisors right away."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "jp-mext-research-guidelines-2027",
+          "quote": "Applicants may be rejected if they have not obtained any such letter."
+        }
+      ]
+    }
+  ]
+}

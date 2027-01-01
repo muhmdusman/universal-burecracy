@@ -1,0 +1,325 @@
+{
+  "id": "gb-eng-deposit-dispute",
+  "title": "Get your tenancy deposit back (England & Wales)",
+  "category": "housing",
+  "summary": {
+    "eli15": "In England and Wales your landlord has to put your deposit in an official protection scheme within 30 days. If they're keeping money unfairly, the scheme has a free referee. If they never protected it, a court can make them pay you up to three times the deposit.",
+    "standard": "Deposits on assured periodic tenancies (which replaced assured shorthold tenancies on 1 May 2026) must be placed in a government-approved TDP scheme within 30 days. Disputes about deductions can go to the scheme's free dispute resolution service; unprotected deposits can be claimed in the county court (Form N208, £387 fee recoverable), which may award up to 3× the deposit."
+  },
+  "jurisdictions": [
+    "GB-ENG"
+  ],
+  "origins": [
+    "*"
+  ],
+  "destinations": [
+    "GB"
+  ],
+  "intents": [
+    "deposit",
+    "tenancy deposit",
+    "landlord kept my deposit",
+    "deposit back",
+    "landlord",
+    "rent",
+    "renting",
+    "tenant",
+    "flat",
+    "letting agent",
+    "deposit dispute"
+  ],
+  "example_goal": "Student in London → landlord kept my £1,200 deposit",
+  "tags": [
+    "housing",
+    "uk",
+    "england",
+    "tenant",
+    "deposit"
+  ],
+  "last_verified": "2026-12-30",
+  "official_portal": {
+    "name": "GOV.UK: Tenancy deposit protection",
+    "url": "https://www.gov.uk/tenancy-deposit-protection"
+  },
+  "documents": [
+    {
+      "id": "deposit-protection-info",
+      "name": "Deposit protection information from the landlord"
+    },
+    {
+      "id": "demand-letter",
+      "name": "Written request to landlord/agent"
+    }
+  ],
+  "steps": [
+    {
+      "id": "check-protection",
+      "title": "Check whether your deposit is protected",
+      "kind": "decision",
+      "lane": "evidence",
+      "text": {
+        "eli15": "Call or check the three official deposit schemes to see if your money is registered with one of them. This decides your next move.",
+        "standard": "England and Wales deposits are registered with the Deposit Protection Service, MyDeposits or the Tenancy Deposit Scheme. Contact a scheme if you are unsure whether your deposit was protected."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 3
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Your landlord or letting agent must put your deposit in the scheme within 30 days of getting it."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Contact a tenancy deposit scheme (TDP) if you’re not sure whether your deposit has been protected."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "APTs replaced assured shorthold tenancies on 1 May 2026."
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "check-information",
+      "title": "Check you received the required deposit information",
+      "kind": "document",
+      "lane": "evidence",
+      "text": {
+        "eli15": "Within 30 days of getting your deposit, your landlord had to tell you where it's protected and how to get it back. Find that message.",
+        "standard": "Within 30 days of receiving the deposit the landlord must tell you the scheme's name and dispute service, how the deposit is protected, why they might keep some of it and how to apply to get it back."
+      },
+      "depends_on": [
+        "check-protection"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 3
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "deposit-protection-info"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Once your landlord has received your deposit, they have 30 days to tell you:"
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "write-to-landlord",
+      "title": "Write to your landlord (and agent) asking for the deposit",
+      "kind": "dispute",
+      "lane": "dispute",
+      "text": {
+        "eli15": "Send a clear letter or email asking for your money back by a date. Many landlords pay at this point because court costs them more.",
+        "standard": "GOV.UK advises writing to the landlord and any letting agent before making a claim; landlords often repay after a letter to avoid legal costs. Once you agree an amount, the landlord must return it within 10 days."
+      },
+      "depends_on": [
+        "check-information"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 14,
+        "max": 21
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "demand-letter"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "You should write to your landlord and your letting agent (if you have one) before you make a claim."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Your landlord must return your deposit within 10 days of you both agreeing how much you’ll get back."
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "scheme-dispute",
+      "title": "Protected deposit: use the scheme's free dispute service",
+      "kind": "dispute",
+      "lane": "dispute",
+      "optional": true,
+      "text": {
+        "eli15": "If your deposit is protected, the scheme can decide who's right for free. Both sides send evidence and the decision is final. Don't wait: there can be a time limit.",
+        "standard": "Each TDP scheme offers free dispute resolution when you disagree about deductions. Both parties must agree to use it, both submit evidence, and the decision is final. The deposit stays protected until the dispute is resolved; raise it promptly as time limits may apply."
+      },
+      "depends_on": [
+        "write-to-landlord"
+      ],
+      "duration_days": {
+        "min": 14,
+        "typical": 45,
+        "max": 120
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [
+        {
+          "doc_id": "demand-letter"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "offers a free dispute resolution service if you disagree with your landlord about how much deposit should be returned."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "You’ll both be asked to provide evidence, and the decision made about your deposit will be final."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "There may be a limit on the time you have to raise a dispute."
+        }
+      ],
+      "tips": [],
+      "cost_ids": []
+    },
+    {
+      "id": "county-court",
+      "title": "Unprotected deposit: claim in the county court (Form N208)",
+      "kind": "dispute",
+      "lane": "dispute",
+      "optional": true,
+      "text": {
+        "eli15": "If the landlord never protected your deposit, you can go to court. The fee is £387, but you get it back if you win, and the court can order the landlord to pay you up to 3 times your deposit.",
+        "standard": "If the deposit was not protected you can apply to the county court with Form N208 (court fee £387, recoverable if you win; fee help is available on low income). The court can order repayment or protection within 14 days and may award up to three times the deposit."
+      },
+      "depends_on": [
+        "write-to-landlord"
+      ],
+      "duration_days": {
+        "min": 30,
+        "typical": 90,
+        "max": 240
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [
+        {
+          "doc_id": "demand-letter"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "You can apply to your local county court if you think your landlord has not used a TDP scheme when they should have."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "The court fee is £387. You can claim this back from your landlord if you win your case."
+        },
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "The court may also order the landlord to pay you up to 3 times the deposit within 14 days of making the order."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "county-court-fee"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "protect-within-days",
+      "label": "Deadline to protect the deposit",
+      "kind": "deadline",
+      "value": 30,
+      "unit": "days",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Your landlord or letting agent must put your deposit in the scheme within 30 days of getting it."
+        }
+      ]
+    },
+    {
+      "id": "return-within-days",
+      "label": "Return after agreement",
+      "kind": "deadline",
+      "value": 10,
+      "unit": "days",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "Your landlord must return your deposit within 10 days of you both agreeing how much you’ll get back."
+        }
+      ]
+    },
+    {
+      "id": "penalty-multiple",
+      "label": "Maximum court award for unprotected deposit",
+      "kind": "threshold",
+      "value": 3,
+      "unit": "× deposit",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "The court may also order the landlord to pay you up to 3 times the deposit within 14 days of making the order."
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "id": "county-court-fee",
+      "label": "County court fee (Form N208)",
+      "category": "official_fee",
+      "amount": {
+        "min": 387,
+        "max": 387,
+        "currency": "GBP"
+      },
+      "basis": "official",
+      "conditional": true,
+      "refundable": true,
+      "note": "Recoverable from the landlord if you win; fee remission available on low income.",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "The court fee is £387. You can claim this back from your landlord if you win your case."
+        }
+      ]
+    },
+    {
+      "id": "scheme-dispute-fee",
+      "label": "TDP dispute resolution service",
+      "category": "official_fee",
+      "amount": {
+        "min": 0,
+        "max": 0,
+        "currency": "GBP"
+      },
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tenancy-deposit-protection",
+          "quote": "offers a free dispute resolution service if you disagree with your landlord about how much deposit should be returned."
+        }
+      ]
+    }
+  ],
+  "requires_workflows": [],
+  "disclaimer": "Covers England and Wales. Scotland and Northern Ireland have separate deposit schemes. Information, not legal advice."
+}

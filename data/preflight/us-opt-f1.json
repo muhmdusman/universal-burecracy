@@ -1,0 +1,135 @@
+{
+  "id": "preflight-us-opt-f1",
+  "workflow_id": "us-opt-f1",
+  "title": "US post-completion OPT: pre-flight check",
+  "last_verified": "2026-12-31",
+  "variables": [
+    { "id": "full_year", "label": "I have been a full-time F-1 student for one academic year", "type": "boolean", "default": true },
+    { "id": "esl", "label": "My program is English as a Second Language", "type": "boolean", "default": false },
+    { "id": "related", "label": "The job I want relates to my major", "type": "boolean", "default": true },
+    { "id": "cpt_year", "label": "I had 12 months or more of full-time CPT at this degree level", "type": "boolean", "default": false },
+    { "id": "days_to_end", "label": "Days from today to my program end date (negative if it has passed)", "type": "number", "min": -365, "max": 365, "step": 1, "unit": "days", "default": 45 },
+    { "id": "days_since_rec", "label": "Days since my DSO entered the OPT recommendation in SEVIS", "type": "number", "min": 0, "max": 120, "step": 1, "unit": "days", "default": 5 },
+    { "id": "i20_signed", "label": "My new I-20 is signed by me and the DSO and endorsed for OPT", "type": "boolean", "default": false },
+    { "id": "start_before_ead", "label": "My employer wants me to start before the EAD start date", "type": "boolean", "default": false },
+    { "id": "address_current", "label": "My mailing address with USCIS is current and my name is on the mailbox", "type": "boolean", "default": true }
+  ],
+  "rules": [
+    {
+      "id": "no-full-year",
+      "title": "Less than one full academic year as a full-time student",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "full_year", "op": "falsy" },
+      "explanation": "OPT requires one academic year as a full-time student at an SEVP-certified school.",
+      "remediation": ["Ask your DSO when you reach one full academic year and plan the recommendation for then."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-dhs-opt", "quote": "The student has been a full-time student for one academic year in an SEVP-certified:" }]
+    },
+    {
+      "id": "esl-program",
+      "title": "English as a Second Language programs do not qualify",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "esl", "op": "truthy" },
+      "explanation": "Students studying English as a Second Language are not eligible for OPT.",
+      "remediation": ["OPT becomes available after one academic year in an eligible degree program."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-dhs-opt", "quote": "The student is not studying English as a Second Language." }]
+    },
+    {
+      "id": "unrelated-job",
+      "title": "Job not related to your major",
+      "severity": "high",
+      "weight": 30,
+      "when": { "var": "related", "op": "falsy" },
+      "explanation": "The proposed employment must relate to your major area of study.",
+      "remediation": ["Ask the employer for a job description you can map to your coursework, and check it with your DSO."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-dhs-opt", "quote": "The student’s proposed employment relates to the student’s major area of study." }]
+    },
+    {
+      "id": "cpt-year",
+      "title": "A year of full-time CPT rules out post-completion OPT at this level",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "cpt_year", "op": "truthy" },
+      "explanation": "One year or more of full-time CPT makes you ineligible for post-completion OPT at the same educational level.",
+      "remediation": ["Talk to your DSO about options at another degree level or other work visas."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-uscis-pm-practical-training", "quote": "An F-1 student who has received 1 year or more of full-time CPT is ineligible for post-completion OPT at the same educational level." }]
+    },
+    {
+      "id": "too-early",
+      "title": "More than 90 days before your program end date",
+      "severity": "high",
+      "weight": 30,
+      "when": { "var": "days_to_end", "op": "gt", "value": 90 },
+      "explanation": "Form I-765 for post-completion OPT can be filed at most 90 days before the program end date.",
+      "remediation": ["Wait until you are within 90 days of the program end date, and time the DSO recommendation so you can file within 30 days of it."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-uscis-i765", "quote": "File Form I-765 up to 90 days before, but no later than 60 days after, your program end date." }]
+    },
+    {
+      "id": "too-late",
+      "title": "More than 60 days after your program end date",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "days_to_end", "op": "lt", "value": -60 },
+      "explanation": "The filing window closes 60 days after the program end date.",
+      "remediation": ["Get advice from your DSO immediately; the post-completion OPT window has closed."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-uscis-i765", "quote": "File Form I-765 up to 90 days before, but no later than 60 days after, your program end date." }]
+    },
+    {
+      "id": "past-30-days",
+      "title": "More than 30 days since the DSO recommendation",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "days_since_rec", "op": "gt", "value": 30 },
+      "explanation": "USCIS must receive the Form I-765 within 30 days of the DSO's recommendation; later applications are denied and the fee is lost.",
+      "remediation": ["Ask your DSO for a new recommendation before filing, and file online so the receipt date is immediate."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "us-dhs-opt", "quote": "Applications received by USCIS after day 30 will be denied" },
+        { "source_id": "us-dhs-opt", "quote": "The student will lose the application fee." }
+      ]
+    },
+    {
+      "id": "i20-unsigned",
+      "title": "I-20 not signed or not endorsed for OPT",
+      "severity": "critical",
+      "weight": 45,
+      "when": { "var": "i20_signed", "op": "falsy" },
+      "explanation": "USCIS denies the Form I-765 without a Form I-20 that is signed and endorsed for the requested employment.",
+      "remediation": ["Sign the I-20 and check that the DSO signed and dated the School Attestation before you upload it."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-cisomb-opt-tips", "quote": "USCIS will deny your Form I-765 if you do not include a Form I-20 that has been signed and properly endorsed for the type of employment authorization requested." }]
+    },
+    {
+      "id": "early-start",
+      "title": "Starting work before the EAD start date",
+      "severity": "critical",
+      "weight": 50,
+      "when": { "var": "start_before_ead", "op": "truthy" },
+      "explanation": "You must not begin working before the start date on the EAD.",
+      "remediation": ["Agree a start date on or after the EAD start date with your employer."],
+      "basis": "official",
+      "evidence": [{ "source_id": "us-dhs-opt", "quote": "The student must not begin working before the start date on the EAD." }]
+    },
+    {
+      "id": "address",
+      "title": "EAD may not reach you",
+      "severity": "medium",
+      "weight": 10,
+      "when": { "var": "address_current", "op": "falsy" },
+      "explanation": "USPS does not forward the EAD to a new address and does not deliver it if your name is not on the mailbox.",
+      "remediation": ["Update your address with USCIS and with USPS separately, and put your name on the mailbox."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "us-cisomb-opt-tips", "quote": "USPS will not forward your EAD to a new address." },
+        { "source_id": "us-cisomb-opt-tips", "quote": "USPS will not deliver your EAD if your name is not listed on the mailbox." }
+      ]
+    }
+  ]
+}

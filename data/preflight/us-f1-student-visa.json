@@ -1,0 +1,172 @@
+{
+  "id": "preflight-us-f1-student-visa",
+  "workflow_id": "us-f1-student-visa",
+  "title": "US F-1 visa: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "sevp_school",
+      "label": "My school is SEVP-certified",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "funds_cover",
+      "label": "My (or my sponsor's) funds cover tuition and living costs for the study period",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "i20_signed",
+      "label": "My I-20 is signed by me and the DSO",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "under_18",
+      "label": "I'm under 18",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "sevis_paid",
+      "label": "I paid the I-901 SEVIS fee and printed the receipt",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "bring_financials",
+      "label": "I'll bring my financial evidence to the interview",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "not-sevp",
+      "title": "School is not SEVP-certified",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "sevp_school",
+        "op": "falsy"
+      },
+      "explanation": "Only SEVP-certified schools issue the Form I-20 that F-1 students need.",
+      "remediation": [
+        "Check the school's SEVP certification before paying deposits."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "us-dhs-i20",
+          "quote": "Once accepted into a Student and Exchange Visitor Program (SEVP)-certified school, nonimmigrant students will receive a Form I-20 from their designated school official (DSO)."
+        }
+      ]
+    },
+    {
+      "id": "funds",
+      "title": "Funds don't cover tuition and living costs",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "funds_cover",
+        "op": "falsy"
+      },
+      "explanation": "You must show that you or a sponsor have sufficient funds for tuition and living expenses during the period of study; the school checks this before issuing the I-20.",
+      "remediation": [
+        "Add a sponsor's bank statements and documentation, or a scholarship letter, until the I-20 cost estimate is covered."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "us-dhs-financial",
+          "quote": "A prospective student must have financial evidence showing that they or a sponsor has sufficient funds to cover tuition and living expenses during the period of intended study."
+        }
+      ]
+    },
+    {
+      "id": "unsigned-i20",
+      "title": "Form I-20 not signed",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "i20_signed",
+        "op": "falsy"
+      },
+      "explanation": "You and your DSO must both sign the I-20 (a parent signs for students under 18).",
+      "remediation": [
+        "Sign the I-20 before the interview; ask the DSO for a signed copy if theirs is missing."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "us-dhs-i20",
+          "quote": "You and your DSO must both sign the Form I-20."
+        }
+      ]
+    },
+    {
+      "id": "minor",
+      "title": "Under 18: a parent signs the I-20",
+      "severity": "info",
+      "weight": 0,
+      "when": {
+        "var": "under_18",
+        "op": "truthy"
+      },
+      "explanation": "If you are under 18, your parents must sign the Form I-20 for you.",
+      "remediation": [
+        "Have a parent sign the I-20."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "us-dhs-i20",
+          "quote": "If you are under age 18, your parents must sign the Form I-20 for you."
+        }
+      ]
+    },
+    {
+      "id": "sevis-unpaid",
+      "title": "SEVIS fee unpaid or no receipt",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "sevis_paid",
+        "op": "falsy"
+      },
+      "explanation": "The I-901 SEVIS fee must be paid before a visa is issued, and proof of payment is presented at the interview.",
+      "remediation": [
+        "Pay $350 on FMJfee.com and print the confirmation before the interview."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "us-dhs-i901",
+          "quote": "you must present proof of your I-901 SEVIS Fee payment at your visa interview."
+        }
+      ]
+    },
+    {
+      "id": "no-financials",
+      "title": "Not bringing financial evidence to the interview",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "bring_financials",
+        "op": "falsy"
+      },
+      "explanation": "Prospective students must bring their evidence of financial ability when applying for their student visa.",
+      "remediation": [
+        "Bring the same financial documents the school saw, with originals."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "us-dhs-financial",
+          "quote": "prospective students must bring their evidence of financial ability when applying for their student visa"
+        }
+      ]
+    }
+  ]
+}

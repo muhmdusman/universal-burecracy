@@ -1,0 +1,638 @@
+[
+  {
+    "id": "eu-erasmus-emjm-students",
+    "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+    "title": "Erasmus Mundus Joint Masters (students)",
+    "publisher": "European Commission, Erasmus+",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "eu-eacea-emjm-catalogue",
+    "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+    "title": "Erasmus Mundus Catalogue",
+    "publisher": "European Education and Culture Executive Agency (EACEA)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "eu-erasmus-programme-guide-emjm",
+    "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+    "title": "Erasmus+ Programme Guide: Erasmus Mundus Action",
+    "publisher": "European Commission, Erasmus+ Programme Guide",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-student-visa",
+    "url": "https://pakistan.diplo.de/pk-en/service/2-study-visa-seite-1676104",
+    "title": "Visa: Students (application procedure for student visa)",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-student-leaflet",
+    "url": "https://pakistan.diplo.de/resource/blob/2208710/8700e67dd4600fe39730aa32fec307ab/study-visa-leaflet-data.pdf",
+    "title": "Student checklist (§ 16b Residence Act), PDF, Stand 10/2023",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "en",
+    "notes": "Downloadable checklist; dated October 2023 and older than the HTML finance page."
+  },
+  {
+    "id": "de-pk-mission-finance",
+    "url": "https://pakistan.diplo.de/pk-en/service/1995528-1995528",
+    "title": "How to finance your stay",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-visa-general",
+    "url": "https://pakistan.diplo.de/pk-en/service/2208622-2208622",
+    "title": "Visa: General Information (processing times, fees, remonstration)",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-legal",
+    "url": "https://pakistan.diplo.de/pk-en/service/legal-uess-1680522",
+    "title": "Legal: notarizations, certified copies, translations, blocked account release letters",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-aa-blocked-account",
+    "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
+    "title": "Opening and closing a blocked bank account",
+    "publisher": "Federal Foreign Office (Auswärtiges Amt)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "hcch-apostille-status",
+    "url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+    "title": "Status table: Convention of 5 October 1961 Abolishing the Requirement of Legalisation for Foreign Public Documents",
+    "publisher": "Hague Conference on Private International Law (HCCH)",
+    "kind": "official",
+    "format": "html",
+    "language": "en"
+  },
+  {
+    "id": "hcch-apostille-pakistan-objections",
+    "url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1466&disp=type",
+    "title": "Apostille Convention: objections to the accession of Pakistan",
+    "publisher": "Hague Conference on Private International Law (HCCH)",
+    "kind": "official",
+    "format": "html",
+    "language": "en"
+  },
+  {
+    "id": "pk-hec-degree-attestation",
+    "url": "https://www.hec.gov.pk/english/services/students/DAS/Pages/Degree-Attestation.aspx",
+    "title": "Degree Attestation: Attestation of Degrees/Diplomas/Certificates",
+    "publisher": "Higher Education Commission (HEC) Pakistan",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "PK",
+    "language": "en",
+    "notes": "hec.gov.pk times out from the build region; verified through the reader-proxy fallback (recorded in the ledger)."
+  },
+  {
+    "id": "pk-hec-eservices-manual",
+    "url": "https://eservices.hec.gov.pk/assets/manuals/AttestationDetails-Manual.pdf",
+    "title": "E-Service (Web Portal) Attestation Details manual (legacy)",
+    "publisher": "Higher Education Commission (HEC) Pakistan",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "PK",
+    "language": "en",
+    "notes": "Manual for the previous courier/normal/urgent attestation modes, still hosted on the e-services portal."
+  },
+  {
+    "id": "pk-embassy-berlin-attestations",
+    "url": "https://pakemb.de/consular-services/attestations/",
+    "title": "Attestations (legalization of documents)",
+    "publisher": "Embassy of Pakistan, Berlin",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "PK",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-tenancy-deposit-protection",
+    "url": "https://www.gov.uk/tenancy-deposit-protection/print",
+    "title": "Tenancy deposit protection (printable guide)",
+    "publisher": "GOV.UK",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB-ENG",
+    "language": "en",
+    "notes": "Covers England and Wales; Scotland and Northern Ireland have separate schemes."
+  },
+  {
+    "id": "gb-govuk-late-commercial-payments",
+    "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/print",
+    "title": "Late commercial payments: charging interest and debt recovery (printable guide)",
+    "publisher": "GOV.UK",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "us-healthcare-gov-internal-appeals",
+    "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+    "title": "Internal appeals",
+    "publisher": "HealthCare.gov (U.S. Centers for Medicare & Medicaid Services)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-cms-medical-bill-rights",
+    "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
+    "title": "Medical bill rights (No Surprises Act)",
+    "publisher": "U.S. Centers for Medicare & Medicaid Services",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-student-visa",
+    "url": "https://www.gov.uk/student-visa/print",
+    "title": "Student visa (printable guide)",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-tb-test",
+    "url": "https://www.gov.uk/tb-test-visa/print",
+    "title": "Tuberculosis tests for visa applicants (printable guide)",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-ihs",
+    "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+    "title": "Pay for UK healthcare as part of your immigration application: how much you pay",
+    "publisher": "GOV.UK",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-eligibility",
+    "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+    "title": "Chevening eligibility criteria",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-work-experience",
+    "url": "https://www.chevening.org/scholarships/who-can-apply/work-experience/",
+    "title": "Work experience requirements",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-timeline",
+    "url": "https://www.chevening.org/scholarships/application-timeline/",
+    "title": "Chevening Scholarship application timeline (2027/28)",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-scholarships",
+    "url": "https://www.chevening.org/scholarships/",
+    "title": "Chevening Scholarships",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "chevening-pakistan",
+    "url": "https://www.chevening.org/scholarship/pakistan/",
+    "title": "Chevening Scholarships: Pakistan",
+    "publisher": "Chevening (UK Foreign, Commonwealth & Development Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "PK",
+    "language": "en"
+  },
+  {
+    "id": "eu-youreurope-air-passenger-rights",
+    "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+    "title": "Air passenger rights (Your Europe)",
+    "publisher": "European Union (Your Europe)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en"
+  },
+  {
+    "id": "eu-eurlex-reg-261-2004",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32004R0261",
+    "title": "Regulation (EC) No 261/2004 (consolidated legal text)",
+    "publisher": "EUR-Lex (Publications Office of the EU)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "EU",
+    "language": "en",
+    "notes": "Reference only: EUR-Lex serves a JavaScript bot challenge (HTTP 202) to automated fetches, so it is recorded as bot_blocked_manual_check and backs no quotes."
+  },
+  {
+    "id": "ca-ircc-study-eligibility",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility.html",
+    "title": "Study permit: who can apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-study-documents",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+    "title": "Study permit: get the right documents",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-study-financial",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+    "title": "Study permit: proof of financial support",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-study-apply",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html",
+    "title": "Study permit: how to apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-fees",
+    "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+    "title": "Fee list",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "us-dhs-i901",
+    "url": "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee",
+    "title": "Paying the I-901 SEVIS Fee",
+    "publisher": "Study in the States (U.S. Department of Homeland Security)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-dhs-i20",
+    "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+    "title": "Students and the Form I-20",
+    "publisher": "Study in the States (U.S. Department of Homeland Security)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-dhs-visa",
+    "url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
+    "title": "Applying for a Visa to Travel to the United States",
+    "publisher": "Study in the States (U.S. Department of Homeland Security)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-dhs-financial",
+    "url": "https://studyinthestates.dhs.gov/students/prepare/financial-ability",
+    "title": "Financial Ability",
+    "publisher": "Study in the States (U.S. Department of Homeland Security)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-ice-i901-fees",
+    "url": "https://www.ice.gov/sevis/i901",
+    "title": "I-901 SEVIS Fee",
+    "publisher": "U.S. Immigration and Customs Enforcement (SEVP)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-state-student-visa",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+    "title": "Student Visa",
+    "publisher": "U.S. Department of State",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en",
+    "notes": "Reference only: Cloudflare blocks automated fetches (403) and the reader proxy, so it is recorded as bot_blocked_manual_check and backs no quotes. Check visa fees and timing there manually."
+  },
+  {
+    "id": "de-pk-mission-opportunity-card",
+    "url": "https://pakistan.diplo.de/pk-en/service/2632954-2632954",
+    "title": "Opportunity Card (Jobseeking)",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-opportunity-card-checklist",
+    "url": "https://pakistan.diplo.de/resource/blob/2660740/fbda69ed9a7f88712ee01d161e67cff9/opportunity-card-pdf-data.pdf",
+    "title": "Visa application preparation and checklist: Opportunity Card (Section 20a Residence Act), PDF 10/24",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-pk-mission-blue-card",
+    "url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356",
+    "title": "EU Blue Card",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "DE",
+    "language": "en",
+    "notes": "Salary thresholds on this page are labelled 'as per 2025'; the Federal Ministry of the Interior's notices in the Federal Gazette set the 2026 and 2027 amounts."
+  },
+  {
+    "id": "de-pk-mission-blue-card-checklist",
+    "url": "https://pakistan.diplo.de/resource/blob/2582880/797f5cdeb94793eaab61aa14ab185c47/eu-blue-card-pdf-data.pdf",
+    "title": "Visa application preparation and checklist: EU Blue Card (Section 18g Residence Act), PDF 10/24",
+    "publisher": "German Missions in Pakistan (Federal Foreign Office)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "en"
+  },
+  {
+    "id": "de-bmi-blue-card-salary-2026",
+    "url": "https://www.bundesanzeiger.de/pub/publication/REViP4bN6jVdpGxPaiQ/content/REViP4bN6jVdpGxPaiQ/BAnz%20AT%2018.12.2025%20B3.pdf",
+    "title": "Bekanntmachung zu § 18g AufenthG über die Mindestgehälter für die Blaue Karte EU (2026), BAnz AT 18.12.2025 B3",
+    "publisher": "Bundesministerium des Innern (Bundesanzeiger)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "de"
+  },
+  {
+    "id": "de-bmi-blue-card-salary-2027",
+    "url": "https://www.bundesanzeiger.de/pub/publication/A27XnceQ8Ml0GZYYyQ9/content/A27XnceQ8Ml0GZYYyQ9/BAnz%20AT%2022.12.2026%20B2.pdf",
+    "title": "Bekanntmachung zu § 18g AufenthG über die Mindestgehälter für die Blaue Karte EU (2027), BAnz AT 22.12.2026 B2",
+    "publisher": "Bundesministerium des Innern (Bundesanzeiger)",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "DE",
+    "language": "de"
+  },
+  {
+    "id": "gb-govuk-graduate-visa",
+    "url": "https://www.gov.uk/graduate-visa",
+    "title": "Graduate visa: overview",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-course",
+    "url": "https://www.gov.uk/graduate-visa/course-you-studied",
+    "title": "Graduate visa: the course you studied",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-costs",
+    "url": "https://www.gov.uk/graduate-visa/how-much-it-costs",
+    "title": "Graduate visa: how much it costs",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-documents",
+    "url": "https://www.gov.uk/graduate-visa/documents-youll-need-to-apply",
+    "title": "Graduate visa: documents you'll need to apply",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "gb-govuk-graduate-visa-apply",
+    "url": "https://www.gov.uk/graduate-visa/apply",
+    "title": "Graduate visa: apply",
+    "publisher": "GOV.UK (UK Visas and Immigration)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "GB",
+    "language": "en"
+  },
+  {
+    "id": "us-dhs-opt",
+    "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+    "title": "F-1 Optional Practical Training (OPT)",
+    "publisher": "Study in the States (U.S. Department of Homeland Security)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-uscis-i765",
+    "url": "https://www.uscis.gov/i-765",
+    "title": "I-765, Application for Employment Authorization",
+    "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-uscis-pm-practical-training",
+    "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+    "title": "USCIS Policy Manual, Volume 2, Part F, Chapter 5: Practical Training",
+    "publisher": "U.S. Citizenship and Immigration Services (USCIS)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "us-cisomb-opt-tips",
+    "url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+    "title": "How F-1 Students Seeking Optional Practical Training Can Avoid Form I-765 Delays (revised January 2025)",
+    "publisher": "DHS Office of the Citizenship and Immigration Services Ombudsman",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "US",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-about",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+    "title": "Post-graduation work permit: About the PGWP",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-eligibility",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+    "title": "Post-graduation work permit: Who can apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-documents",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+    "title": "Post-graduation work permit: Get the right documents",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-apply",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+    "title": "Post-graduation work permit: How to apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-pgwp-after",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/after-you-apply.html",
+    "title": "Post-graduation work permit: After you apply",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "ca-ircc-help-pgwp-180",
+    "url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+    "title": "Help Centre: Can I apply for a post-graduation work permit before I get my diploma?",
+    "publisher": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "CA",
+    "language": "en"
+  },
+  {
+    "id": "jp-pk-embassy-mext-research",
+    "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+    "title": "MEXT Research Scholarship 2027 (for Masters and Ph.D)",
+    "publisher": "Embassy of Japan in Pakistan",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "JP",
+    "language": "en",
+    "notes": "Blocks direct HTTP clients (403); rendered with Crawl4AI."
+  },
+  {
+    "id": "jp-studyinjapan-mext-research",
+    "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+    "title": "MEXT Scholarship for 2027: Embassy Recommendation (Research Students)",
+    "publisher": "Study in Japan (JASSO, government-approved)",
+    "kind": "official",
+    "format": "html",
+    "jurisdiction": "JP",
+    "language": "en"
+  },
+  {
+    "id": "jp-mext-research-guidelines-2027",
+    "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+    "title": "Japanese Government (MEXT) Scholarship for 2027: Application Guidelines (Research Students, Embassy Recommendation)",
+    "publisher": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), via Study in Japan",
+    "kind": "official",
+    "format": "pdf",
+    "jurisdiction": "JP",
+    "language": "en"
+  }
+]

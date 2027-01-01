@@ -1,0 +1,35 @@
+{
+  "name": "clearpath",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ClearPath: a zero-runtime-cost, static-first bureaucracy and opportunity operating system.",
+  "license": "MIT",
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @clearpath/web dev",
+    "data:compile": "node --experimental-strip-types scripts/compile-data.ts",
+    "data:validate": "node --experimental-strip-types scripts/compile-data.ts --check",
+    "build": "pnpm data:compile && pnpm --filter @clearpath/web build",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "lint": "pnpm -r --parallel lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "check": "pnpm data:validate && pnpm typecheck && pnpm lint && pnpm test",
+    "shots": "node scripts/screenshots.mjs",
+    "mcp": "node packages/mcp-server/src/index.ts",
+    "links": "node scripts/check-links.mjs",
+    "links:external": "node scripts/check-links.mjs --external"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

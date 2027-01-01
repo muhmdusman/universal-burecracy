@@ -1,0 +1,546 @@
+{
+  "id": "gb-student-visa",
+  "title": "UK Student visa (applying from outside the UK)",
+  "category": "visa",
+  "summary": {
+    "eli15": "To study in the UK you need a Student visa. Your university gives you a CAS number, you prove you have held enough money for 28 days in a row, and residents of some countries (including Pakistan) need a TB test first. Timing matters: the bank evidence and the TB certificate both go stale.",
+    "standard": "Apply up to 6 months before the course, with a Confirmation of Acceptance for Studies (CAS), the £558 fee plus the Immigration Health Surcharge (£776 per year for students), and funds for course fees plus £1,570/month in London or £1,203/month elsewhere (up to 9 months) held for 28 consecutive days ending within 31 days of applying. TB certificates are valid for 6 months from the x-ray. Decisions usually take 3 weeks from outside the UK."
+  },
+  "jurisdictions": [
+    "GB"
+  ],
+  "origins": [
+    "*"
+  ],
+  "destinations": [
+    "GB"
+  ],
+  "intents": [
+    "student visa",
+    "study visa",
+    "uk visa",
+    "study in the uk",
+    "master's in the uk",
+    "masters in uk",
+    "cas",
+    "tier 4",
+    "student route",
+    "visa"
+  ],
+  "example_goal": "Pakistani CS graduate → master's in London, start Sep 2027",
+  "tags": [
+    "uk",
+    "student",
+    "visa",
+    "funds",
+    "tb-test"
+  ],
+  "cycle": {
+    "varies_by_cycle": false,
+    "note": "Maintenance amounts and fees are set by UKVI and change occasionally; re-check before applying."
+  },
+  "last_verified": "2026-12-30",
+  "official_portal": {
+    "name": "GOV.UK: Apply for a Student visa",
+    "url": "https://www.gov.uk/student-visa"
+  },
+  "documents": [
+    {
+      "id": "cas",
+      "name": "Confirmation of Acceptance for Studies (CAS)"
+    },
+    {
+      "id": "tb-certificate",
+      "name": "TB test certificate",
+      "max_age_days": 182,
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tb-test",
+          "quote": "you’ll be given a certificate which is valid for 6 months from the date of your x-ray."
+        }
+      ]
+    },
+    {
+      "id": "funds-evidence",
+      "name": "28-day funds evidence (bank statement)",
+      "max_age_days": 31,
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The end date of the 28-day period must be within 31 days of the date you apply for your visa."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "offer-cas",
+      "title": "Accept your offer and get your CAS",
+      "kind": "decision",
+      "lane": "admission",
+      "text": {
+        "eli15": "Once your university offers you a place and you accept, it sends you a CAS reference number. You need it to apply.",
+        "standard": "After you accept an offer, your licensed sponsor issues a Confirmation of Acceptance for Studies (CAS) reference, which also states the course fees you must be able to pay."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 7,
+        "typical": 21,
+        "max": 45
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "cas"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "Once they’ve offered you a place on the course, your education provider will send you a reference number called a Confirmation of Acceptance for Studies."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "tb-test",
+      "title": "TB test at an approved clinic (if you live in a listed country)",
+      "kind": "appointment",
+      "lane": "documents",
+      "text": {
+        "eli15": "If you live in a listed country such as Pakistan and are coming for 6 months or more, get a TB x-ray at an approved clinic. The certificate only lasts 6 months, so don't do it too early.",
+        "standard": "Applicants coming for 6 months or more who live in a listed country (Pakistan is listed) need a TB certificate from an approved clinic. It is valid for 6 months from the x-ray date, so time it to fall within 6 months of your application."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 2,
+        "typical": 7,
+        "max": 14
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "tb-certificate"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tb-test",
+          "quote": "you’re coming to the UK for 6 months or more"
+        },
+        {
+          "source_id": "gb-govuk-tb-test",
+          "quote": "you’ll be given a certificate which is valid for 6 months from the date of your x-ray."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "tb-test"
+      ],
+      "optional": true
+    },
+    {
+      "id": "hold-funds",
+      "title": "Hold the required money for 28 days in a row",
+      "kind": "wait",
+      "lane": "funding",
+      "text": {
+        "eli15": "Keep enough money for your course fees and living costs in your account for 28 days straight. The 28 days must end no more than 31 days before you apply.",
+        "standard": "Show course fees for one academic year plus £1,570/month (London) or £1,203/month (elsewhere) for up to 9 months, held for at least 28 consecutive days; the end of that period must be within 31 days of your application date."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 28,
+        "typical": 28,
+        "max": 30
+      },
+      "duration_basis": "official",
+      "produces": [
+        "funds-evidence"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You must have this money for at least 28 days in a row."
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The end date of the 28-day period must be within 31 days of the date you apply for your visa."
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,570 per month (for up to 9 months) for courses in London"
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,203 per month (for up to 9 months) for courses outside London"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "maintenance-funds"
+      ],
+      "optional": false,
+      "duration_evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You must have this money for at least 28 days in a row."
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The end date of the 28-day period must be within 31 days of the date you apply for your visa."
+        }
+      ]
+    },
+    {
+      "id": "apply-online",
+      "title": "Apply online: £558 fee + Immigration Health Surcharge",
+      "kind": "application",
+      "lane": "visa",
+      "text": {
+        "eli15": "Fill in the online form, pay the £558 visa fee and the health surcharge (£776 for each year). You can apply up to 6 months before your course starts.",
+        "standard": "Apply online no earlier than 6 months before the course starts, using your CAS. Pay the £558 application fee and the Immigration Health Surcharge, which is £776 per year for students."
+      },
+      "depends_on": [
+        "offer-cas",
+        "hold-funds",
+        "tb-test"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 2,
+        "max": 5
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [
+        {
+          "doc_id": "cas"
+        },
+        {
+          "doc_id": "tb-certificate"
+        },
+        {
+          "doc_id": "funds-evidence"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The earliest you can apply for a visa is 6 months before you start your course."
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£558 to apply for a Student visa from outside the UK"
+        },
+        {
+          "source_id": "gb-govuk-ihs",
+          "quote": "£776 per year for students, their dependants, and those on a Youth Mobility Scheme visa, for example £1,552 for a 2-year visa"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "visa-fee",
+        "ihs"
+      ],
+      "optional": false,
+      "portal": {
+        "name": "GOV.UK: Apply for a Student visa",
+        "url": "https://www.gov.uk/student-visa/apply"
+      },
+      "opens_days_before_target": 183
+    },
+    {
+      "id": "biometrics",
+      "title": "Biometrics appointment at a visa application centre",
+      "kind": "appointment",
+      "lane": "visa",
+      "text": {
+        "eli15": "Book a visa centre appointment for your fingerprints and photo. Most centres have free slots within 5 working days; some locations charge £76.50.",
+        "standard": "Most visa application centres offer free appointments within 5 working days; in some locations a standard appointment costs £76.50, or you can travel to a centre with free appointments."
+      },
+      "depends_on": [
+        "apply-online"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 5,
+        "max": 10
+      },
+      "duration_basis": "official",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "Most visa application centres offer free appointments within 5 working days. In some locations you’ll need to pay £76.50 for a standard appointment."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "vac-appointment"
+      ],
+      "optional": false
+    },
+    {
+      "id": "decision",
+      "title": "Decision (usually within 3 weeks)",
+      "kind": "wait",
+      "lane": "visa",
+      "text": {
+        "eli15": "From outside the UK you usually hear back within 3 weeks.",
+        "standard": "UKVI usually decides applications made from outside the UK within 3 weeks of the biometrics appointment."
+      },
+      "depends_on": [
+        "biometrics"
+      ],
+      "duration_days": {
+        "min": 10,
+        "typical": 21,
+        "max": 35
+      },
+      "duration_basis": "official",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You’ll usually get a decision within 3 weeks."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false,
+      "duration_evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You’ll usually get a decision within 3 weeks."
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Travel on or after the visa start date",
+      "kind": "travel",
+      "lane": "visa",
+      "text": {
+        "eli15": "Don't fly before the start date printed on your visa, even if your course starts earlier.",
+        "standard": "You must not travel to the UK before the start date on your visa, regardless of when your course begins."
+      },
+      "depends_on": [
+        "decision"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 3,
+        "max": 14
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You must not travel to the UK before the start date given on your visa, no matter when your course starts."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "visa-fee",
+      "label": "Student visa fee (outside the UK)",
+      "kind": "fee",
+      "value": 558,
+      "unit": "GBP",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£558 to apply for a Student visa from outside the UK"
+        }
+      ]
+    },
+    {
+      "id": "ihs-students",
+      "label": "Immigration Health Surcharge for students",
+      "kind": "fee",
+      "value": 776,
+      "unit": "GBP/year",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-ihs",
+          "quote": "£776 per year for students, their dependants, and those on a Youth Mobility Scheme visa, for example £1,552 for a 2-year visa"
+        }
+      ]
+    },
+    {
+      "id": "maintenance-london",
+      "label": "Living costs, London",
+      "kind": "amount",
+      "value": 1570,
+      "unit": "GBP/month (≤9 months)",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,570 per month (for up to 9 months) for courses in London"
+        }
+      ]
+    },
+    {
+      "id": "maintenance-outside",
+      "label": "Living costs, outside London",
+      "kind": "amount",
+      "value": 1203,
+      "unit": "GBP/month (≤9 months)",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,203 per month (for up to 9 months) for courses outside London"
+        }
+      ]
+    },
+    {
+      "id": "funds-rule",
+      "label": "Funds held / statement age",
+      "kind": "rule",
+      "value": "28 days held, ending ≤31 days before applying",
+      "unit": "rule",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You must have this money for at least 28 days in a row."
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The end date of the 28-day period must be within 31 days of the date you apply for your visa."
+        }
+      ]
+    },
+    {
+      "id": "tb-validity",
+      "label": "TB certificate validity",
+      "kind": "validity",
+      "value": 6,
+      "unit": "months from x-ray",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tb-test",
+          "quote": "you’ll be given a certificate which is valid for 6 months from the date of your x-ray."
+        }
+      ]
+    },
+    {
+      "id": "earliest-apply",
+      "label": "Earliest application",
+      "kind": "rule",
+      "value": "6 months before course start",
+      "unit": "rule",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The earliest you can apply for a visa is 6 months before you start your course."
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "id": "visa-fee",
+      "label": "Student visa application fee",
+      "category": "official_fee",
+      "amount": {
+        "min": 558,
+        "max": 558,
+        "currency": "GBP"
+      },
+      "basis": "official",
+      "per": "per_application",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£558 to apply for a Student visa from outside the UK"
+        }
+      ]
+    },
+    {
+      "id": "ihs",
+      "label": "Immigration Health Surcharge (per year of visa)",
+      "category": "insurance",
+      "amount": {
+        "min": 776,
+        "max": 776,
+        "currency": "GBP"
+      },
+      "basis": "official",
+      "per": "per_year",
+      "note": "Charged for the whole visa length; part years are charged proportionally.",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-ihs",
+          "quote": "£776 per year for students, their dependants, and those on a Youth Mobility Scheme visa, for example £1,552 for a 2-year visa"
+        }
+      ]
+    },
+    {
+      "id": "maintenance-funds",
+      "label": "Living-cost funds to hold for 28 days (9 months)",
+      "category": "proof_of_funds",
+      "amount": {
+        "min": 10827,
+        "max": 14130,
+        "currency": "GBP"
+      },
+      "basis": "official",
+      "locked_funds": true,
+      "refundable": true,
+      "note": "£1,203 × 9 outside London to £1,570 × 9 in London, on top of first-year course fees in your CAS. Your own money, but it must stay in the account for 28 days.",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,570 per month (for up to 9 months) for courses in London"
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,203 per month (for up to 9 months) for courses outside London"
+        }
+      ]
+    },
+    {
+      "id": "vac-appointment",
+      "label": "Visa centre appointment (some locations)",
+      "category": "biometrics",
+      "amount": {
+        "min": 0,
+        "max": 76.5,
+        "currency": "GBP"
+      },
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "Most visa application centres offer free appointments within 5 working days. In some locations you’ll need to pay £76.50 for a standard appointment."
+        }
+      ]
+    },
+    {
+      "id": "tb-test",
+      "label": "TB test at an approved clinic",
+      "category": "testing",
+      "basis": "official",
+      "conditional": true,
+      "note": "Price set by the clinic; required if you live in a listed country.",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tb-test",
+          "quote": "you’ll be given a certificate which is valid for 6 months from the date of your x-ray."
+        }
+      ]
+    }
+  ],
+  "requires_workflows": [],
+  "disclaimer": "Covers applications from outside the UK. Amounts and rules change; GOV.UK is authoritative."
+}

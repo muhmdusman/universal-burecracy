@@ -1,0 +1,201 @@
+{
+  "id": "medical_bill",
+  "title": "Medical & hospital bills (US)",
+  "last_reviewed": "2026-12-30",
+  "description": "Itemised hospital bills, statements and collection notices.",
+  "detect": [
+    {
+      "re": "\\b(statement|itemi[sz]ed|account\\s+balance|amount\\s+due|patient\\s+responsibility)\\b"
+    },
+    {
+      "re": "\\b(hospital|clinic|physician|provider)\\b"
+    },
+    {
+      "re": "\\b(CPT|HCPCS)\\b"
+    },
+    {
+      "re": "\\bdate\\s+of\\s+service\\b"
+    }
+  ],
+  "rules": [
+    {
+      "id": "duplicate-line-items",
+      "pack": "medical_bill",
+      "title": "Duplicate line items",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "(?!)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "The same procedure code and amount appear more than once. Duplicates are one of the most common billing errors.",
+      "pushback": "Please remove or explain the duplicated charges for the same code and amount on the same account.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": [],
+      "special": "duplicate_line_items"
+    },
+    {
+      "id": "emergency-out-of-network",
+      "pack": "medical_bill",
+      "title": "Out-of-network emergency bill",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bout-?of-?network\\b.{0,120}?\\bemergenc\\w*|\\bemergenc\\w*\\b.{0,120}?\\bout-?of-?network\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "For emergency room visits, the No Surprises Act protects you from unexpected out-of-network bills.",
+      "pushback": "This bill is for emergency care. Under the No Surprises Act my responsibility is limited to in-network cost sharing; please correct the balance.",
+      "jurisdictions": [
+        "US"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "us-cms-medical-bill-rights",
+          "quote": "The No Surprises Act protects you from unexpected out-of-network medical bills for emergency room visits."
+        }
+      ]
+    },
+    {
+      "id": "estimate-gap",
+      "pack": "medical_bill",
+      "title": "Bill vs good-faith estimate",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(good\\s+faith\\s+)?estimate\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "If you were uninsured or self-paying and the bill is at least $400 more than your good faith estimate, you can dispute it.",
+      "pushback": "My bill exceeds the good faith estimate by $[amount]. I am initiating the patient-provider dispute process.",
+      "jurisdictions": [
+        "US"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "us-cms-medical-bill-rights",
+          "quote": "dispute your bill if it’s at least $400 more than the estimate."
+        }
+      ]
+    },
+    {
+      "id": "balance-billing",
+      "pack": "medical_bill",
+      "title": "Balance billing",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bbalance\\s+bill\\w*"
+        },
+        {
+          "re": "\\bbalance\\s+(due\\s+)?after\\s+insurance\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Check that the balance matches your plan's explanation of benefits before you pay.",
+      "pushback": "Please reconcile this balance with my insurer's explanation of benefits; I will pay the patient responsibility shown there.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "facility-fee",
+      "pack": "medical_bill",
+      "title": "Facility fee",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bfacility\\s+fee\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Facility fees can apply even for short outpatient visits; ask whether it was disclosed in advance.",
+      "pushback": "Please explain the facility fee and confirm whether it was disclosed before the visit.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "collections-threat",
+      "pack": "medical_bill",
+      "title": "Collections threat",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bcollections?\\s+agency\\b"
+        },
+        {
+          "re": "\\b(sent|referred|turned\\s+over)\\s+to\\s+collections?\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Ask for an itemised bill and dispute errors in writing before the account is referred.",
+      "pushback": "I dispute this balance and request an itemised bill; please do not refer the account to collections while the dispute is open.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "not-itemised",
+      "pack": "medical_bill",
+      "title": "Not itemised (no procedure codes)",
+      "severity": "medium",
+      "mode": "absence",
+      "patterns": [
+        {
+          "re": "\\b(CPT|HCPCS)\\b"
+        },
+        {
+          "re": "\\b\\d{5}\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [
+        {
+          "re": "\\b(amount\\s+due|balance|total)\\b"
+        }
+      ],
+      "window_chars": 240,
+      "explanation": "Without line items and codes you cannot check what you are paying for.",
+      "pushback": "Please send a fully itemised bill with dates of service, procedure codes and unit prices.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    }
+  ],
+  "sample": "FICTIONAL SAMPLE: HOSPITAL STATEMENT\n\nPatient: J. Doe    Date of service: 03/14    Emergency department (out-of-network)\n\nCPT 99285  Emergency dept visit, high complexity   $1,450.00\nCPT 71046  Chest X-ray, 2 views                     $320.00\nCPT 71046  Chest X-ray, 2 views                     $320.00\nCPT 36415  Routine venipuncture                     $45.00\nFacility fee                                         $980.00\n\nBalance after insurance: $3,115.00\nYour good faith estimate was $1,900.00.\nIf unpaid within 30 days this account will be sent to collections."
+}

@@ -1,0 +1,254 @@
+{
+  "id": "preflight-gb-student-visa",
+  "workflow_id": "gb-student-visa",
+  "title": "UK Student visa: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "london",
+      "label": "My course is in London",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "funds_per_month",
+      "label": "Living-cost money I can show per month (excluding fees)",
+      "type": "number",
+      "min": 0,
+      "max": 3000,
+      "step": 10,
+      "unit": "GBP",
+      "default": 1203
+    },
+    {
+      "id": "days_held",
+      "label": "Days the money has been in my account without dipping",
+      "type": "number",
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "unit": "days",
+      "default": 28
+    },
+    {
+      "id": "days_since_period_end",
+      "label": "Days between the end of that 28-day period and my application",
+      "type": "number",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "unit": "days",
+      "default": 10
+    },
+    {
+      "id": "tb_listed_country",
+      "label": "I live in a TB-test country (e.g. Pakistan) and will stay 6+ months",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "tb_age_days",
+      "label": "Age of my TB certificate on application day",
+      "type": "number",
+      "min": 0,
+      "max": 365,
+      "step": 1,
+      "unit": "days",
+      "default": 60
+    },
+    {
+      "id": "months_before_course",
+      "label": "Months between my application and course start",
+      "type": "number",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "months",
+      "default": 3
+    }
+  ],
+  "rules": [
+    {
+      "id": "funds-too-low-london",
+      "title": "Living-cost funds below the London rate",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "all": [
+          {
+            "var": "london",
+            "op": "truthy"
+          },
+          {
+            "var": "funds_per_month",
+            "op": "lt",
+            "value": 1570
+          }
+        ]
+      },
+      "explanation": "London courses need £1,570 per month (up to 9 months) on top of course fees.",
+      "remediation": [
+        "Raise the balance to at least £14,130 plus unpaid first-year fees, then hold it for 28 days."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,570 per month (for up to 9 months) for courses in London"
+        }
+      ]
+    },
+    {
+      "id": "funds-too-low",
+      "title": "Living-cost funds below the outside-London rate",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "all": [
+          {
+            "var": "london",
+            "op": "falsy"
+          },
+          {
+            "var": "funds_per_month",
+            "op": "lt",
+            "value": 1203
+          }
+        ]
+      },
+      "explanation": "Courses outside London need £1,203 per month (up to 9 months) on top of course fees.",
+      "remediation": [
+        "Raise the balance to at least £10,827 plus unpaid first-year fees, then hold it for 28 days."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "£1,203 per month (for up to 9 months) for courses outside London"
+        }
+      ]
+    },
+    {
+      "id": "not-28-days",
+      "title": "Money not held for 28 consecutive days",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "var": "days_held",
+        "op": "lt",
+        "value": 28
+      },
+      "explanation": "The money must be in the account for at least 28 days in a row; a dip below the required amount restarts the clock.",
+      "remediation": [
+        "Wait until the balance has stayed above the threshold for 28 full days before applying."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You must have this money for at least 28 days in a row."
+        },
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The end date of the 28-day period must be within 31 days of the date you apply for your visa."
+        }
+      ]
+    },
+    {
+      "id": "statement-stale",
+      "title": "Funds evidence older than 31 days",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "var": "days_since_period_end",
+        "op": "gt",
+        "value": 31
+      },
+      "explanation": "The 28-day period must end within 31 days of your application date; older evidence fails.",
+      "remediation": [
+        "Get a fresh statement covering the most recent 28 days and apply within 31 days of its end date."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The end date of the 28-day period must be within 31 days of the date you apply for your visa."
+        }
+      ]
+    },
+    {
+      "id": "tb-expired",
+      "title": "TB certificate older than 6 months",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "all": [
+          {
+            "var": "tb_listed_country",
+            "op": "truthy"
+          },
+          {
+            "var": "tb_age_days",
+            "op": "gt",
+            "value": 182
+          }
+        ]
+      },
+      "explanation": "TB certificates are valid for 6 months from the x-ray date.",
+      "remediation": [
+        "Book a new x-ray at an approved clinic and apply within 6 months of it."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-tb-test",
+          "quote": "you’ll be given a certificate which is valid for 6 months from the date of your x-ray."
+        }
+      ]
+    },
+    {
+      "id": "too-early",
+      "title": "Applying more than 6 months before the course",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "months_before_course",
+        "op": "gt",
+        "value": 6
+      },
+      "explanation": "From outside the UK the earliest you can apply is 6 months before the course starts.",
+      "remediation": [
+        "Prepare documents now, but submit within 6 months of the start date."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "The earliest you can apply for a visa is 6 months before you start your course."
+        }
+      ]
+    },
+    {
+      "id": "too-late",
+      "title": "Less than a month before the course",
+      "severity": "medium",
+      "weight": 15,
+      "when": {
+        "var": "months_before_course",
+        "op": "lt",
+        "value": 1
+      },
+      "explanation": "Decisions usually take about 3 weeks from outside the UK, plus time to book biometrics and travel.",
+      "remediation": [
+        "Apply as soon as you have your CAS and 28-day funds; ask your university about late arrival."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-student-visa",
+          "quote": "You’ll usually get a decision within 3 weeks."
+        }
+      ]
+    }
+  ]
+}

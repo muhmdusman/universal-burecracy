@@ -1,0 +1,243 @@
+{
+  "id": "job_offer",
+  "title": "Job offers & employment contracts",
+  "last_reviewed": "2026-12-30",
+  "description": "Offer letters, employment agreements, equity grants and restrictive covenants.",
+  "detect": [
+    {
+      "re": "\\b(employee|employer|employment)\\b"
+    },
+    {
+      "re": "\\boffer\\s+(letter|of\\s+employment)\\b"
+    },
+    {
+      "re": "\\bsalary\\b"
+    },
+    {
+      "re": "\\b(stock\\s+options?|equity|vesting|RSUs?)\\b"
+    },
+    {
+      "re": "\\bprobation\\w*\\b"
+    }
+  ],
+  "rules": [
+    {
+      "id": "non-compete",
+      "pack": "job_offer",
+      "title": "Non-compete after you leave",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnon-?compet\\w*"
+        },
+        {
+          "re": "\\b(after|following)\\s+(the\\s+)?(termination|end)\\s+of\\s+(your\\s+)?employment\\b.{0,100}?\\b(shall\\s+not|will\\s+not|may\\s+not)\\b.{0,60}?\\b(work|compet\\w*|engage)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Post-employment non-competes can block your next job; enforceability varies widely by country and state.",
+      "pushback": "Please remove the non-compete or limit it to [3] months, to directly competing roles, with full pay during the restricted period (garden leave).",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "ip-outside-work",
+      "pack": "job_offer",
+      "title": "Claims IP you create outside work",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(inventions?|ideas|works?|developments)\\b.{0,100}?\\b(outside\\s+(of\\s+)?(working\\s+hours|work)|on\\s+(your|employee'?s)\\s+own\\s+time|whether\\s+or\\s+not\\s+during\\s+(working|business)\\s+hours)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "This can give your employer your side projects and open-source work.",
+      "pushback": "Please limit IP assignment to work created in the course of employment or using company resources, and attach a schedule of my prior inventions.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "clawback",
+      "pack": "job_offer",
+      "title": "Repayment (clawback) of bonus, relocation or training",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(repay|reimburse|claw\\s?back|refund)\\w*\\b.{0,80}?\\b(bonus|relocation|signing|sign-on|training|tuition|visa)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Clawbacks can make leaving expensive, especially for visa-sponsored roles.",
+      "pushback": "Please pro-rate any repayment monthly over no more than 12 months, and waive it if the company ends my employment.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "discretionary-pay",
+      "pack": "job_offer",
+      "title": "Key pay is purely discretionary",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(at\\s+the\\s+)?(company'?s|employer'?s)\\s+(sole\\s+|absolute\\s+)?discretion\\b.{0,60}?\\b(bonus|salary|compensation|equity|commission)"
+        },
+        {
+          "re": "\\b(bonus|commission|equity)\\b.{0,60}?\\b(sole|absolute)\\s+discretion\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "If a large part of your package is 'at sole discretion', it may never be paid.",
+      "pushback": "Please state the bonus target, the metrics and the payment date in writing.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "short-exercise-window",
+      "pack": "job_offer",
+      "title": "Short option exercise window after leaving",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(90|ninety|30|thirty)\\s+days\\b.{0,100}?\\b(exercise|exercisable)\\b"
+        },
+        {
+          "re": "\\bexercis\\w*\\b.{0,100}?\\b(90|ninety|30|thirty)\\s+days\\b.{0,60}?\\b(termination|leav\\w*|separation)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "A 90-day exercise window can force you to buy options (and pay tax) quickly or lose them.",
+      "pushback": "Please extend the post-termination exercise window to at least [5] years for vested options.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "acceleration-missing",
+      "pack": "job_offer",
+      "title": "No vesting acceleration on acquisition",
+      "severity": "low",
+      "mode": "absence",
+      "patterns": [
+        {
+          "re": "\\baccelerat\\w*\\b"
+        },
+        {
+          "re": "\\bchange\\s+(of|in)\\s+control\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [
+        {
+          "re": "\\b(stock\\s+options?|equity|vest\\w*|RSUs?|shares)\\b"
+        }
+      ],
+      "window_chars": 240,
+      "explanation": "Without acceleration, an acquisition can leave your unvested equity at the buyer's mercy.",
+      "pushback": "Please add double-trigger acceleration: unvested equity vests if I am terminated without cause within 12 months of a change of control.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "long-probation",
+      "pack": "job_offer",
+      "title": "Long probation period",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bprobation\\w*\\s+(period\\s+)?(of\\s+)?(9|1[0-2]|nine|ten|eleven|twelve)\\s+months\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Long probation periods extend the window in which you can be let go with minimal notice.",
+      "pushback": "Please reduce probation to 3–6 months.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "unpaid-overtime",
+      "pack": "job_offer",
+      "title": "Overtime included without pay",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(no|without)\\s+(additional\\s+|extra\\s+)?(pay|compensation|remuneration)\\b.{0,60}?\\b(overtime|additional\\s+hours|extra\\s+hours)"
+        },
+        {
+          "re": "\\b(overtime|additional\\s+hours)\\b.{0,60}?\\b(included|without\\s+(additional\\s+)?(pay|compensation))"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Unlimited unpaid overtime quietly lowers your hourly rate.",
+      "pushback": "Please define normal working hours and pay or time-off-in-lieu for overtime.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "garden-leave",
+      "pack": "job_offer",
+      "title": "Garden leave clause",
+      "severity": "info",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bgarden\\s+leave\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Garden leave keeps you employed (and paid) but away from work during notice; check it is fully paid.",
+      "pushback": "Please confirm garden leave is on full pay and benefits.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    }
+  ],
+  "sample": "FICTIONAL SAMPLE: OFFER OF EMPLOYMENT\n\nWe are pleased to offer you the role of Software Engineer. Your salary is $120,000 per year. Your probationary period is 12 months.\n\nBonus: Any annual bonus is at the company's sole discretion.\n\nEquity: You will be granted stock options vesting over four years with a one-year cliff. Vested options must be exercised within 90 days of termination.\n\nIntellectual property: All inventions, ideas and works you create, whether or not during working hours, belong to the Company.\n\nRelocation: If you leave within 24 months you must repay the full relocation and visa costs.\n\nNon-compete: For 18 months after the termination of your employment you shall not work for any competitor.\n\nHours: Overtime is included in your salary without additional compensation."
+}

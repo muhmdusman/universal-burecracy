@@ -1,0 +1,10 @@
+[
+  { "in": "have a bachelor\u2019s degree \u2013 first\u00a0degree", "out": "have a bachelor's degree - first degree" },
+  { "in": "1 to 2 academic years (60, 90 or 120\nECTS credits\n).", "out": "1 to 2 academic years (60, 90 or 120 ECTS credits)." },
+  { "in": "appli-\ncation fee", "out": "application fee" },
+  { "in": "visa\u00ad application\u200b", "out": "visa application" },
+  { "in": "Long-term Visa (cat. \u201cD\u201d) \u20ac 75.00", "out": "Long-term Visa (cat. \"D\") \u20ac 75.00" },
+  { "in": "  ( spaced ) , out  ", "out": "(spaced), out" },
+  { "in": "\ufb01nancial \u2116 5", "out": "financial No 5" },
+  { "in": "\u00ab Guillemets \u00bb and `ticks\u2032", "out": "\" Guillemets \" and 'ticks'" }
+]

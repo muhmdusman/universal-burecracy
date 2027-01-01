@@ -1,0 +1,386 @@
+{
+  "id": "de-opportunity-card-pk",
+  "title": "Germany Opportunity Card (job-seeking) from Pakistan",
+  "category": "work",
+  "summary": {
+    "eli15": "The Opportunity Card lets you go to Germany to look for a job. From Pakistan you need a degree Germany recognises, HEC-attested degrees and transcripts, language certificates, €1,027 for each month and €500 for a ticket home.",
+    "standard": "The German missions in Pakistan list, for the degree-recognition route: a university degree recognised in Germany (anabin printouts or a Statement of Comparability), degrees and final transcripts attested by HEC, English and/or German certificates, living funds of €1,027 per month (blocked account or Verpflichtungserklärung) plus €500 for a return ticket, and the €75 visa fee in PKR. Islamabad applications run through the Consular Services Portal; Karachi applications follow the mission's checklist and appointment."
+  },
+  "jurisdictions": [
+    "DE"
+  ],
+  "origins": [
+    "PK"
+  ],
+  "destinations": [
+    "DE"
+  ],
+  "intents": [
+    "opportunity card",
+    "chancenkarte",
+    "job seeker visa",
+    "jobseeker visa",
+    "job-seeking visa",
+    "find a job in germany",
+    "work in germany",
+    "job search visa"
+  ],
+  "example_goal": "Pakistani engineer → find a job in Germany with the Opportunity Card",
+  "tags": [
+    "germany",
+    "pakistan",
+    "work",
+    "job-seeking",
+    "opportunity-card"
+  ],
+  "last_verified": "2026-12-30",
+  "official_portal": {
+    "name": "Make it in Germany: Opportunity Card",
+    "url": "https://www.make-it-in-germany.com/en/visa-residence/types/jobseekers"
+  },
+  "documents": [
+    {
+      "id": "recognition-proof",
+      "name": "Degree recognition (anabin printouts or Statement of Comparability)"
+    },
+    {
+      "id": "language-certificates",
+      "name": "Language certificates (English and/or German)"
+    },
+    {
+      "id": "oc-funds",
+      "name": "Proof of living funds"
+    }
+  ],
+  "steps": [
+    {
+      "id": "recognition",
+      "title": "Prove your degree is recognised in Germany",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "Germany has to recognise your degree. Print two pages from the anabin database (your degree and your university) or get a Statement of Comparability.",
+        "standard": "The degree route requires a university degree recognised in Germany: two anabin database printouts (degree and awarding university) or a Statement of Comparability from the German Central Office for Foreign Education."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 1,
+        "typical": 14,
+        "max": 90
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "recognition-proof"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You hold a university degree which is recognized in Germany (either according to the anabin database or a Statement of Comparability)."
+        },
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "two anabin database printouts (concerning degree and rewarding university)"
+        },
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Statement of Comparabilty by the German Central Office for Foreign Education"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "hec-attested-degrees",
+      "title": "Bring degrees and transcripts attested by HEC",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "For this visa your degrees and final transcripts both need HEC attestation, unlike the student route.",
+        "standard": "The Opportunity Card checklist requires university degrees and final transcripts of record, both attested by HEC."
+      },
+      "depends_on": [
+        "pk-degree-documents-abroad:hec-certificate"
+      ],
+      "duration_days": {
+        "min": 0,
+        "typical": 1,
+        "max": 3
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "University degrees including final transcripts of record (BOTH attested by the HEC)"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "language",
+      "title": "Get English and/or German language certificates",
+      "kind": "document",
+      "lane": "documents",
+      "text": {
+        "eli15": "Add your language certificates (English, German or both).",
+        "standard": "The checklist asks for language certificates in English and/or German."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 14,
+        "typical": 45,
+        "max": 120
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "language-certificates"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Language certificates (English and/or German)"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "funds",
+      "title": "Show €1,027 per month plus €500 for a return ticket",
+      "kind": "payment",
+      "lane": "funding",
+      "text": {
+        "eli15": "Show money for living costs (€1,027 each month) and €500 for a ticket back to Pakistan, through a blocked account or a sponsor in Germany.",
+        "standard": "Proof of sufficient means: €1,027 per month for living expenses and €500 for a return ticket to Pakistan, shown by a blocked account confirmation or a sponsor's declaration of commitment (Section 68 Residence Act)."
+      },
+      "depends_on": [],
+      "duration_days": {
+        "min": 7,
+        "typical": 21,
+        "max": 45
+      },
+      "duration_basis": "estimate",
+      "produces": [
+        "oc-funds"
+      ],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for your living expenses in Germany in the amount of €1,027 per month."
+        },
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for a return ticket to Pakistan in the amount of €500."
+        },
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "blocked account confirmation"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "oc-living-funds",
+        "oc-return-ticket"
+      ],
+      "optional": false
+    },
+    {
+      "id": "apply",
+      "title": "Apply: Consular Services Portal (Islamabad) or checklist + appointment (Karachi)",
+      "kind": "application",
+      "lane": "visa",
+      "text": {
+        "eli15": "If you apply in Islamabad, do it on the Consular Services Portal. In Karachi, follow the mission's checklist and book an appointment.",
+        "standard": "Applications at the Embassy in Islamabad are handled through the Consular Services Portal; the published checklist and leaflet apply to applications at the Consulate-General in Karachi."
+      },
+      "depends_on": [
+        "recognition",
+        "hec-attested-degrees",
+        "language",
+        "funds"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 7,
+        "max": 30
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [
+        {
+          "doc_id": "recognition-proof"
+        },
+        {
+          "doc_id": "language-certificates"
+        },
+        {
+          "doc_id": "oc-funds"
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "Applications at the German Embassy Islamabad are handled via the Consular Services Portal"
+        },
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "This guidance and leaflet only apply to applications at the German Consulate-General in Karachi."
+        }
+      ],
+      "tips": [],
+      "cost_ids": [],
+      "optional": false
+    },
+    {
+      "id": "appointment",
+      "title": "Appointment: originals + one set of copies, €75 fee in PKR",
+      "kind": "appointment",
+      "lane": "visa",
+      "text": {
+        "eli15": "Bring every document in the original plus one copy, and the €75 visa fee paid in rupees.",
+        "standard": "Documents are submitted in the original and one set of copies; the visa fee is €75, paid in PKR."
+      },
+      "depends_on": [
+        "apply"
+      ],
+      "duration_days": {
+        "min": 1,
+        "typical": 1,
+        "max": 1
+      },
+      "duration_basis": "estimate",
+      "produces": [],
+      "consumes": [],
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Documents (in the original and one set of copies)"
+        },
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR"
+        }
+      ],
+      "tips": [],
+      "cost_ids": [
+        "oc-visa-fee"
+      ],
+      "optional": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "oc-monthly",
+      "label": "Living funds required",
+      "kind": "amount",
+      "value": 1027,
+      "unit": "EUR/month",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for your living expenses in Germany in the amount of €1,027 per month."
+        }
+      ]
+    },
+    {
+      "id": "oc-ticket",
+      "label": "Return-ticket funds",
+      "kind": "amount",
+      "value": 500,
+      "unit": "EUR",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for a return ticket to Pakistan in the amount of €500."
+        }
+      ]
+    },
+    {
+      "id": "oc-fee",
+      "label": "Visa fee",
+      "kind": "fee",
+      "value": 75,
+      "unit": "EUR (paid in PKR)",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR"
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "id": "oc-living-funds",
+      "label": "Living funds (€1,027 per month of your planned stay)",
+      "category": "proof_of_funds",
+      "amount": {
+        "min": 1027,
+        "max": 1027,
+        "currency": "EUR"
+      },
+      "basis": "official",
+      "per": "per_month",
+      "locked_funds": true,
+      "refundable": true,
+      "note": "Multiply by the months you plan to stay; the default of 12 is an assumption, adjust it.",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for your living expenses in Germany in the amount of €1,027 per month."
+        }
+      ]
+    },
+    {
+      "id": "oc-return-ticket",
+      "label": "Return-ticket funds",
+      "category": "travel",
+      "amount": {
+        "min": 500,
+        "max": 500,
+        "currency": "EUR"
+      },
+      "basis": "official",
+      "locked_funds": true,
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card",
+          "quote": "You have sufficient financial means for a return ticket to Pakistan in the amount of €500."
+        }
+      ]
+    },
+    {
+      "id": "oc-visa-fee",
+      "label": "Visa fee",
+      "category": "official_fee",
+      "amount": {
+        "min": 75,
+        "max": 75,
+        "currency": "EUR"
+      },
+      "basis": "official",
+      "per": "per_application",
+      "evidence": [
+        {
+          "source_id": "de-pk-mission-opportunity-card-checklist",
+          "quote": "Visa Fee in the amount of 75 EUR, to be paid in PKR"
+        }
+      ]
+    }
+  ],
+  "requires_workflows": [
+    "pk-degree-documents-abroad"
+  ],
+  "alternatives": [
+    "de-blue-card-pk"
+  ],
+  "disclaimer": "Covers the degree-recognition route as published by the German missions in Pakistan. Points-based eligibility and stay rules are explained on Make it in Germany, which could not be verified automatically."
+}

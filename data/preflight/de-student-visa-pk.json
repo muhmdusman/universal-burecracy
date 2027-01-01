@@ -1,0 +1,166 @@
+{
+  "id": "preflight-de-student-visa-pk",
+  "workflow_id": "de-student-visa-pk",
+  "title": "German student visa (Pakistan): pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    { "id": "passport_signed", "label": "My passport is signed (or thumb-printed) by me", "type": "boolean", "default": true },
+    { "id": "passport_validity_months", "label": "Months of passport validity left on application day", "type": "number", "min": 0, "max": 120, "step": 1, "unit": "months", "default": 24 },
+    {
+      "id": "funding",
+      "label": "How I prove funds",
+      "type": "enum",
+      "default": "blocked_account",
+      "options": [
+        { "value": "blocked_account", "label": "Blocked account" },
+        { "value": "verpflichtung", "label": "Sponsor in Germany (Verpflichtungserklärung)" },
+        { "value": "hec_scholarship", "label": "HEC scholarship" },
+        { "value": "pk_university_scholarship", "label": "Scholarship from a Pakistani university" },
+        { "value": "foreign_official_scholarship", "label": "German or foreign official scholarship" }
+      ]
+    },
+    { "id": "blocked_amount_eur", "label": "Amount in the blocked account", "type": "number", "min": 0, "max": 30000, "step": 100, "unit": "EUR", "default": 11904 },
+    { "id": "provider_authority_login", "label": "My blocked-account provider gives authorities a verification login", "type": "boolean", "default": true },
+    { "id": "sponsor_statement_months", "label": "Months of bank statements my sponsor can show", "type": "number", "min": 0, "max": 24, "step": 1, "unit": "months", "default": 6 },
+    { "id": "uploaded_past_degrees", "label": "I uploaded past degree certificates, transcripts and tuition proof (even if marked optional)", "type": "boolean", "default": false },
+    { "id": "a4_readable_copies", "label": "My copies are readable, A4 and sorted", "type": "boolean", "default": true },
+    { "id": "semester_starts_within_days", "label": "Days until my semester starts", "type": "number", "min": 0, "max": 365, "step": 5, "unit": "days", "default": 120 },
+    { "id": "relying_on_pk_apostille", "label": "I plan to use a Pakistani apostille for German authorities", "type": "boolean", "default": false },
+    { "id": "previous_refusal", "label": "I was refused a German visa before", "type": "boolean", "default": false }
+  ],
+  "rules": [
+    {
+      "id": "unsigned-passport",
+      "title": "Unsigned passport: no visa can be printed in it",
+      "severity": "critical",
+      "weight": 40,
+      "when": { "var": "passport_signed", "op": "falsy" },
+      "explanation": "Pakistani passports are only valid with the holder's signature or thumb impression, and the Embassy cannot print a visa into an unsigned passport.",
+      "remediation": ["Sign the passport (or add your thumb impression) before the appointment; minors sign themselves."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-visa-general", "quote": "The Embassy cannot print a visa in passports that are not signed." }]
+    },
+    {
+      "id": "short-passport",
+      "title": "Passport validity below one year plus three months",
+      "severity": "high",
+      "weight": 20,
+      "when": { "var": "passport_validity_months", "op": "lt", "value": 15 },
+      "explanation": "The missions' student checklist asks for a passport valid for at least one year plus three months.",
+      "remediation": ["Renew the passport before you register on the portal, so every upload shows the new passport number."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-student-leaflet", "quote": "validity of passport: at least one year plus three months" }]
+    },
+    {
+      "id": "blocked-amount-short",
+      "title": "Blocked account below €11,904",
+      "severity": "critical",
+      "weight": 35,
+      "when": { "all": [{ "var": "funding", "op": "eq", "value": "blocked_account" }, { "var": "blocked_amount_eur", "op": "lt", "value": 11904 }] },
+      "explanation": "For applications submitted from 1 January 2025 the presumed requirement is €992 per month or €11,904 per year. The older PDF checklist still shows €11,208.",
+      "remediation": ["Top the account up to at least €11,904 before you upload the confirmation.", "Keep the newer figure even if a checklist PDF says €11,208."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-finance", "quote": "will increase to 992,00 Euros monthly or 11.904,00 Euros yearly. This increased amount applies to all visa applications submitted from 1 January 2025." }]
+    },
+    {
+      "id": "provider-not-verifiable",
+      "title": "Blocked-account provider cannot be verified by the mission",
+      "severity": "high",
+      "weight": 20,
+      "when": { "all": [{ "var": "funding", "op": "eq", "value": "blocked_account" }, { "var": "provider_authority_login", "op": "falsy" }] },
+      "explanation": "You may choose any provider, but it must give authorities a login code (or a contact) so the mission can verify the account.",
+      "remediation": ["Ask the provider in writing whether it offers an authority verification login before you transfer money."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-finance", "quote": "please ensure that the provider offers a login code for authorities which allows us to verify the blocked account" }]
+    },
+    {
+      "id": "pk-university-scholarship",
+      "title": "A Pakistani university scholarship is not accepted as proof of funds",
+      "severity": "critical",
+      "weight": 40,
+      "when": { "var": "funding", "op": "eq", "value": "pk_university_scholarship" },
+      "explanation": "The missions accept official scholarships, but a scholarship awarded by a Pakistani university is not sufficient; only an HEC scholarship is accepted.",
+      "remediation": ["Switch to a blocked account, a Verpflichtungserklärung, or an HEC / official German or foreign scholarship."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-finance", "quote": "Please note that a scholarship awarded by a Pakistani University is not sufficient, only a scholarship awarded by HEC can be accepted." }]
+    },
+    {
+      "id": "sponsor-statements-short",
+      "title": "Sponsor cannot show 6 months of statements",
+      "severity": "high",
+      "weight": 20,
+      "when": { "all": [{ "var": "funding", "op": "eq", "value": "verpflichtung" }, { "var": "sponsor_statement_months", "op": "lt", "value": 6 }] },
+      "explanation": "A sponsor making a Verpflichtungserklärung at a German migration office must prove sufficient means, for example with payslips and bank statements covering at least 6 months.",
+      "remediation": ["Wait until the sponsor has 6 months of statements, or use a blocked account instead."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-finance", "quote": "must prove sufficient financial means, for example through payslips and bank statements covering at least 6 months." }]
+    },
+    {
+      "id": "optional-looking-mandatory-docs",
+      "title": "Mandatory documents look optional on the portal",
+      "severity": "high",
+      "weight": 25,
+      "when": { "var": "uploaded_past_degrees", "op": "falsy" },
+      "explanation": "Due to a technical issue the portal marks some mandatory documents as optional: past degree certificates, transcripts and tuition-fee payment proof. Without them the online registration stays halted.",
+      "remediation": ["Upload past degrees (school, bachelor or previous master), transcripts and tuition-fee proof right away, even if marked optional."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "de-pk-mission-student-visa", "quote": "Due to technical difficulties, some mandatory documents are currently marked as only optional on the system." },
+        { "source_id": "de-pk-mission-student-visa", "quote": "If you do not submit these documents, your online registration will remain halted." }
+      ]
+    },
+    {
+      "id": "messy-copies",
+      "title": "Copies not readable, not A4 or not sorted",
+      "severity": "medium",
+      "weight": 10,
+      "when": { "var": "a4_readable_copies", "op": "falsy" },
+      "explanation": "The mission asks applicants to prepare well readable A4 copies sorted in the right order; incomplete or messy applications are processed more slowly.",
+      "remediation": ["Rescan everything at A4, check legibility at 100% zoom, and order files as the questionnaire lists them."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "de-pk-mission-student-visa", "quote": "Prepare well readable copies in A4 format" },
+        { "source_id": "de-pk-mission-student-visa", "quote": "Please be advised that incomplete applications result in delayed processing." }
+      ]
+    },
+    {
+      "id": "semester-too-close",
+      "title": "Semester starts soon: secure a late-arrival or next-semester letter",
+      "severity": "medium",
+      "weight": 15,
+      "when": { "var": "semester_starts_within_days", "op": "lt", "value": 60 },
+      "explanation": "The mission reports a high volume of student applications and says students can help by submitting proof that the university accepts late arrival, or an enrolment letter for the next semester.",
+      "remediation": ["Ask the university's international office for a late-arrival confirmation now and upload it.", "If that is impossible, request deferral to the next semester and upload the new letter."],
+      "basis": "official",
+      "evidence": [{ "source_id": "de-pk-mission-student-visa", "quote": "every student can actively assist the process by submitting either proof of acceptance of late arrival at your university or an enrollment letter for next semester." }]
+    },
+    {
+      "id": "pk-apostille-not-for-germany",
+      "title": "A Pakistani apostille is not recognised in Germany",
+      "severity": "high",
+      "weight": 20,
+      "when": { "var": "relying_on_pk_apostille", "op": "truthy" },
+      "explanation": "Germany objected to Pakistan's accession to the Apostille Convention, so the Convention does not operate between the two countries. For university applications, German missions certify copies of study documents instead.",
+      "remediation": ["Get certified copies at the German Embassy Islamabad or Consulate General Karachi (no HEC cross-attestation needed)."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "hcch-apostille-pakistan-objections", "quote": "the Federal Republic of Germany raises an objection to the accession of the Islamic Republic of Pakistan" },
+        { "source_id": "de-pk-mission-legal", "quote": "Please submit your original certificates along with corresponding copies (no cross attestation by the HEC Pakistan required) and your passport in the same order." }
+      ]
+    },
+    {
+      "id": "previous-refusal-no-remonstration",
+      "title": "Previous refusal: explain it, there is no internal appeal anymore",
+      "severity": "medium",
+      "weight": 15,
+      "when": { "var": "previous_refusal", "op": "truthy" },
+      "explanation": "The checklist asks for a written explanation of past visa refusals, and since 1 July 2025 the remonstration procedure against refusals is discontinued, so the application itself has to resolve earlier concerns.",
+      "remediation": ["Write a short, factual explanation of the earlier refusal and what has changed, with evidence."],
+      "basis": "official",
+      "evidence": [
+        { "source_id": "de-pk-mission-student-leaflet", "quote": "If applicable: Written explanation for past visa refusals" },
+        { "source_id": "de-pk-mission-visa-general", "quote": "Starting on 1st July 2025, the remonstration procedure for visa rejections is cancelled indefinitely and withouth prejudice." }
+      ]
+    }
+  ]
+}

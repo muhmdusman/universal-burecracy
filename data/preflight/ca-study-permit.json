@@ -1,0 +1,251 @@
+{
+  "id": "preflight-ca-study-permit",
+  "workflow_id": "ca-study-permit",
+  "title": "Canada study permit: pre-flight check",
+  "last_verified": "2026-12-30",
+  "variables": [
+    {
+      "id": "dli",
+      "label": "My school is a designated learning institution (DLI)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "has_pal",
+      "label": "I have my PAL/TAL (or CAQ for Quebec)",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "quebec",
+      "label": "I'm going to study in Quebec",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "living_funds",
+      "label": "Living-cost money I can show (excluding tuition)",
+      "type": "number",
+      "min": 0,
+      "max": 60000,
+      "step": 100,
+      "unit": "CAD",
+      "default": 23448
+    },
+    {
+      "id": "statement_months",
+      "label": "Months of bank statements I have",
+      "type": "number",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "months",
+      "default": 6
+    },
+    {
+      "id": "income_sources",
+      "label": "My statements come with proof of where the money came from",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "multi_year",
+      "label": "My programme is longer than one year",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "full_duration_plan",
+      "label": "I can show how I'll pay for the whole programme",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "not-dli",
+      "title": "School is not a designated learning institution",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "dli",
+        "op": "falsy"
+      },
+      "explanation": "You must be enrolled at a DLI to come to Canada to study.",
+      "remediation": [
+        "Check the DLI list before accepting an offer."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-eligibility",
+          "quote": "You can come to Canada to study if you are enrolled at a DLI"
+        }
+      ]
+    },
+    {
+      "id": "no-pal",
+      "title": "No provincial or territorial attestation letter yet",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "all": [
+          {
+            "var": "has_pal",
+            "op": "falsy"
+          },
+          {
+            "var": "quebec",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "Most applicants need a PAL/TAL from their school, usually after accepting the offer and paying tuition in part or in full.",
+      "remediation": [
+        "Accept the offer, pay the deposit your school requires and ask for the PAL/TAL before applying."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-documents",
+          "quote": "In most cases, you need to accept your offer and pay your tuition fees, either in part or in full, to get your PAL/TAL."
+        }
+      ]
+    },
+    {
+      "id": "no-caq",
+      "title": "Quebec without a CAQ",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "all": [
+          {
+            "var": "quebec",
+            "op": "truthy"
+          },
+          {
+            "var": "has_pal",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "Students in Quebec need a Quebec Acceptance Certificate (CAQ).",
+      "remediation": [
+        "Apply for the CAQ first; Quebec also sets its own living-cost amounts."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-documents",
+          "quote": "If you're studying in Quebec, you need a Quebec Acceptance Certificate (Certificat d'acceptation du Québec [CAQ])."
+        }
+      ]
+    },
+    {
+      "id": "funds-short",
+      "title": "Living-cost funds below CAN$23,448",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "all": [
+          {
+            "var": "quebec",
+            "op": "falsy"
+          },
+          {
+            "var": "living_funds",
+            "op": "lt",
+            "value": 23448
+          }
+        ]
+      },
+      "explanation": "For applications on or after 1 September 2026, a single applicant outside Quebec needs CAN$23,448 per year for living costs, on top of tuition and transport.",
+      "remediation": [
+        "Top up funds or add a sponsor's documented funds before applying."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-financial",
+          "quote": "If you apply on or after September 1, 2026"
+        },
+        {
+          "source_id": "ca-ircc-study-financial",
+          "quote": "Amount required per year (excluding tuition and transportation costs) (in CAN$) 1 $23,448"
+        }
+      ]
+    },
+    {
+      "id": "short-history",
+      "title": "Less than 6 months of bank statements",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "var": "statement_months",
+        "op": "lt",
+        "value": 6
+      },
+      "explanation": "Bank statements should cover the past 6 months, including the month you apply or the month before.",
+      "remediation": [
+        "Wait until you have six months of history, or use other accepted proof (e.g. a GIC or tuition receipts) alongside."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-financial",
+          "quote": "your bank statements (for your Canadian or foreign bank account) for the past 6 months, including the month you submitted your application or the month prior"
+        }
+      ]
+    },
+    {
+      "id": "no-source",
+      "title": "Large balances without proof of where they came from",
+      "severity": "medium",
+      "weight": 15,
+      "when": {
+        "var": "income_sources",
+        "op": "falsy"
+      },
+      "explanation": "Statements must come with documentation showing the source of the income (employment, savings transfers, etc.).",
+      "remediation": [
+        "Attach salary slips, transfer records or sale deeds that explain each large deposit."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-financial",
+          "quote": "This must include documentation to show the source of the income"
+        }
+      ]
+    },
+    {
+      "id": "full-duration",
+      "title": "No plan for programmes longer than a year",
+      "severity": "medium",
+      "weight": 15,
+      "when": {
+        "all": [
+          {
+            "var": "multi_year",
+            "op": "truthy"
+          },
+          {
+            "var": "full_duration_plan",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "For programmes longer than a year you must also explain how you will pay for the full duration.",
+      "remediation": [
+        "Add a scholarship letter covering all years, a sponsor's commitment or a savings plan."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "ca-ircc-study-financial",
+          "quote": "for programs more than a year long, you must also tell us how you plan to pay for the full duration of your studies"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "generated_at": "2026-12-31T11:56:55Z",
+  "sources": {
+    "ca-ircc-fees": {
+      "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+      "text_sha256": "09589c53dd280bc7e447e77a150cb2135da064e3f81bbed784b69d333dda259a",
+      "sha256": "2a7a0887845d9a9b47b636eda69f85156a5ab56d4e4d75dd7ddf30647535a573",
+      "verified_at": "2026-12-31T11:48:28Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/ca-pgwp.json",
+        "workflows/ca-study-permit.json"
+      ]
+    },
+    "ca-ircc-help-pgwp-180": {
+      "url": "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=755",
+      "text_sha256": "f6aa6fdaacf7ea8010070ac551f7fea57f932c496eeded6dfeabf5f1e5d9c3d6",
+      "sha256": "3a4f504cf5d3c7317bd07a80921ab4f3715314a1e7406e6e9f42aab93ff39881",
+      "verified_at": "2026-12-31T11:48:30Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-about": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+      "text_sha256": "632122053a277987765f0df0a0144598b9a695527787a60db4f48caac99cbbce",
+      "sha256": "76cf920fc0e2963aae542bc28df3ff41c875114368e611869bb1c3915e7edae3",
+      "verified_at": "2026-12-31T11:48:30Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-after": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/after-you-apply.html",
+      "text_sha256": "d03c0d4592639af9ba94a2eed10e61d618a5cbafa1410dcb0cf7a6c6dc3da31c",
+      "sha256": "2601c007e4bb118f9eff608b401cc3ff82c368a0db70e2f5a0b2369a38bc27eb",
+      "verified_at": "2026-12-31T11:48:37Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-apply": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/apply.html",
+      "text_sha256": "752355ab3b742492e6e4cff21e302054a06756aaad9e45784319d92c29f1c9f5",
+      "sha256": "fede568d500f8a16e5fa81f2ff3f8a57080712ac66bb4be02a03dac247f121d3",
+      "verified_at": "2026-12-31T11:49:16Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-documents": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/get-documents.html",
+      "text_sha256": "1779be3a21c92175c8511e1d46191778994c611335bf32bec7995acc1fdbc5e1",
+      "sha256": "4cdf272f2c62725b3f585f27821f673b3454ef890a5681339784b17971441092",
+      "verified_at": "2026-12-31T11:48:33Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-pgwp-eligibility": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html",
+      "text_sha256": "85ef5c8e156175c9ca46be94c7e9370b65973ec03ebb5335bed08507e5e5fab7",
+      "sha256": "49edf0bec1637211f8c3ce0841614a57c88bd4aa69a31daffd55919be1d8ad74",
+      "verified_at": "2026-12-31T11:48:32Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-pgwp.json",
+        "workflows/ca-pgwp.json"
+      ]
+    },
+    "ca-ircc-study-apply": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/apply.html",
+      "text_sha256": "f7db75d5b1f62ec08653fc6e9fb6534f8e4e1f7c7922af13cb588909cb366777",
+      "sha256": "9a4d3ce272536c40d7a2ae60cb20cd43c33d7889a63afdd2a9dba0c554ca17c5",
+      "verified_at": "2026-12-31T10:57:20Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/ca-study-permit.json"
+      ]
+    },
+    "ca-ircc-study-documents": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+      "text_sha256": "785213530ea87d5877a92f52fa2c9626724d8b4e85e786c17ddd06d65ad3fcb6",
+      "sha256": "ac27fcd47497dae00a3ca4be030489449fb0e6f67c2360eb57f6c87324b474c9",
+      "verified_at": "2026-12-31T10:57:19Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-study-permit.json",
+        "workflows/ca-study-permit.json"
+      ]
+    },
+    "ca-ircc-study-eligibility": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/eligibility.html",
+      "text_sha256": "0fb9e807387bb459282b117656f75aaf36e401d1bf86880cf981ebd8f64519a4",
+      "sha256": "c8eeda7b6b9a7c3d8cc2dde04c305e0ddac7582888d1d0e3fc712f4becbe5fe5",
+      "verified_at": "2026-12-31T10:57:17Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-study-permit.json",
+        "workflows/ca-study-permit.json"
+      ]
+    },
+    "ca-ircc-study-financial": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "text_sha256": "9844f1a0eefeba3141c8104d493d586da5a828afbffc00d0f0aa86165cc58058",
+      "sha256": "550ae05f13f9a318b72aae9a8b13774a6c251365f71c8e50f51ef8ca6c80ef35",
+      "verified_at": "2026-12-31T10:57:21Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/ca-study-permit.json",
+        "workflows/ca-study-permit.json"
+      ]
+    },
+    "chevening-eligibility": {
+      "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+      "text_sha256": "32046351a7ff18fd07731b11244c4be1c63f77d9e3c5bdfe29595347a1a7a6fd",
+      "sha256": "4db897e087d47c936f899185119cfe2f064f238b4bc3ad01ee7835d61a24fcd9",
+      "verified_at": "2026-12-31T11:36:31Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/chevening-scholarship.json",
+        "preflight/gb-graduate-visa.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "chevening-pakistan": {
+      "url": "https://www.chevening.org/scholarship/pakistan/",
+      "text_sha256": "dd867e7b56b5cef454fcdef3e10891ad7599fd5d42238df01928d28b4f11c061",
+      "sha256": "b50461637a6f50d4c0ad96b26142ac6af765362fb0abc6e32a988e85ea245b85",
+      "verified_at": "2026-12-31T10:45:43Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/chevening.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "chevening-scholarships": {
+      "url": "https://www.chevening.org/scholarships/",
+      "text_sha256": "449b324411b14d5101971df64526515d5af91e5f3a0c84e25e6234a341ec40e2",
+      "sha256": "892d808c346e59b1477816048355bdf9fa64c2a01b9a66809ca0a7f44fb6ad0a",
+      "verified_at": "2026-12-31T10:45:40Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/chevening.json"
+      ]
+    },
+    "chevening-timeline": {
+      "url": "https://www.chevening.org/scholarships/application-timeline/",
+      "text_sha256": "120debb636a22f5a04aa5825779ef8fcd477f1a2712c139044c185a65e37f3c3",
+      "sha256": "34bb8ae2f543d9aeabedb824908a70a9f04237f162126cc01daedc98ac4d08ff",
+      "verified_at": "2026-12-31T10:45:40Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/chevening.json",
+        "preflight/chevening-scholarship.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "chevening-work-experience": {
+      "url": "https://www.chevening.org/scholarships/who-can-apply/work-experience/",
+      "text_sha256": "2999684f115097d0132530d5d1407b0af33e351dc7083b3bce71da9abb906825",
+      "sha256": "9400db9ecc9a7f04cac028b8b200a53005073bfeefd0deff0a05cf42d09c6ecb",
+      "verified_at": "2026-12-31T10:45:38Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/chevening-scholarship.json",
+        "workflows/chevening-scholarship.json"
+      ]
+    },
+    "de-aa-blocked-account": {
+      "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
+      "text_sha256": "fb2a59d9df685a280ff9854f7648600588ad9295bda56b1869d788aee3d01976",
+      "sha256": "045cf25873db214788df15393a0c03c6315c61019e5a0bd2529a73c738fa9add",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/de-student-visa-pk.json"
+      ]
+    },
+    "de-bmi-blue-card-salary-2026": {
+      "url": "https://www.bundesanzeiger.de/pub/publication/REViP4bN6jVdpGxPaiQ/content/REViP4bN6jVdpGxPaiQ/BAnz%20AT%2018.12.2025%20B3.pdf",
+      "text_sha256": "7f57bdf9e59191337b5868294e8dad7018a8f31c13138fd64bbf1d797ce6b111",
+      "sha256": "8524b487983b3169780d7a6a43b0a252d2fc894f85873b79e461782788443359",
+      "verified_at": "2026-12-31T11:26:10Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/de-blue-card-pk.json",
+        "workflows/de-blue-card-pk.json"
+      ]
+    },
+    "de-bmi-blue-card-salary-2027": {
+      "url": "https://www.bundesanzeiger.de/pub/publication/A27XnceQ8Ml0GZYYyQ9/content/A27XnceQ8Ml0GZYYyQ9/BAnz%20AT%2022.12.2026%20B2.pdf",
+      "text_sha256": "008c12c003d4598ae630fb695b4b12398363975fd1b6bc610a88ca0215063dd3",
+      "sha256": "27e8e7633461f3188594926529854a406a2168fef3a24edd19df9fa94eacc026",
+      "verified_at": "2026-12-31T11:26:11Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/de-blue-card-pk.json",
+        "workflows/de-blue-card-pk.json"
+      ]
+    },
+    "de-pk-mission-blue-card": {
+      "url": "https://pakistan.diplo.de/pk-en/service/2593356-2593356",
+      "text_sha256": "94d8a456d971879e004b8d581390abd412b88c8d969fb1e57cc92edf5bdf30db",
+      "sha256": "aa9f24fd2397f00d504c2687fedd64ec166cba3fedca8eaa56bf9e467200813c",
+      "verified_at": "2026-12-31T11:26:09Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/de-blue-card-pk.json",
+        "workflows/de-blue-card-pk.json"
+      ]
+    },
+    "de-pk-mission-blue-card-checklist": {
+      "url": "https://pakistan.diplo.de/resource/blob/2582880/797f5cdeb94793eaab61aa14ab185c47/eu-blue-card-pdf-data.pdf",
+      "text_sha256": "39ac8537c3a5d5a9044394e0e7d32fee5ed755f42b06f3605a9fad2af0ce7f43",
+      "sha256": "380657ed3b920c23cf19beabc5bcf11307d45e1537203dd570250c355191de22",
+      "verified_at": "2026-12-31T11:26:11Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-blue-card-pk.json",
+        "workflows/de-blue-card-pk.json"
+      ]
+    },
+    "de-pk-mission-finance": {
+      "url": "https://pakistan.diplo.de/pk-en/service/1995528-1995528",
+      "text_sha256": "aeb2612afe488ecf4fadb20e309ed6f82cec21515d21838a0ae6961d679a34ec",
+      "sha256": "96c9aa218435262d4851b3a56b833d771ad9e76247d5ab0b14b1fa6e648dd436",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/de-student-visa-pk.json",
+        "simulators/de-consular-portal-student.json",
+        "workflows/de-student-visa-pk.json"
+      ]
+    },
+    "de-pk-mission-legal": {
+      "url": "https://pakistan.diplo.de/pk-en/service/legal-uess-1680522",
+      "text_sha256": "d4ebf5bc33ef1b8219e3ccc395c6b60a6a1d642ac7ccd5b2deaa316684b0d32c",
+      "sha256": "c7cb02316f0ae95846f2e6055a60f08bf438abf90f7342eafe697ee3180515fe",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/de-student-visa-pk.json",
+        "workflows/de-student-visa-pk.json",
+        "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "de-pk-mission-opportunity-card": {
+      "url": "https://pakistan.diplo.de/pk-en/service/2632954-2632954",
+      "text_sha256": "16e745cbe8ea791395630ca7fa7b64afc0359813154473808ef11688e52d68c8",
+      "sha256": "80e64540b93a88feb907a7c81acda3cff7a8818fb24218822d8ad7745925002f",
+      "verified_at": "2026-12-31T11:06:24Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-opportunity-card-pk.json",
+        "workflows/de-opportunity-card-pk.json"
+      ]
+    },
+    "de-pk-mission-opportunity-card-checklist": {
+      "url": "https://pakistan.diplo.de/resource/blob/2660740/fbda69ed9a7f88712ee01d161e67cff9/opportunity-card-pdf-data.pdf",
+      "text_sha256": "0d03923198b794cdb9afbc91582b54aafca03b020f04c57d097982b7d9818bc9",
+      "sha256": "c9da7487d310cff50cb5f47522a3337614f9e7336915cc282b240730b15b6569",
+      "verified_at": "2026-12-31T11:06:25Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-opportunity-card-pk.json",
+        "workflows/de-opportunity-card-pk.json"
+      ]
+    },
+    "de-pk-mission-student-leaflet": {
+      "url": "https://pakistan.diplo.de/resource/blob/2208710/8700e67dd4600fe39730aa32fec307ab/study-visa-leaflet-data.pdf",
+      "text_sha256": "40f299056a5af50083e40b22e4a06750a7e7df3262d64556ef47e61ec6cc8446",
+      "sha256": "da35327274a2f56a7310ad1cfac2dbdd59598a18773a368a41d40d44d63e6292",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/de-student-visa-pk.json",
+        "simulators/de-consular-portal-student.json",
+        "workflows/de-student-visa-pk.json"
+      ]
+    },
+    "de-pk-mission-student-visa": {
+      "url": "https://pakistan.diplo.de/pk-en/service/2-study-visa-seite-1676104",
+      "text_sha256": "04dab4309a08b7a3ec4cec22f4ae3f6f3d8e94e2c1162638d476549261008345",
+      "sha256": "15299ac7a3b670e80888013f7420dc80bacc8fa34d620357dd117e3127660de6",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-student-visa-pk.json",
+        "simulators/de-consular-portal-student.json",
+        "workflows/de-student-visa-pk.json"
+      ]
+    },
+    "de-pk-mission-visa-general": {
+      "url": "https://pakistan.diplo.de/pk-en/service/2208622-2208622",
+      "text_sha256": "814cc7fda67dbcb93f7636f4ac16e5845f82ca2cb580bbed1a44d4056a540efb",
+      "sha256": "fdc0cab0f914a8fb6b58275bf74686a639270e2a6192ca66e1b1af2e130c93a1",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-student-visa-pk.json",
+        "simulators/de-consular-portal-student.json",
+        "workflows/de-student-visa-pk.json"
+      ]
+    },
+    "eu-eacea-emjm-catalogue": {
+      "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "text_sha256": "340b50f9cf4a9eba0d965aecbd6bf09f94e90ea2cf9f9fb20b3605354ccf547c",
+      "sha256": "296c6fe9b8679140e5d25fcf24fcf6c759d5be3fd435e118896985a577737aa2",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/erasmus-mundus-joint-masters.json",
+        "preflight/erasmus-mundus-joint-masters.json",
+        "workflows/erasmus-mundus-joint-masters.json"
+      ]
+    },
+    "eu-erasmus-emjm-students": {
+      "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "text_sha256": "dd5b48fcd7c7144072b7eaa268f731c3161a4ab62147ce235495edba77a34345",
+      "sha256": "d5bb80e8e56893f9682d45eb071864c34c4caf739fab60c72aa3923c089b9a44",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/erasmus-mundus-joint-masters.json",
+        "preflight/erasmus-mundus-joint-masters.json",
+        "workflows/erasmus-mundus-joint-masters.json"
+      ]
+    },
+    "eu-erasmus-programme-guide-emjm": {
+      "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+      "text_sha256": "fef399c1b4ed1963118b0a2243288109575a604b03a7d8e61ce82952e4cc56d9",
+      "sha256": "9b2de3311c8dee4e8ce8f39b40b4ecf7d6d3fff6c2af6fa5a24847d605757a00",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/erasmus-mundus-joint-masters.json",
+        "preflight/erasmus-mundus-joint-masters.json",
+        "workflows/erasmus-mundus-joint-masters.json"
+      ]
+    },
+    "eu-eurlex-reg-261-2004": {
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32004R0261",
+      "text_sha256": null,
+      "sha256": null,
+      "verified_at": "2026-12-31T10:50:53Z",
+      "status": "bot_blocked_manual_check",
+      "used_by": []
+    },
+    "eu-youreurope-air-passenger-rights": {
+      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+      "text_sha256": "14aa276ae206a31c0e41390ece0eedfa574c772ef3ba088352782a63064ca9fe",
+      "sha256": "c8583b50f437ea943199aeacac9ec791ec9ce1715f54344ce605048236371e05",
+      "verified_at": "2026-12-31T10:50:51Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/eu-air-passenger-compensation.json",
+        "workflows/eu-air-passenger-compensation.json"
+      ]
+    },
+    "gb-govuk-graduate-visa": {
+      "url": "https://www.gov.uk/graduate-visa",
+      "text_sha256": "117006b4d016f46a2b4694282c9f2ba7869a4abace5247ec58d5bf06c64dc4f5",
+      "sha256": "fe9021dae825f865450be084a990f32b0e96a2a3eaaf6e5f097519df8007788e",
+      "verified_at": "2026-12-31T11:36:27Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-apply": {
+      "url": "https://www.gov.uk/graduate-visa/apply",
+      "text_sha256": "95a81d35183221d15cff9f08e706f6fcc47e1d19925d1f38a069422205bad928",
+      "sha256": "525f6a78d655211a36a51ef8b4f2dcdc2a770ecc122b667fbeb4a7c76e47fe0e",
+      "verified_at": "2026-12-31T11:36:34Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-costs": {
+      "url": "https://www.gov.uk/graduate-visa/how-much-it-costs",
+      "text_sha256": "93949dbd2c5ce7251a00c1fc0b0b8a2832209374201ce0c5d4b28708ac6c2826",
+      "sha256": "e72508b4ab86e4ed13d09eb279c64938cf558e7b8fe3347a36cfdae192a2d255",
+      "verified_at": "2026-12-31T11:36:31Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-course": {
+      "url": "https://www.gov.uk/graduate-visa/course-you-studied",
+      "text_sha256": "c26665e7ef3a401dc50f1a9567d1dd33c39a84532b5f9a2d3f0145ff1a645840",
+      "sha256": "f266b0d6681abb0b8197a853387bd9b57a3b93c0585ca5ec92afe63525d31840",
+      "verified_at": "2026-12-31T11:36:29Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-graduate-visa-documents": {
+      "url": "https://www.gov.uk/graduate-visa/documents-youll-need-to-apply",
+      "text_sha256": "83fa82a738727610348481fc3a27d11888b782ca0dc6151a3ff53924ea6681bf",
+      "sha256": "9134f30712671db56562c6842910dd759d209d17de36569b9465c400d1e7eb08",
+      "verified_at": "2026-12-31T11:36:32Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-graduate-visa.json",
+        "workflows/gb-graduate-visa.json"
+      ]
+    },
+    "gb-govuk-ihs": {
+      "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+      "text_sha256": "71663def6ea55dea2b854a0a46f1f7764fd717f31caf34cfab5459de2552f4ff",
+      "sha256": "1782124e847f62183a583d6b6734ff600f5cc263836b78618c22e285084c78f3",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/gb-student-visa.json"
+      ]
+    },
+    "gb-govuk-late-commercial-payments": {
+      "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/print",
+      "text_sha256": "e446484a679650fa675a4f7d58ea1f630951e4b9c1014c224e19a77163edaa22",
+      "sha256": "c27d778606c656ea75851f74d8c8405ffb2f02bc630913979c6285eb8b4b81db",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "redflags/freelance.json"
+      ]
+    },
+    "gb-govuk-student-visa": {
+      "url": "https://www.gov.uk/student-visa/print",
+      "text_sha256": "f5c7317a4e91fa2ead773f60aceeb2d7b171432dcf7c976a52183d03952bb86c",
+      "sha256": "2d8b685f64a52a73a7c1b4e55e9844e0ac9e1e6c99f36a78ca7c7a21ca2d3a00",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-student-visa.json",
+        "workflows/gb-student-visa.json"
+      ]
+    },
+    "gb-govuk-tb-test": {
+      "url": "https://www.gov.uk/tb-test-visa/print",
+      "text_sha256": "ddb60be3b7f99686d6be5bc21b11b04c25f9764954c6aab79348270e2ae49f8a",
+      "sha256": "843467def0a127eae1a7b3db13167aa7bbf6c4c514ddebef7f7e61c8dec3ce85",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-student-visa.json",
+        "workflows/gb-student-visa.json"
+      ]
+    },
+    "gb-govuk-tenancy-deposit-protection": {
+      "url": "https://www.gov.uk/tenancy-deposit-protection/print",
+      "text_sha256": "2491c6326921e7a4e5603701d38e3082aad2e59f6d707e4293597e9060e99898",
+      "sha256": "866afb40f22d93016c5915fbb006df900d3d85af1119bdc75830e9055cbba740",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/gb-eng-deposit-dispute.json",
+        "redflags/lease.json",
+        "workflows/gb-eng-deposit-dispute.json"
+      ]
+    },
+    "hcch-apostille-pakistan-objections": {
+      "url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1466&disp=type",
+      "text_sha256": "45200340508649a3501e94a9afcd99c9c5b2afe7174bd63edecae8c85237e3ff",
+      "sha256": "f52662f674a9c9e8a83889dce8e08ff6b49462c8bf7e75d9c7c55926e762a625",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/de-student-visa-pk.json",
+        "preflight/pk-degree-documents-abroad.json",
+        "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "hcch-apostille-status": {
+      "url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      "text_sha256": "44384804f45bf7df29de10611726baccee7262c3b1192c02077311704fab28ee",
+      "sha256": "3a904584294d0ee220eef3be65c16b55014fe9546d30ddbc59293ed473d04bb2",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/pk-degree-documents-abroad.json",
+        "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "jp-mext-research-guidelines-2027": {
+      "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+      "text_sha256": "d1edba6bdb9004320dc6a1fd7f5b27cbd9a82f4e9c2084bd284aa3acc65c1c95",
+      "sha256": "41121b625bd81fafb422d3fad5dac97105fb7a4bdb9b3029a277428a63f94fde",
+      "verified_at": "2026-12-31T11:56:55Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/mext-research.json",
+        "preflight/mext-research-pk.json",
+        "workflows/mext-research-pk.json"
+      ]
+    },
+    "jp-pk-embassy-mext-research": {
+      "url": "https://www.pk.emb-japan.go.jp/itpr_en/MEXT_Research_Scholarship.html",
+      "text_sha256": "12d57e3a068489368e2a5f18e0da3b579dceea5667e68b81ee3e4679dc56ff7e",
+      "sha256": "9b9d8435ae3a2e08da8d586cc8294af98e5f2a4860243a3cf6e32e3021e32fdd",
+      "verified_at": "2026-12-31T11:56:55Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/mext-research.json",
+        "preflight/mext-research-pk.json",
+        "workflows/mext-research-pk.json"
+      ]
+    },
+    "jp-studyinjapan-mext-research": {
+      "url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html",
+      "text_sha256": "9f48e04c1056d5c3d600b3385ea11311d50ad9c2bd4a984288e399343ba57ffb",
+      "sha256": "ebf0b4017444c955e578dda64d62cbc4dcf03dee57f8e31bbfc2bc226fb0f926",
+      "verified_at": "2026-12-31T11:56:53Z",
+      "status": "verified",
+      "used_by": [
+        "opportunities/mext-research.json",
+        "preflight/mext-research-pk.json",
+        "workflows/mext-research-pk.json"
+      ]
+    },
+    "pk-embassy-berlin-attestations": {
+      "url": "https://pakemb.de/consular-services/attestations/",
+      "text_sha256": "29fd7cf72d2fb4b257267bf42961f817b0158a21c9b91dbbd17a021eecf9bcf5",
+      "sha256": "5e6ab5c257124ed6917d7438f391283382725ad7707dfe8cb83efcb7164c8c7f",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "pk-hec-degree-attestation": {
+      "url": "https://www.hec.gov.pk/english/services/students/DAS/Pages/Degree-Attestation.aspx",
+      "text_sha256": "ce7ad0192ae7891410c577147b23bf0c9b14eb7ac0c9920eccf0b304c2e9a8e6",
+      "sha256": "5c1dae64146d0bda12ec2c196ecbfc1fc149beb46cc3ccba05e7132f0ea011cb",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json",
+        "preflight/pk-degree-documents-abroad.json",
+        "workflows/pk-degree-documents-abroad.json"
+      ]
+    },
+    "pk-hec-eservices-manual": {
+      "url": "https://eservices.hec.gov.pk/assets/manuals/AttestationDetails-Manual.pdf",
+      "text_sha256": "c7b0208a4d4ab5b2d7d2fc83f32f70e28c32d6fa39ca24a569d75abc2d89db5c",
+      "sha256": "0c7166ceec433559d2810fc2134ab26c3a8ef7ed01fbbf3993136e0601e6ba0c",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "contradictions/de-pk-official-conflicts.json"
+      ]
+    },
+    "us-cisomb-opt-tips": {
+      "url": "https://www.dhs.gov/sites/default/files/2025-01/25_0113_cisomb-F-1-optional-practical-training-tip-sheet.pdf",
+      "text_sha256": "2d0645fc1ab12a938e04160073c80f8215a80d213242fc95726e14efcdebeec2",
+      "sha256": "66b68ebdf15226e178324013c868b03254ea7146cf6cf5d7bfb04f341802e16d",
+      "verified_at": "2026-12-31T11:48:27Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    },
+    "us-cms-medical-bill-rights": {
+      "url": "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights",
+      "text_sha256": "f37dd12b244b8366a8d0e611588a5911c105379f267923174e684005efdccad7",
+      "sha256": "59b9f88e4fc106a502a51a4193ef4e1403f58f9c402987dc9bc7b4c12e5a55fc",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "redflags/insurance_denial.json",
+        "redflags/medical_bill.json"
+      ]
+    },
+    "us-dhs-financial": {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/financial-ability",
+      "text_sha256": "016df6e355a49be8bc5292f8aac6cabda7d6cd6799c273a29f658aa356bae022",
+      "sha256": "91e4e8b9f40c4732037aafdcd44fbb7b269737dd30cd8edbeaa85bb1f6327392",
+      "verified_at": "2026-12-31T11:00:17Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-f1-student-visa.json",
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-dhs-i20": {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "text_sha256": "3c321dd6f487dcd2b0c378884fa9aaf8de8b138f62b25fdf0da5e9c71f5a86a0",
+      "sha256": "dcd512d7d8f8df96e268fe31b842bcbe7e059fa131f8a20d701f9d25cee7336a",
+      "verified_at": "2026-12-31T11:00:14Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-f1-student-visa.json",
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-dhs-i901": {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/paying-the-i-901-sevis-fee",
+      "text_sha256": "7157e787a394f26d62e8e056530385cde2874bc88fdd707851092eff65b8d514",
+      "sha256": "761e58ff4d1be2bebb23aaf139ba4c543c6c53873928fbc953367ed760cbdd4f",
+      "verified_at": "2026-12-31T11:00:12Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-f1-student-visa.json",
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-dhs-opt": {
+      "url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+      "text_sha256": "c18b765e68b6869cd6a32dc13976a0ad36a9410ab40e987a9dd9a38748b7eb78",
+      "sha256": "68b5116965bcdb328394d2369c7efe3fa2c51374173ce344e2f67ea5c175df27",
+      "verified_at": "2026-12-31T11:48:28Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    },
+    "us-dhs-visa": {
+      "url": "https://studyinthestates.dhs.gov/students/travel/applying-for-a-visa-to-travel-to-the-united-states",
+      "text_sha256": "b3e4bcb58b48cd1fd64d8222a8855f90b0e092c8bc394dda2fcb562b3513a689",
+      "sha256": "d32449f181366a6715c2645985840aca75b0196c31fb8e1a7024e68a9cf6ee4d",
+      "verified_at": "2026-12-31T11:00:15Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-healthcare-gov-internal-appeals": {
+      "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+      "text_sha256": "ec07e769d4bb7bb4afa9949f5cb66b0026295c07c2822a5c17a360e38116297d",
+      "sha256": "9793ff821647c7aad57689c871dd679cc70e939f6b16532f10be24f5b3f92fae",
+      "verified_at": "2026-12-30T18:12:06Z",
+      "status": "verified",
+      "used_by": [
+        "redflags/insurance_denial.json"
+      ]
+    },
+    "us-ice-i901-fees": {
+      "url": "https://www.ice.gov/sevis/i901",
+      "text_sha256": "68307a2f7b7c310af52b57d3d14fdc0df11ade169686ec944518dd17551d6b3c",
+      "sha256": "409857b408a0cc680cfb15237d43db99b77fbe1a3f70086531e827cc95efe71b",
+      "verified_at": "2026-12-31T11:00:12Z",
+      "status": "verified",
+      "used_by": [
+        "workflows/us-f1-student-visa.json"
+      ]
+    },
+    "us-state-student-visa": {
+      "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "text_sha256": null,
+      "sha256": null,
+      "verified_at": "2026-12-31T11:00:41Z",
+      "status": "bot_blocked_manual_check",
+      "used_by": []
+    },
+    "us-uscis-i765": {
+      "url": "https://www.uscis.gov/i-765",
+      "text_sha256": "d492e0c3a7e4efe73427457f1f574a217ecbc341d3f5fb7f7eec41649cb5e8c5",
+      "sha256": "264a28211ffa7db4ef325a75d53c16bbf1525551c078cf6f140abad1dacf031c",
+      "verified_at": "2026-12-31T11:48:27Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    },
+    "us-uscis-pm-practical-training": {
+      "url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+      "text_sha256": "ed206838a9153104cab78ec41ad90e76eb100e1961814be1f201e53eef41d808",
+      "sha256": "16078d1c19633efc5e968ceb9c00b47757ae95e55e85874a2afed4e0f7cf1715",
+      "verified_at": "2026-12-31T11:48:29Z",
+      "status": "verified",
+      "used_by": [
+        "preflight/us-opt-f1.json",
+        "workflows/us-opt-f1.json"
+      ]
+    }
+  }
+}

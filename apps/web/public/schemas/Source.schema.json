@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:[-_.][a-z0-9]+)*$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 2
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "official",
+        "community_tip"
+      ]
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "html",
+        "pdf"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^(\\*|EU|SCHENGEN|[A-Z]{2})(-[A-Z0-9]{1,3})?$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 8
+    },
+    "mirrors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "url",
+    "title",
+    "publisher",
+    "kind",
+    "format",
+    "language"
+  ],
+  "additionalProperties": false
+}

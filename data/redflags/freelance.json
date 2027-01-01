@@ -1,0 +1,479 @@
+{
+  "id": "freelance",
+  "title": "Freelance & contractor agreements",
+  "last_reviewed": "2026-12-30",
+  "description": "Master services agreements, statements of work and contractor terms for freelancers and remote developers.",
+  "detect": [
+    {
+      "re": "\\b(contractor|consultant|freelancer)\\b"
+    },
+    {
+      "re": "\\bstatement\\s+of\\s+work\\b"
+    },
+    {
+      "re": "\\b(services|consulting)\\s+agreement\\b"
+    },
+    {
+      "re": "\\binvoice[sd]?\\b"
+    },
+    {
+      "re": "\\bdeliverables?\\b"
+    },
+    {
+      "re": "\\bclient\\b"
+    }
+  ],
+  "rules": [
+    {
+      "id": "uncapped-liability",
+      "pack": "freelance",
+      "title": "Uncapped liability or one-sided indemnity",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(unlimited|uncapped)\\s+liabilit\\w*"
+        },
+        {
+          "re": "\\bliable\\s+for\\s+(any\\s+and\\s+)?all\\s+(losses|damages|claims|costs)"
+        },
+        {
+          "re": "\\bindemnif(y|ies|ication)\\b.{0,140}?\\b(any\\s+and\\s+all|all)\\s+(claims|losses|damages|liabilities|costs)"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\b(shall\\s+not\\s+exceed|capped\\s+at|limited\\s+to|aggregate\\s+liability|in\\s+no\\s+event)\\b"
+        }
+      ],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Without a cap, one mistake can cost more than the whole contract is worth. One-sided indemnities make you insure the client's business.",
+      "pushback": "Please add a mutual limitation of liability capped at the fees paid under this agreement in the 12 months before the claim, excluding only fraud and wilful misconduct, and make the indemnity mutual.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "ip-pre-existing",
+      "pack": "freelance",
+      "title": "Assigns your pre-existing IP (tools, libraries, templates)",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(assigns?|transfer[sd]?)\\b.{0,100}?\\b(pre-?existing|background|prior)\\s+(ip|intellectual\\s+property|materials|technology|code|works)"
+        },
+        {
+          "re": "\\ball\\s+(intellectual\\s+property|inventions|work\\s+product)\\b.{0,120}?\\b(whether\\s+or\\s+not|including\\s+(any\\s+)?(prior|pre-?existing))"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\b(excluding|except|other\\s+than|does\\s+not\\s+include)\\b.{0,80}\\b(pre-?existing|background)"
+        }
+      ],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Clauses like this can transfer the code, templates and know-how you bring to every job, not just what you build for this client.",
+      "pushback": "Please limit the assignment to deliverables created specifically for this project and paid for in full; my pre-existing materials stay mine, with a non-exclusive licence to the client to use them inside the deliverables.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "ip-before-payment",
+      "pack": "freelance",
+      "title": "IP transfers before you are paid",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bassign(s|ment|ed)?\\b.{0,240}?\\b(upon|on)\\s+(creation|conception)\\b"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\bupon\\s+(full\\s+)?payment\\b"
+        }
+      ],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "If ownership moves when the work is created, a client who never pays still owns it.",
+      "pushback": "Please make the IP assignment effective upon receipt of full payment for the relevant deliverables.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "long-payment-terms",
+      "pack": "freelance",
+      "title": "Payment terms longer than 60 days",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnet[\\s-]*(6[1-9]|[7-9]\\d|1[0-8]\\d)\\b"
+        },
+        {
+          "re": "\\bwithin\\s+(6[1-9]|[7-9]\\d|1[0-8]\\d)\\s+(calendar\\s+|business\\s+)?days\\b"
+        },
+        {
+          "re": "\\b(6[1-9]|[7-9]\\d|1[0-8]\\d)\\s+days\\s+(of|from|after)\\s+(the\\s+)?(receipt|date)\\s+of\\s+(the\\s+)?invoice"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "In UK business-to-business deals, agreed payment dates must usually be within 60 days, and a longer period must be fair to both businesses.",
+      "pushback": "Please change the payment terms to 30 days from invoice (or at most 60), consistent with the UK late payment rules.",
+      "jurisdictions": [
+        "GB"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-late-commercial-payments",
+          "quote": "If you agree a payment date, it must usually be within 30 days for public authorities or 60 days for business transactions."
+        }
+      ]
+    },
+    {
+      "id": "very-long-payment-terms",
+      "pack": "freelance",
+      "title": "Payment terms longer than 60 days",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnet[\\s-]*(6[1-9]|[7-9]\\d|1[0-8]\\d)\\b"
+        },
+        {
+          "re": "\\bwithin\\s+(6[1-9]|[7-9]\\d|1[0-8]\\d)\\s+(calendar\\s+|business\\s+)?days\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Long payment terms make you the client's interest-free lender and increase the cost of chasing late payments.",
+      "pushback": "Please change the payment terms to 30 days from invoice, with interest on late payments.",
+      "jurisdictions": [
+        "US",
+        "CA",
+        "AU",
+        "IN",
+        "PK",
+        "AE",
+        "EU",
+        "DE",
+        "FR",
+        "NL",
+        "ES",
+        "IT"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "no-payment-terms",
+      "pack": "freelance",
+      "title": "No payment deadline in the contract",
+      "severity": "medium",
+      "mode": "absence",
+      "patterns": [
+        {
+          "re": "\\bnet[\\s-]*\\d{1,3}\\b"
+        },
+        {
+          "re": "\\bwithin\\s+\\d{1,3}\\s+(calendar\\s+|business\\s+)?days\\b"
+        },
+        {
+          "re": "\\bpayment\\s+terms?\\b"
+        },
+        {
+          "re": "\\b(paid|payable|due)\\s+(within|on|by|no\\s+later\\s+than)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [
+        {
+          "re": "\\b(fee|fees|rate|invoice|compensation|payment)\\b"
+        }
+      ],
+      "window_chars": 240,
+      "explanation": "Without a payment date you have nothing to enforce. Under UK law, if no date is agreed, payment is late 30 days after the invoice or delivery.",
+      "pushback": "Please add: 'Invoices are payable within 30 days of receipt. Late payments accrue statutory interest.'",
+      "jurisdictions": [
+        "GB"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-late-commercial-payments",
+          "quote": "If you do not agree a payment date, the law says the payment is late 30 days after either:"
+        }
+      ]
+    },
+    {
+      "id": "interest-waived",
+      "pack": "freelance",
+      "title": "Late-payment interest waived or excluded",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\b(no|without)\\s+(late[\\s-]+)?(payment\\s+)?interest\\b"
+        },
+        {
+          "re": "\\bwaive[sd]?\\b.{0,60}?\\binterest\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "In the UK you can claim statutory interest of 8% plus base rate on late business payments, unless the contract sets a different rate.",
+      "pushback": "Please remove the interest waiver, or specify a late-payment interest rate.",
+      "jurisdictions": [
+        "GB"
+      ],
+      "basis": "law",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-late-commercial-payments",
+          "quote": "this is 8% plus the Bank of England base rate for business to business transactions."
+        }
+      ]
+    },
+    {
+      "id": "termination-without-pay",
+      "pack": "freelance",
+      "title": "Client can terminate at any time without paying for work done",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bterminat\\w*\\b.{0,80}?\\b(at\\s+any\\s+time|for\\s+(any|no)\\s+reason|for\\s+convenience|without\\s+cause)"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\b(pay|payment|compensat|kill\\s+fee|fees?\\s+(earned|incurred|accrued)|work\\s+(performed|completed))"
+        }
+      ],
+      "requires": [],
+      "window_chars": 300,
+      "explanation": "Termination for convenience is common, but without payment for work performed you carry all the risk.",
+      "pushback": "Please add that on termination the client pays for all work performed up to the termination date, plus a kill fee of [X]% of the remaining fees.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "non-compete",
+      "pack": "freelance",
+      "title": "Non-compete restricts future clients",
+      "severity": "high",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnon-?compet\\w*"
+        },
+        {
+          "re": "\\bshall\\s+not\\b.{0,80}?\\b(compet\\w*|work\\s+for|provide\\s+(similar\\s+)?services\\s+to)\\b.{0,80}?\\b(any|other)\\s+(client|customer|company|competitor|business)"
+        }
+      ],
+      "unless": [
+        {
+          "re": "\\bnon-?compete\\b.{0,40}\\b(does\\s+not|shall\\s+not)\\s+apply"
+        }
+      ],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "A non-compete can stop you working in your own field. For an independent contractor it is rarely proportionate.",
+      "pushback": "Please remove the non-compete, or narrow it to directly competing projects for named competitors for no more than 3 months.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "non-solicit",
+      "pack": "freelance",
+      "title": "Non-solicitation of clients or staff",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bnon-?solicit\\w*"
+        },
+        {
+          "re": "\\bshall\\s+not\\b.{0,60}?\\bsolicit\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Non-solicitation clauses are milder than non-competes but can still block work with people you meet through the client.",
+      "pushback": "Please limit non-solicitation to the client's employees I worked with directly, for 6 months.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "unlimited-revisions",
+      "pack": "freelance",
+      "title": "Unlimited revisions",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bunlimited\\s+(revisions|changes|rounds|iterations)"
+        },
+        {
+          "re": "\\b(revisions|changes)\\b.{0,40}?\\buntil\\b.{0,30}?\\bsatisf\\w*"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Open-ended revisions turn a fixed price into unpaid work.",
+      "pushback": "Please include [2] rounds of revisions; further changes are billed at my hourly rate.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "work-for-hire",
+      "pack": "freelance",
+      "title": "Work-made-for-hire language",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bwork\\s+(made\\s+)?for\\s+hire\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "'Work for hire' gives the client authorship from the start, often without the payment conditions an assignment can carry.",
+      "pushback": "Please replace work-for-hire with an assignment of the deliverables effective on full payment.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "liquidated-damages",
+      "pack": "freelance",
+      "title": "Penalties or liquidated damages on you",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bliquidated\\s+damages\\b"
+        },
+        {
+          "re": "\\bpenalt(y|ies)\\b.{0,60}?\\b(delay|late|per\\s+day|per\\s+week)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Fixed penalties for delay can exceed your fee, even when the delay is the client's.",
+      "pushback": "Please remove delay penalties or make them mutual, capped, and excused where the client causes the delay.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "exclusive",
+      "pack": "freelance",
+      "title": "Exclusivity",
+      "severity": "medium",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bexclusive(ly)?\\b.{0,60}?\\b(basis|services|provider|engagement)\\b"
+        },
+        {
+          "re": "\\bshall\\s+not\\s+(provide|offer)\\s+(services|work)\\s+to\\s+(any\\s+)?(other|third)"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Exclusivity is worth a premium: without one, it caps your income.",
+      "pushback": "Please remove exclusivity, or add a retainer that compensates for it.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "auto-renewal",
+      "pack": "freelance",
+      "title": "Automatic renewal",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bautomatically\\s+renew\\w*"
+        },
+        {
+          "re": "\\bauto-?renew\\w*"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Auto-renewal can lock in old rates and terms.",
+      "pushback": "Please make renewal opt-in, or add a rate review and a 30-day opt-out window.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    },
+    {
+      "id": "perpetual-confidentiality",
+      "pack": "freelance",
+      "title": "Confidentiality that never ends",
+      "severity": "low",
+      "mode": "presence",
+      "patterns": [
+        {
+          "re": "\\bconfidential\\w*\\b.{0,100}?\\b(in\\s+perpetuity|perpetual(ly)?|indefinitely|forever)\\b"
+        }
+      ],
+      "unless": [],
+      "requires": [],
+      "window_chars": 240,
+      "explanation": "Open-ended confidentiality can stop you showing the work in your portfolio forever.",
+      "pushback": "Please limit confidentiality to 3 years after termination (trade secrets excepted) and allow portfolio use of non-confidential deliverables.",
+      "jurisdictions": [
+        "*"
+      ],
+      "basis": "practice_guideline",
+      "evidence": []
+    }
+  ],
+  "sample": "FICTIONAL SAMPLE: CONSULTING SERVICES AGREEMENT\n\n1. Services. Contractor will provide software development services and deliverables described in each Statement of Work.\n\n2. Fees. Client will pay the fees in each SOW. Invoices are payable net 90 from receipt of invoice. Contractor waives any interest on late payments.\n\n3. Intellectual Property. Contractor assigns to Client all intellectual property, inventions and work product, whether or not created for Client, including any pre-existing materials incorporated into the deliverables, upon creation.\n\n4. Revisions. Contractor will make changes until Client is satisfied.\n\n5. Liability. Contractor shall indemnify Client against any and all claims, losses and damages arising from the services.\n\n6. Restrictive covenants. During the term and for 24 months after, Contractor shall not provide services to any other client in Client's industry (non-compete).\n\n7. Termination. Client may terminate this agreement at any time for any reason upon written notice.\n\n8. Confidentiality. Contractor will keep all Client information confidential in perpetuity.\n\n9. Term. This agreement automatically renews for successive 12-month terms."
+}

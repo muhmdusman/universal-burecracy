@@ -1,0 +1,331 @@
+{
+  "id": "preflight-gb-graduate-visa",
+  "workflow_id": "gb-graduate-visa",
+  "title": "UK Graduate visa: pre-flight check",
+  "last_verified": "2026-12-31",
+  "variables": [
+    {
+      "id": "in_uk",
+      "label": "I am in the UK and will apply from here",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "on_student_visa",
+      "label": "My current visa is a Student visa or Tier 4 (General) student visa",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "visa_still_valid",
+      "label": "My Student visa has not expired yet",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "completion_reported",
+      "label": "My university has told the Home Office I completed the course",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "track_record",
+      "label": "My university is listed as 'Student Sponsor - Track Record'",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "studied_long_enough",
+      "label": "I studied in the UK for at least 12 months (or the whole course if it was shorter)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "fully_funded",
+      "label": "A scholarship or sponsor paid both my fees and living costs in the last 12 months",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "sponsor_letter",
+      "label": "I have my sponsor's letter approving this application",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "chevening",
+      "label": "I am (or was) a Chevening Scholar for this course",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "travel_planned",
+      "label": "I plan to travel outside the UK, Ireland, the Channel Islands or the Isle of Man before the decision",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "apply_year",
+      "label": "Year I submit the application",
+      "type": "enum",
+      "options": [
+        {
+          "value": "2026",
+          "label": "2026 (by 31 December)"
+        },
+        {
+          "value": "2027",
+          "label": "2027 or later"
+        }
+      ],
+      "default": "2027"
+    },
+    {
+      "id": "phd",
+      "label": "My completed course is a PhD or other doctorate",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "not-in-uk",
+      "title": "Applying from outside the UK",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "in_uk",
+        "op": "falsy"
+      },
+      "explanation": "The Graduate visa can only be applied for from inside the UK.",
+      "remediation": [
+        "Apply before you leave, while your Student visa is still valid."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa",
+          "quote": "You must be in the UK when you apply."
+        }
+      ]
+    },
+    {
+      "id": "wrong-visa",
+      "title": "Current visa is not a Student or Tier 4 visa",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "on_student_visa",
+        "op": "falsy"
+      },
+      "explanation": "Only people whose current visa is a Student visa or Tier 4 (General) student visa can switch to the Graduate visa.",
+      "remediation": [
+        "Check the other visa types GOV.UK lists for staying in the UK."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa",
+          "quote": "Student visa or Tier 4 (General) student visa"
+        }
+      ]
+    },
+    {
+      "id": "visa-expired",
+      "title": "Student visa already expired",
+      "severity": "critical",
+      "weight": 50,
+      "when": {
+        "var": "visa_still_valid",
+        "op": "falsy"
+      },
+      "explanation": "The application must be made before the Student or Tier 4 visa expires.",
+      "remediation": [
+        "Get immigration advice on your options; the Graduate route needs a valid Student visa at the time you apply."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa",
+          "quote": "You must apply before your Student visa or Tier 4 (General) student visa expires."
+        }
+      ]
+    },
+    {
+      "id": "not-reported",
+      "title": "Completion not reported to the Home Office yet",
+      "severity": "high",
+      "weight": 30,
+      "when": {
+        "var": "completion_reported",
+        "op": "falsy"
+      },
+      "explanation": "You can apply once your provider has told the Home Office you completed the course; you do not need to wait for graduation.",
+      "remediation": [
+        "Ask your university's visa or compliance team when they will report your completion, and plan the application before your visa expiry."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa",
+          "quote": "You can ask your education provider if you’re not sure whether they’ve told the Home Office you’ve successfully completed your course."
+        }
+      ]
+    },
+    {
+      "id": "no-track-record",
+      "title": "University lacks a 'track record of compliance'",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "var": "track_record",
+        "op": "falsy"
+      },
+      "explanation": "The provider must be a licensed sponsor with a track record of compliance.",
+      "remediation": [
+        "Check the register of student sponsors for 'Student Sponsor - Track Record' in the Status column."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa-course",
+          "quote": "The education provider for your course must be a licensed sponsor with a ‘track record of compliance’."
+        }
+      ]
+    },
+    {
+      "id": "short-study",
+      "title": "Not enough time studied in the UK",
+      "severity": "critical",
+      "weight": 40,
+      "when": {
+        "var": "studied_long_enough",
+        "op": "falsy"
+      },
+      "explanation": "You need at least 12 months of study in the UK, or the whole course if it was shorter than 12 months.",
+      "remediation": [
+        "Check whether term breaks count: time counts when your provider needed you in the UK."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa-course",
+          "quote": "at least 12 months, if your course’s total length is more than 12 months"
+        },
+        {
+          "source_id": "gb-govuk-graduate-visa-course",
+          "quote": "the total length of your course, if its total length is shorter than 12 months"
+        }
+      ]
+    },
+    {
+      "id": "sponsor-letter-missing",
+      "title": "Fully funded but no sponsor approval letter",
+      "severity": "high",
+      "weight": 25,
+      "when": {
+        "all": [
+          {
+            "var": "fully_funded",
+            "op": "truthy"
+          },
+          {
+            "var": "sponsor_letter",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "If a scholarship or sponsor paid both your fees and living costs in the last 12 months, you may be asked for their letter approving the application.",
+      "remediation": [
+        "Ask your scholarship provider for a consent letter before you apply."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa-documents",
+          "quote": "a letter from your scholarship or sponsorship provider approving your application, if they paid for both your course fees and living costs in the last 12 months"
+        }
+      ]
+    },
+    {
+      "id": "chevening-return",
+      "title": "Chevening commitment to return home for two years",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "chevening",
+        "op": "truthy"
+      },
+      "explanation": "Chevening Scholars commit to returning to their home country for at least two years after the scholarship ends, which conflicts with staying on a Graduate visa.",
+      "remediation": [
+        "Read your Chevening award terms and ask the Chevening Secretariat before applying."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "chevening-eligibility",
+          "quote": "Commit to returning to your home country (country of award) for at least two years after your scholarship ends."
+        }
+      ]
+    },
+    {
+      "id": "travel-withdraws",
+      "title": "Travel before the decision withdraws the application",
+      "severity": "critical",
+      "weight": 45,
+      "when": {
+        "var": "travel_planned",
+        "op": "truthy"
+      },
+      "explanation": "Leaving the UK, Ireland, the Channel Islands or the Isle of Man before a decision withdraws the application.",
+      "remediation": [
+        "Move the trip after the decision, or apply after you return while your Student visa is still valid."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa-apply",
+          "quote": "You must not travel outside of the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision."
+        },
+        {
+          "source_id": "gb-govuk-graduate-visa-apply",
+          "quote": "Your application will be withdrawn if you do."
+        }
+      ]
+    },
+    {
+      "id": "shorter-from-2027",
+      "title": "Applications from 1 January 2027 get 18 months, not 2 years",
+      "severity": "info",
+      "weight": 0,
+      "when": {
+        "all": [
+          {
+            "var": "apply_year",
+            "op": "eq",
+            "value": "2027"
+          },
+          {
+            "var": "phd",
+            "op": "falsy"
+          }
+        ]
+      },
+      "explanation": "The Graduate visa lasts 2 years if you apply on or before 31 December 2026 and 18 months if you apply on or after 1 January 2027 (3 years after a PhD).",
+      "remediation": [
+        "If you are eligible now, applying on or before 31 December 2026 keeps the 2-year length."
+      ],
+      "basis": "official",
+      "evidence": [
+        {
+          "source_id": "gb-govuk-graduate-visa",
+          "quote": "2 years if you apply on or before 31 December 2026"
+        },
+        {
+          "source_id": "gb-govuk-graduate-visa",
+          "quote": "18 months if you apply on or after 1 January 2027"
+        }
+      ]
+    }
+  ]
+}
